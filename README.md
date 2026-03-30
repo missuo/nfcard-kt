@@ -1,8 +1,16 @@
 # NFCard
 
-A modern Android NFC card reader app, rewritten in Kotlin from the original [sinpolib/nfcard](https://github.com/sinpolib/nfcard).
+A modern Android NFC card reader built with Kotlin and Jetpack Compose.
 
 NFCard reads contactless IC cards using NFC hardware. It can read account validity, offline balance, and transaction logs from transit cards, bank cards, and electronic passports.
+
+## Motivation
+
+I first discovered the original NFCard project about six or seven years ago when I was still a student. I was genuinely excited - it was a beautifully simple app that could clearly display my transit card balance with a clean, minimal interface. I thought it was one of the best utility apps I had ever used.
+
+Years later, I noticed it had been removed from the Google Play Store. When I checked the GitHub repository, I found the codebase was over a decade old and had not been maintained for years. It was still targeting SDK 22 (Android 5.1), and many of its APIs had long been deprecated. Worse, Google Play Store now requires a minimum target SDK far above 22, making it impossible to publish the original app anymore.
+
+I decided to rewrite it from scratch in Kotlin with modern Android SDK and Jetpack Compose, so that this useful little tool can live on. Going forward, I hope to expand support for more transit card systems, especially those used outside of China.
 
 ## Tech Stack
 
@@ -81,10 +89,6 @@ NFCard reads contactless IC cards using NFC hardware. It can read account validi
 ## Credits
 
 This project is a Kotlin rewrite of [NFCard](https://github.com/sinpolib/nfcard) originally created by [Sinpo Lib](https://github.com/sinpolib). The passport reading implementation references [AndroidPassportReader](https://github.com/jllarraz/AndroidPassportReader) by jllarraz.
-
-## Author
-
-**Vincent Yang** - [@m1ssuo](https://x.com/m1ssuo) - [GitHub](https://github.com/missuo)
 
 ## License
 
