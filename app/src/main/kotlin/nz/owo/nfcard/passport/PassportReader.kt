@@ -16,10 +16,12 @@ import org.jmrtd.lds.LDSFileUtil
 import org.jmrtd.lds.PACEInfo
 import org.jmrtd.lds.icao.DG1File
 import org.jmrtd.lds.icao.DG2File
+import org.jmrtd.lds.icao.DG7File
 import org.jmrtd.lds.icao.DG11File
+import org.jmrtd.lds.icao.DG12File
 import org.jmrtd.lds.iso19794.FaceImageInfo
 import java.io.ByteArrayInputStream
-import java.io.DataInputStream
+
 
 object PassportReader {
 
@@ -87,28 +89,85 @@ object PassportReader {
                 val dg1Stream = service.getInputStream(PassportService.EF_DG1, maxBlockSize)
                 val dg1File = LDSFileUtil.getLDSFile(PassportService.EF_DG1, dg1Stream) as DG1File
                 val mrzInfo = dg1File.mrzInfo
+                Log.i(TAG, "=== DG1 (MRZ) ===")
+                Log.i(TAG, "  documentCode=${mrzInfo.documentCode}")
+                Log.i(TAG, "  documentNumber=${mrzInfo.documentNumber}")
+                Log.i(TAG, "  primaryIdentifier=${mrzInfo.primaryIdentifier}")
+                Log.i(TAG, "  secondaryIdentifier=${mrzInfo.secondaryIdentifierComponents?.joinToString(" ")}")
+                Log.i(TAG, "  nationality=${mrzInfo.nationality}")
+                Log.i(TAG, "  gender=${mrzInfo.gender}")
+                Log.i(TAG, "  dateOfBirth=${mrzInfo.dateOfBirth}")
+                Log.i(TAG, "  dateOfExpiry=${mrzInfo.dateOfExpiry}")
+                Log.i(TAG, "  issuingState=${mrzInfo.issuingState}")
+                Log.i(TAG, "  personalNumber=${mrzInfo.personalNumber}")
 
-                // Read DG11 - full dates with 4-digit year (optional, not all passports have it)
-                var dg11File: DG11File? = null
-                try {
-                    val dg11Stream = service.getInputStream(PassportService.EF_DG11, maxBlockSize)
-                    dg11File = LDSFileUtil.getLDSFile(PassportService.EF_DG11, dg11Stream) as DG11File
-                    Log.d(TAG, "DG11 read successfully: fullDOB=${dg11File.fullDateOfBirth}")
-                } catch (e: Exception) {
-                    Log.d(TAG, "DG11 not available: ${e.message}")
+                // Read DG7 - Displayed signature (optional)
+                val signature = readOptional(TAG, "DG7") {
+                    val stream = service.getInputStream(PassportService.EF_DG7, maxBlockSize)
+                    val dg7File = LDSFileUtil.getLDSFile(PassportService.EF_DG7, stream) as DG7File
+                    Log.i(TAG, "=== DG7 (Signature) ===")
+                    Log.i(TAG, "  images count=${dg7File.images?.size ?: 0}")
+                    decodeSignature(dg7File)
+                }
+
+                // Read DG11 - Additional personal details (optional)
+                val dg11File = readOptional(TAG, "DG11") {
+                    val stream = service.getInputStream(PassportService.EF_DG11, maxBlockSize)
+                    val dg11 = LDSFileUtil.getLDSFile(PassportService.EF_DG11, stream) as DG11File
+                    Log.i(TAG, "=== DG11 (Additional Personal) ===")
+                    Log.i(TAG, "  nameOfHolder=${dg11.nameOfHolder}")
+                    Log.i(TAG, "  fullDateOfBirth=${dg11.fullDateOfBirth}")
+                    Log.i(TAG, "  placeOfBirth=${dg11.placeOfBirth}")
+                    Log.i(TAG, "  permanentAddress=${dg11.permanentAddress}")
+                    Log.i(TAG, "  telephone=${dg11.telephone}")
+                    Log.i(TAG, "  profession=${dg11.profession}")
+                    Log.i(TAG, "  custodyInformation=${dg11.custodyInformation}")
+                    dg11
+                }
+
+                // Read DG12 - Additional document details (optional)
+                val dg12File = readOptional(TAG, "DG12") {
+                    val stream = service.getInputStream(PassportService.EF_DG12, maxBlockSize)
+                    val dg12 = LDSFileUtil.getLDSFile(PassportService.EF_DG12, stream) as DG12File
+                    Log.i(TAG, "=== DG12 (Document Details) ===")
+                    Log.i(TAG, "  issuingAuthority=${dg12.issuingAuthority}")
+                    Log.i(TAG, "  dateOfIssue=${dg12.dateOfIssue}")
+                    Log.i(TAG, "  endorsementsAndObservations=${dg12.endorsementsAndObservations}")
+                    dg12
+                }
+
+                // Read DG13 - Issuing state optional details (optional)
+                val dg13Data = readOptional(TAG, "DG13") {
+                    val stream = service.getInputStream(PassportService.EF_DG13, maxBlockSize)
+                    val bytes = stream.readBytes()
+                    val text = if (bytes.isNotEmpty()) String(bytes, Charsets.UTF_8).trim() else null
+                    Log.i(TAG, "=== DG13 (Optional Details) ===")
+                    Log.i(TAG, "  rawSize=${bytes.size}")
+                    Log.i(TAG, "  content=$text")
+                    text
+                }
+
+                // Read DG16 - Persons to notify (optional)
+                val dg16Data = readOptional(TAG, "DG16") {
+                    val stream = service.getInputStream(PassportService.EF_DG16, maxBlockSize)
+                    val bytes = stream.readBytes()
+                    val text = if (bytes.isNotEmpty()) String(bytes, Charsets.UTF_8).trim() else null
+                    Log.i(TAG, "=== DG16 (Persons to Notify) ===")
+                    Log.i(TAG, "  rawSize=${bytes.size}")
+                    Log.i(TAG, "  content=$text")
+                    text
                 }
 
                 // Read DG2 - photo (large file, keep passport steady)
-                val photo = try {
+                val photo = readOptional(TAG, "DG2") {
                     val dg2Stream = service.getInputStream(PassportService.EF_DG2, maxBlockSize)
                     val dg2File = LDSFileUtil.getLDSFile(PassportService.EF_DG2, dg2Stream) as DG2File
+                    Log.i(TAG, "=== DG2 (Face Photo) ===")
+                    Log.i(TAG, "  faceInfos count=${dg2File.faceInfos?.size ?: 0}")
                     decodeFacePhoto(dg2File)
-                } catch (e: Exception) {
-                    Log.w(TAG, "Failed to read/decode DG2 photo", e)
-                    null
                 }
 
-                // Resolve dates: prefer DG11 (YYYYMMDD), fall back to DG1 (YYMMDD) with sliding window
+                // Resolve dates
                 val dateOfBirth = resolveDateOfBirth(dg11File, mrzInfo.dateOfBirth ?: "")
                 val dateOfExpiry = formatDate(mrzInfo.dateOfExpiry ?: "", isBirthDate = false)
 
@@ -128,6 +187,18 @@ object PassportReader {
                     issuingState = mrzInfo.issuingState?.trim() ?: "",
                     personalNumber = mrzInfo.personalNumber?.replace("<", "")?.trim() ?: "",
                     photo = photo,
+                    signature = signature,
+                    fullName = dg11File?.nameOfHolder?.trim()?.replace("<", " ")?.replace("  ", " ") ?: "",
+                    placeOfBirth = (dg11File?.placeOfBirth ?: emptyList<String>()).joinToString(", ").trim(),
+                    permanentAddress = (dg11File?.permanentAddress ?: emptyList<String>()).joinToString(", ").trim(),
+                    telephone = dg11File?.telephone?.trim() ?: "",
+                    profession = dg11File?.profession?.trim() ?: "",
+                    custodyInfo = dg11File?.custodyInformation?.trim() ?: "",
+                    issuingAuthority = dg12File?.issuingAuthority?.trim() ?: "",
+                    dateOfIssue = dg12File?.dateOfIssue?.let { formatFullDate(it) } ?: "",
+                    endorsements = (dg12File?.endorsementsAndObservations ?: "").trim(),
+                    optionalDetails = dg13Data ?: "",
+                    personsToNotify = dg16Data ?: "",
                 )
             } finally {
                 try { service.close() } catch (_: Exception) {}
@@ -151,19 +222,14 @@ object PassportReader {
 
         Log.d(TAG, "Face image: mimeType=$mimeType, imageLength=$imageLength")
 
-        // Step 1: Read raw bytes using imageLength
-        val imageBytes: ByteArray = if (imageLength > 0) {
-            try {
-                val dataIn = DataInputStream(imageInfo.imageInputStream)
-                val buf = ByteArray(imageLength)
-                dataIn.readFully(buf, 0, imageLength)
-                buf
-            } catch (e: Exception) {
-                Log.w(TAG, "readFully with imageLength=$imageLength failed, trying stream read", e)
-                readAllBytes(imageInfo.imageInputStream)
-            }
+        // Read the entire stream first, then use imageLength to slice if needed.
+        // This avoids the bug where readFully partially consumes the stream
+        // and the fallback readAllBytes only gets the remaining bytes.
+        val allBytes = readAllBytes(imageInfo.imageInputStream)
+        val imageBytes = if (imageLength > 0 && imageLength <= allBytes.size) {
+            allBytes.copyOfRange(0, imageLength)
         } else {
-            readAllBytes(imageInfo.imageInputStream)
+            allBytes
         }
 
         Log.d(TAG, "Read ${imageBytes.size} image bytes, first 4: ${
@@ -275,5 +341,39 @@ object PassportReader {
             if (2000 + yy <= currentYear + 20) "20" else "19"
         }
         return "$prefix$yyStr-$mm-$dd"
+    }
+
+    // Format YYYYMMDD to YYYY-MM-DD
+    private fun formatFullDate(yyyymmdd: String): String {
+        if (yyyymmdd.length < 8) return yyyymmdd
+        return "${yyyymmdd.substring(0, 4)}-${yyyymmdd.substring(4, 6)}-${yyyymmdd.substring(6, 8)}"
+    }
+
+    private fun decodeSignature(dg7File: DG7File): Bitmap? {
+        val images = dg7File.images ?: return null
+        if (images.isEmpty()) return null
+        val imageInfo = images[0]
+        val imageLength = imageInfo.imageLength
+        val mimeType = imageInfo.mimeType
+        Log.d(TAG, "Signature image: mimeType=$mimeType, length=$imageLength")
+        val allBytes = readAllBytes(imageInfo.imageInputStream)
+        val imageBytes = if (imageLength > 0 && imageLength <= allBytes.size) {
+            allBytes.copyOfRange(0, imageLength)
+        } else {
+            allBytes
+        }
+        if (imageBytes.isEmpty()) return null
+        return decodeImage(imageBytes, mimeType)
+    }
+
+    private fun <T> readOptional(tag: String, name: String, block: () -> T?): T? {
+        return try {
+            val result = block()
+            if (result != null) Log.d(tag, "$name read successfully")
+            result
+        } catch (e: Exception) {
+            Log.d(tag, "$name not available: ${e.message}")
+            null
+        }
     }
 }

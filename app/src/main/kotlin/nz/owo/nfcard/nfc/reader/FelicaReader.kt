@@ -19,17 +19,18 @@ object FelicaReader {
     fun readCard(tech: NfcF, card: Card) {
         val tag = FeliCa.Tag(tech)
         tag.connect()
-
-        // better old card compatibility
-        card.addApplication(readApplication(tag, SYS_OCTOPUS))
-
         try {
-            card.addApplication(readApplication(tag, SYS_SZT))
-        } catch (e: IOException) {
-            // for early version of OCTOPUS which will throw exception
-        }
+            // better old card compatibility
+            card.addApplication(readApplication(tag, SYS_OCTOPUS))
 
-        tag.close()
+            try {
+                card.addApplication(readApplication(tag, SYS_SZT))
+            } catch (e: IOException) {
+                // for early version of OCTOPUS which will throw exception
+            }
+        } finally {
+            try { tag.close() } catch (_: Exception) {}
+        }
     }
 
     @Throws(IOException::class)

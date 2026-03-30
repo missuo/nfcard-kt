@@ -29,26 +29,27 @@ abstract class StandardPboc {
         fun readCard(tech: IsoDep, card: Card) {
             val tag = Iso7816.StdTag(tech)
             tag.connect()
-
-            for (group in readers) {
-                var hint = HINT.RESETANDGONEXT
-                for (factory in group) {
-                    val reader = factory()
-                    when (hint) {
-                        HINT.RESETANDGONEXT -> {
-                            if (!reader.resetTag(tag)) continue
-                            hint = reader.readCard(tag, card)
+            try {
+                for (group in readers) {
+                    var hint = HINT.RESETANDGONEXT
+                    for (factory in group) {
+                        val reader = factory()
+                        when (hint) {
+                            HINT.RESETANDGONEXT -> {
+                                if (!reader.resetTag(tag)) continue
+                                hint = reader.readCard(tag, card)
+                            }
+                            HINT.GONEXT -> {
+                                hint = reader.readCard(tag, card)
+                            }
+                            else -> {}
                         }
-                        HINT.GONEXT -> {
-                            hint = reader.readCard(tag, card)
-                        }
-                        else -> {}
+                        if (hint == HINT.STOP) break
                     }
-                    if (hint == HINT.STOP) break
                 }
+            } finally {
+                try { tag.close() } catch (_: Exception) {}
             }
-
-            tag.close()
         }
 
         val DFI_MF = byteArrayOf(0x3F, 0x00)

@@ -182,7 +182,8 @@ open class FeliCa {
             byteArrayOf(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xFF.toByte(), 0xFF.toByte())
         else rsp
     ) {
-        fun getStatusFlag1(): Int = data[0].toInt() and 0xFF
+        fun getStatusFlag1(): Int = data[10].toInt() and 0xFF
+        fun getStatusFlag2(): Int = data[11].toInt() and 0xFF
         fun isOkey(): Boolean = getStatusFlag1() == STA1_NORMAL
     }
 

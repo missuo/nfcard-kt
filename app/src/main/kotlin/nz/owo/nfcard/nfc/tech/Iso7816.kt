@@ -469,13 +469,10 @@ open class Iso7816 {
                         for (i in r) rsp[pos++] = i
                     }
                     if (r[n] != CH_STA_MORE) break
-                    val s = r[n + 1]
-                    if (s.toInt() != 0) {
-                        c = CMD_GETRESPONSE.clone()
-                    } else {
-                        rsp!![rsp.size - 1] = CH_STA_OK
-                        break
-                    }
+                    // SW=61xx: xx bytes remaining, send GET RESPONSE with Le=xx
+                    // SW=6100: unknown remaining length, send GET RESPONSE with Le=00
+                    c = CMD_GETRESPONSE.clone()
+                    c[c.size - 1] = r[n + 1]  // Le = SW2 (0x00 means max)
                 }
                 return rsp ?: Response.ERROR
             } catch (e: Exception) {

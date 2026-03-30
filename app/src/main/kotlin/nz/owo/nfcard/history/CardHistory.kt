@@ -81,16 +81,24 @@ class CardHistoryManager(context: Context) {
         val json = prefs.getString("entries", null) ?: return emptyList()
         return try {
             val arr = JSONArray(json)
-            (0 until arr.length()).map { i ->
-                val obj = arr.getJSONObject(i)
-                HistoryEntry(
-                    timestamp = obj.getLong("t"),
-                    cardType = obj.optString("type", ""),
-                    serial = obj.optString("serial", ""),
-                    balance = obj.optString("balance", ""),
-                    plainText = obj.optString("text", ""),
-                )
+            val result = mutableListOf<HistoryEntry>()
+            for (i in 0 until arr.length()) {
+                try {
+                    val obj = arr.getJSONObject(i)
+                    result.add(
+                        HistoryEntry(
+                            timestamp = obj.getLong("t"),
+                            cardType = obj.optString("type", ""),
+                            serial = obj.optString("serial", ""),
+                            balance = obj.optString("balance", ""),
+                            plainText = obj.optString("text", ""),
+                        )
+                    )
+                } catch (_: Exception) {
+                    // Skip malformed entry, don't lose the rest
+                }
             }
+            result
         } catch (e: Exception) {
             emptyList()
         }

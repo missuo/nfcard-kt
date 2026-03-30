@@ -362,6 +362,7 @@ private fun PassportResult(data: PassportData, onReset: () -> Unit) {
             HorizontalDivider(color = ext.splitter)
             Spacer(modifier = Modifier.height(12.dp))
 
+            // Basic info (DG1)
             InfoRow(stringResource(R.string.passport_field_doc_number), data.documentNumber)
             InfoRow(stringResource(R.string.passport_field_nationality), data.nationality)
             InfoRow(stringResource(R.string.passport_field_issuer), data.issuingState)
@@ -372,8 +373,58 @@ private fun PassportResult(data: PassportData, onReset: () -> Unit) {
             })
             InfoRow(stringResource(R.string.passport_field_dob), data.dateOfBirth)
             InfoRow(stringResource(R.string.passport_field_expiry), data.dateOfExpiry)
-            if (data.personalNumber.isNotEmpty()) {
-                InfoRow(stringResource(R.string.passport_field_personal_number), data.personalNumber)
+            InfoRow(stringResource(R.string.passport_field_personal_number), data.personalNumber)
+
+            // DG11 - Additional personal details
+            if (data.fullName.isNotEmpty() || data.placeOfBirth.isNotEmpty() ||
+                data.permanentAddress.isNotEmpty() || data.telephone.isNotEmpty() ||
+                data.profession.isNotEmpty()
+            ) {
+                Spacer(modifier = Modifier.height(12.dp))
+                HorizontalDivider(color = ext.splitter)
+                Spacer(modifier = Modifier.height(12.dp))
+                SectionLabel(stringResource(R.string.passport_section_personal))
+                Spacer(modifier = Modifier.height(4.dp))
+                InfoRow(stringResource(R.string.passport_field_full_name), data.fullName)
+                InfoRow(stringResource(R.string.passport_field_place_of_birth), data.placeOfBirth)
+                InfoRow(stringResource(R.string.passport_field_address), data.permanentAddress)
+                InfoRow(stringResource(R.string.passport_field_telephone), data.telephone)
+                InfoRow(stringResource(R.string.passport_field_profession), data.profession)
+            }
+
+            // DG12 - Document details
+            if (data.issuingAuthority.isNotEmpty() || data.dateOfIssue.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(12.dp))
+                HorizontalDivider(color = ext.splitter)
+                Spacer(modifier = Modifier.height(12.dp))
+                SectionLabel(stringResource(R.string.passport_section_document))
+                Spacer(modifier = Modifier.height(4.dp))
+                InfoRow(stringResource(R.string.passport_field_issuing_authority), data.issuingAuthority)
+                InfoRow(stringResource(R.string.passport_field_date_of_issue), data.dateOfIssue)
+                InfoRow(stringResource(R.string.passport_field_endorsements), data.endorsements)
+            }
+
+            // DG13 - Optional details
+            InfoRow(stringResource(R.string.passport_field_optional_details), data.optionalDetails)
+
+            // DG16 - Persons to notify
+            InfoRow(stringResource(R.string.passport_field_emergency_contact), data.personsToNotify)
+
+            // DG7 - Signature
+            if (data.signature != null) {
+                Spacer(modifier = Modifier.height(12.dp))
+                HorizontalDivider(color = ext.splitter)
+                Spacer(modifier = Modifier.height(12.dp))
+                SectionLabel(stringResource(R.string.passport_section_signature))
+                Spacer(modifier = Modifier.height(8.dp))
+                Image(
+                    bitmap = data.signature.asImageBitmap(),
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(4.dp)),
+                )
             }
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -438,6 +489,17 @@ private fun InfoRow(label: String, value: String) {
             )
         }
     }
+}
+
+@Composable
+private fun SectionLabel(text: String) {
+    val ext = NFCardThemeDefaults.extendedColors
+    Text(
+        text = text,
+        fontWeight = FontWeight.Bold,
+        fontSize = 14.sp,
+        color = ext.label.copy(alpha = 0.7f),
+    )
 }
 
 // YYMMDD -> YYYYMMDD (for MRZ OCR auto-fill, always treat as recent dates)
