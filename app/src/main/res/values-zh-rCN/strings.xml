@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NFCard</string>
+
+    <string name="prop_serial">卡号：\u0020</string>
+    <string name="prop_param">参数：\u0020</string>
+    <string name="prop_version">版本：\u0020</string>
+    <string name="prop_date">生效：\u0020</string>
+    <string name="prop_currency">币种：\u0020</string>
+    <string name="prop_count">交易：\u0020</string>
+    <string name="prop_ecash">电子现金：\u0020</string>
+    <string name="prop_balance">余额：\u0020</string>
+    <string name="prop_tlimit">单笔上限：\u0020</string>
+    <string name="prop_dlimit">圈存上限：\u0020</string>
+    <string name="prop_olimit">透支上限：\u0020</string>
+    <string name="prop_translog">交易记录：</string>
+    <string name="prop_access">访问受限</string>
+
+    <string name="cur_usd">美元</string>
+    <string name="cur_cny">元</string>
+    <string name="cur_hkd">港币</string>
+
+    <string name="app_unknown">未知卡</string>
+    <string name="app_shenzhentong">深圳通</string>
+    <string name="app_quickpass">银联闪付卡</string>
+    <string name="app_octopus_hk">香港八达通</string>
+    <string name="app_changantong">长安通</string>
+    <string name="app_wuhantong">武汉城市一卡通</string>
+    <string name="app_beijing">北京市政交通卡</string>
+    <string name="app_shanghai">上海公交卡</string>
+    <string name="app_debit">借记卡（闪付）</string>
+    <string name="app_credit">信用卡（闪付）</string>
+    <string name="app_qcredit">准贷记卡（闪付）</string>
+    <string name="app_tunion_ep">交通联合卡（基础账户）</string>
+    <string name="app_tunion_ec">交通联合卡（扩展账户）</string>
+    <string name="app_cityunion">城市一卡通（%1$s）</string>
+    <string name="app_lingnanpass">岭南通</string>
+    <string name="zip_unknown">未知城市</string>
+
+    <string name="nfc_not_supported">没有找到 NFC 硬件，程序无法工作。</string>
+    <string name="nfc_disabled">NFC 已关闭，需先打开。</string>
+    <string name="nfc_disabled_action">可在系统设置 - 无线和网络里开启。</string>
+    <string name="nfc_no_card">没有卡片信息，请将卡片靠近手机后盖上的 NFC 天线进行读卡。</string>
+    <string name="nfc_error">读卡过程中发生错误。读卡时请将卡片靠近手机后盖上的 NFC 天线并持续几秒钟，以便程序读取信息。多次失败时可以尝试关闭 NFC 然后重新打开，请勿过早移开卡片。</string>
+    <string name="nfc_unknown_card">未知卡片</string>
+    <string name="nfc_unknown_action">可在这里查看支持的卡片类型。</string>
+    <string name="nfc_ready_title">准备就绪</string>
+    <string name="nfc_ready_hint">请将公交卡、银行卡或其他 NFC 卡片贴近手机背面进行识别。</string>
+    <string name="nfc_reading">正在读卡…</string>
+
+    <string name="action_copy">复制</string>
+    <string name="action_share">分享</string>
+    <string name="action_back">返回</string>
+    <string name="info_copied">卡片信息已经拷贝到剪贴板</string>
+
+    <string name="nav_scan">扫描</string>
+    <string name="nav_passport">护照</string>
+    <string name="nav_history">历史</string>
+    <string name="nav_about">关于</string>
+
+    <!-- Passport -->
+    <string name="passport_title">读取电子护照</string>
+    <string name="passport_instruction">请输入护照资料页底部机读区（MRZ）中的信息。</string>
+    <string name="passport_doc_number">护照号码</string>
+    <string name="passport_dob">出生日期（YYYYMMDD）</string>
+    <string name="passport_expiry">有效期截止（YYYYMMDD）</string>
+    <string name="passport_scan_mrz">扫描 MRZ 机读区</string>
+    <string name="passport_scan">扫描护照</string>
+    <string name="passport_tap">准备就绪</string>
+    <string name="passport_tap_hint">请将护照紧贴手机背面，保持不动。读取照片可能需要 10-20 秒，请勿移开。</string>
+    <string name="passport_error">读取护照失败</string>
+    <string name="passport_retry">重试</string>
+    <string name="passport_scan_another">扫描其他护照</string>
+    <string name="passport_field_doc_number">证件号码</string>
+    <string name="passport_field_type">类型</string>
+    <string name="passport_field_nationality">国籍</string>
+    <string name="passport_field_gender">性别</string>
+    <string name="passport_field_dob">出生日期</string>
+    <string name="passport_field_expiry">有效期</string>
+    <string name="passport_field_issuer">签发国</string>
+    <string name="passport_field_personal_number">个人编号</string>
+    <string name="passport_gender_male">男</string>
+    <string name="passport_gender_female">女</string>
+    <string name="passport_type_passport">护照</string>
+    <string name="passport_type_id">身份证件</string>
+    <string name="passport_type_visa">签证</string>
+    <string name="passport_type_crew">机组人员证件</string>
+    <string name="passport_sub_ordinary">普通护照</string>
+    <string name="passport_sub_diplomatic">外交护照</string>
+    <string name="passport_sub_service">公务护照</string>
+
+    <string name="history_title">识别历史</string>
+    <string name="history_empty">暂无识别记录</string>
+    <string name="history_clear">清空历史</string>
+
+    <string name="about_description">NFCard 使用手机 NFC 读取非接触式 IC 卡中的信息。\n\n支持 ISO7816-4、FeliCa 智能卡，用来读取电子钱包（主要是公交卡）、电子现金（如闪付卡）账户中没有设置读取限制的有效期、脱机余额、交易记录。\n\n已经确认可以读出的卡片有：深圳通、上海公交卡、香港八达通、北京市政一卡通、长安通、武汉城市一卡通、岭南通、银联闪付卡、交通联合卡（含电子现金）、城市一卡通互联互通卡。</string>
+    <string name="about_credits_title">致谢</string>
+    <string name="about_credits_body">本项目基于 Sinpo Lib 开发的 NFCard 使用 Kotlin 重写，采用现代 Android SDK 和 Jetpack Compose 构建，并新增了更多卡片支持。</string>
+    <string name="about_author_title">作者</string>
+    <string name="about_source_title">源代码</string>
+    <string name="about_license_title">许可协议</string>
+    <string name="about_license_body">本程序免费、开源，遵照自由软件基金会的通用公共授权第三版（GNU GPLv3）。</string>
+</resources>

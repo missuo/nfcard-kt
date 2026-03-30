@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NFCard</string>
+
+    <!-- Card properties -->
+    <string name="prop_serial">Serial:\u0020</string>
+    <string name="prop_param">Parameter:\u0020</string>
+    <string name="prop_version">Version:\u0020</string>
+    <string name="prop_date">Validity:\u0020</string>
+    <string name="prop_currency">Currency:\u0020</string>
+    <string name="prop_count">Transactions:\u0020</string>
+    <string name="prop_ecash">E-Cash:\u0020</string>
+    <string name="prop_balance">Balance:\u0020</string>
+    <string name="prop_tlimit">EC Single Transaction Limit:\u0020</string>
+    <string name="prop_dlimit">EC Balance Limit:\u0020</string>
+    <string name="prop_olimit">Overdraft limit:\u0020</string>
+    <string name="prop_translog">Transaction Logs:</string>
+    <string name="prop_access">Access denied</string>
+
+    <!-- Currency -->
+    <string name="cur_usd">USD</string>
+    <string name="cur_cny">CNY</string>
+    <string name="cur_hkd">HKD</string>
+
+    <!-- Application names -->
+    <string name="app_unknown">Unknown Application</string>
+    <string name="app_shenzhentong">Shenzhen Tong</string>
+    <string name="app_quickpass">QuickPass (China UnionPay)</string>
+    <string name="app_octopus_hk">Octopus Card (Hong Kong)</string>
+    <string name="app_changantong">Changan Tong</string>
+    <string name="app_wuhantong">Wuhan City Smart Card</string>
+    <string name="app_beijing">Beijing Municipal Card</string>
+    <string name="app_shanghai">Shanghai Card</string>
+    <string name="app_debit">Debit Card (QuickPass)</string>
+    <string name="app_credit">Credit Card (QuickPass)</string>
+    <string name="app_qcredit">Quasi-credit cards (QuickPass)</string>
+    <string name="app_tunion_ep">T-Union (Base)</string>
+    <string name="app_tunion_ec">T-Union (Expanded)</string>
+    <string name="app_cityunion">City Union ( %1$s )</string>
+    <string name="app_lingnanpass">Lingnan Pass</string>
+    <string name="zip_unknown">Unknown city</string>
+
+    <!-- NFC status messages -->
+    <string name="nfc_not_supported">No NFC hardware found, NFCard will NOT work.</string>
+    <string name="nfc_disabled">NFC hardware has been disabled. Please enable it first.</string>
+    <string name="nfc_disabled_action">Touch HERE to turn it on.</string>
+    <string name="nfc_no_card">No card has been read. Please hold the card near the back of your phone and try again.</string>
+    <string name="nfc_error">Error occurred when reading card. Please hold the card close to the NFC antenna and keep it steady for a few seconds. If it fails repeatedly, try toggling NFC off and on.</string>
+    <string name="nfc_unknown_card">Unknown card</string>
+    <string name="nfc_unknown_action">Touch HERE to see currently supported cards.</string>
+    <string name="nfc_ready_title">Ready to Read</string>
+    <string name="nfc_ready_hint">Hold a transit card, bank card, or other NFC card against the back of your phone.</string>
+    <string name="nfc_reading">Reading card…</string>
+
+    <!-- Actions -->
+    <string name="action_copy">Copy</string>
+    <string name="action_share">Share</string>
+    <string name="action_back">Back</string>
+    <string name="info_copied">Card information has been copied to clipboard</string>
+
+    <!-- Navigation -->
+    <string name="nav_scan">Scan</string>
+    <string name="nav_passport">Passport</string>
+    <string name="nav_history">History</string>
+    <string name="nav_about">About</string>
+
+    <!-- Passport -->
+    <string name="passport_title">Read Electronic Passport</string>
+    <string name="passport_instruction">Enter the information from the MRZ (machine readable zone) at the bottom of your passport data page.</string>
+    <string name="passport_doc_number">Document Number</string>
+    <string name="passport_dob">Date of Birth (YYYYMMDD)</string>
+    <string name="passport_expiry">Date of Expiry (YYYYMMDD)</string>
+    <string name="passport_scan_mrz">Scan MRZ with Camera</string>
+    <string name="passport_scan">Scan Passport</string>
+    <string name="passport_tap">Ready to Scan</string>
+    <string name="passport_tap_hint">Hold your passport firmly against the back of your phone and do NOT move it. Reading the photo may take 10-20 seconds.</string>
+    <string name="passport_error">Failed to Read Passport</string>
+    <string name="passport_retry">Try Again</string>
+    <string name="passport_scan_another">Scan Another</string>
+    <string name="passport_field_doc_number">Document No.</string>
+    <string name="passport_field_type">Type</string>
+    <string name="passport_field_nationality">Nationality</string>
+    <string name="passport_field_gender">Gender</string>
+    <string name="passport_field_dob">Born</string>
+    <string name="passport_field_expiry">Expiry</string>
+    <string name="passport_field_issuer">Issuer</string>
+    <string name="passport_field_personal_number">Personal No.</string>
+    <string name="passport_gender_male">Male</string>
+    <string name="passport_gender_female">Female</string>
+    <string name="passport_type_passport">Passport</string>
+    <string name="passport_type_id">ID Card</string>
+    <string name="passport_type_visa">Visa</string>
+    <string name="passport_type_crew">Crew Member Certificate</string>
+    <string name="passport_sub_ordinary">Ordinary Passport</string>
+    <string name="passport_sub_diplomatic">Diplomatic Passport</string>
+    <string name="passport_sub_service">Service Passport</string>
+
+    <!-- History -->
+    <string name="history_title">Reading History</string>
+    <string name="history_empty">No reading history yet</string>
+    <string name="history_clear">Clear history</string>
+
+    <!-- About -->
+    <string name="about_description">NFCard reads contactless IC card information using NFC hardware.\n\nSupports ISO7816-4 and FeliCa compliant e-purse/e-cash. It can read account validity, offline balance and transaction logs from these cards if no read restriction.\n\nConfirmed supported cards: Shenzhen Tong, Shanghai Card, Octopus Card (Hong Kong), Beijing Municipal Card, Changan Card, Wuhan City Smart Card, Lingnan Pass, QuickPass (China, e-cash), T-Union (China, e-purse &amp; e-cash), City Union (China).</string>
+    <string name="about_credits_title">Credits</string>
+    <string name="about_credits_body">This project is a Kotlin rewrite of the original NFCard by Sinpo Lib, with modernized Android SDK, Jetpack Compose UI, and additional card support.</string>
+    <string name="about_author_title">Author</string>
+    <string name="about_source_title">Source Code</string>
+    <string name="about_license_title">License</string>
+    <string name="about_license_body">This is free and open source software distributed under the GNU General Public License v3.</string>
+</resources>

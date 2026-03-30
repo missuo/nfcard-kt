@@ -1,0 +1,91 @@
+# NFCard
+
+A modern Android NFC card reader app, rewritten in Kotlin from the original [sinpolib/nfcard](https://github.com/sinpolib/nfcard).
+
+NFCard reads contactless IC cards using NFC hardware. It can read account validity, offline balance, and transaction logs from transit cards, bank cards, and electronic passports.
+
+## Tech Stack
+
+| Component | Version / Detail |
+|---|---|
+| Language | Kotlin 2.1.10 |
+| UI | Jetpack Compose (Material 3) with Compose BOM 2025.02.00 |
+| Min SDK | 26 (Android 8.0) |
+| Target SDK | 35 (Android 15) |
+| Compile SDK | 35 |
+| Build System | Gradle 9.0 with Kotlin DSL |
+| AGP | 8.8.2 |
+| Architecture | Single Activity + Compose |
+| Passport Reading | JMRTD 0.7.42, scuba-sc-android 0.0.24, Spongy Castle 1.58 |
+| MRZ Scanning | CameraX 1.4.1 + Google ML Kit Text Recognition 16.0.1 |
+
+## Supported Cards
+
+### Transit Cards (ISO 7816 / PBOC)
+- Beijing Municipal Card (北京市政交通卡)
+- Wuhan City Smart Card (武汉城市一卡通)
+- City Union / Interoperable Cards (城市一卡通互联互通)
+- T-Union (交通联合卡)
+- Shenzhen Tong (深圳通)
+- Lingnan Pass (岭南通) **[NEW]**
+- Shanghai Card (上海公交卡)
+- Changan Tong (长安通)
+
+### Transit Cards (FeliCa)
+- Octopus Card, Hong Kong (八达通)
+- Shenzhen Tong, FeliCa version (深圳通 FeliCa 版)
+
+### Bank Cards (EMV / PBOC)
+- China UnionPay QuickPass Debit (银联闪付借记卡)
+- China UnionPay QuickPass Credit (银联闪付信用卡)
+- China UnionPay QuickPass Quasi-credit (银联闪付准贷记卡)
+
+### Identity Documents **[NEW]**
+- Electronic Passport (e-MRTD / ICAO Doc 9303)
+  - BAC / PACE authentication
+  - Personal info (name, nationality, date of birth, expiry)
+  - Face photo (JPEG / JPEG2000)
+  - MRZ camera scanning via ML Kit OCR
+
+## What's Changed from the Original
+
+### Complete Rewrite
+- **Java → Kotlin**: Entire codebase rewritten in idiomatic Kotlin
+- **SDK 22 → SDK 35**: From Android 5.1 era to Android 15, fixing all deprecated API usage
+- **XML Views → Jetpack Compose**: Modern declarative UI with Material 3 design
+- **AsyncTask → Coroutines**: Card reading uses Kotlin coroutines instead of the deprecated AsyncTask
+- **Gradle Groovy → Kotlin DSL**: Build scripts use type-safe Kotlin DSL with version catalogs
+
+### Bug Fixes
+- **PR [#33](https://github.com/sinpolib/nfcard/pull/33)**: Fixed `toStringR()` not padding zero when remainder < 10, which caused incorrect serial number display for Shanghai Card
+- **PendingIntent crash on Android 12+**: Added `FLAG_MUTABLE` flag
+- **NFC Beam removed**: Removed all NFC Beam (Android Beam) code, which was deleted in Android 10
+- **ClipboardManager**: Migrated from deprecated `android.text.ClipboardManager` to `android.content.ClipboardManager`
+- **System status bar**: Proper light/dark icon handling via `enableEdgeToEdge()`
+
+### New Features
+- **Electronic Passport Reading**: Full e-passport support with BAC/PACE authentication, DG1 personal info, DG2 face photo decoding (JPEG + JPEG2000 via JJ2000)
+- **MRZ Camera Scanning**: Scan passport MRZ zone with camera using ML Kit OCR to auto-fill document number, date of birth, and expiry date
+- **Lingnan Pass Support**: Added dedicated reader for Lingnan Pass (岭南通) transit cards
+- **Reading History**: Automatically saves card reading results (up to 50 entries) with card type, serial number, balance, and full details
+- **Light / Dark Mode**: Automatic theme switching following system preference
+- **Bottom Navigation**: Tab-based navigation (Scan / Passport / History / About)
+- **i18n**: Full localization in English, Simplified Chinese (简体中文), and Traditional Chinese (繁體中文) with proper CJK-Latin spacing
+
+## Building
+
+1. Open the project in Android Studio
+2. Sync Gradle
+3. Build → Build APK
+
+## Credits
+
+This project is a Kotlin rewrite of [NFCard](https://github.com/sinpolib/nfcard) originally created by [Sinpo Lib](https://github.com/sinpolib). The passport reading implementation references [AndroidPassportReader](https://github.com/jllarraz/AndroidPassportReader) by jllarraz.
+
+## Author
+
+**Vincent Yang** - [@m1ssuo](https://x.com/m1ssuo) - [GitHub](https://github.com/missuo)
+
+## License
+
+This project is licensed under the GNU General Public License v3.0 - see the [LICENSE](LICENSE) file for details.
