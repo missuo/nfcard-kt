@@ -32,6 +32,10 @@ class CardHistoryManager(context: Context) {
 
         val app = apps.first()
         val cardType = app.getProperty(Spec.PROP.ID)?.toString() ?: ""
+
+        // Skip bank cards from history for privacy
+        val id = app.getProperty(Spec.PROP.ID)
+        if (id == Spec.APP.DEBIT || id == Spec.APP.CREDIT || id == Spec.APP.QCREDIT) return
         val serial = app.getStringProperty(Spec.PROP.SERIAL)
         val balance = run {
             val b = app.getProperty(Spec.PROP.BALANCE) as? Float

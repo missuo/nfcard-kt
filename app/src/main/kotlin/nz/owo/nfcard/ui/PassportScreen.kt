@@ -221,6 +221,8 @@ private fun MrzCameraPreview(
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val executor = remember { Executors.newSingleThreadExecutor() }
+    val cameraProviderRef = remember { mutableStateOf<ProcessCameraProvider?>(null) }
+    val analyzerRef = remember { mutableStateOf<MrzAnalyzer?>(null) }
 
     AndroidView(
         factory = { ctx ->
@@ -228,17 +230,16 @@ private fun MrzCameraPreview(
             val cameraProviderFuture = ProcessCameraProvider.getInstance(ctx)
             cameraProviderFuture.addListener({
                 val cameraProvider = cameraProviderFuture.get()
+                cameraProviderRef.value = cameraProvider
                 val preview = Preview.Builder().build().also {
                     it.surfaceProvider = previewView.surfaceProvider
                 }
+                val analyzer = MrzAnalyzer { mrz -> onMrzDetected(mrz) }
+                analyzerRef.value = analyzer
                 val analysis = ImageAnalysis.Builder()
                     .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                     .build()
-                    .also {
-                        it.setAnalyzer(executor, MrzAnalyzer { mrz ->
-                            onMrzDetected(mrz)
-                        })
-                    }
+                    .also { it.setAnalyzer(executor, analyzer) }
 
                 try {
                     cameraProvider.unbindAll()
@@ -259,6 +260,8 @@ private fun MrzCameraPreview(
 
     DisposableEffect(Unit) {
         onDispose {
+            cameraProviderRef.value?.unbindAll()
+            analyzerRef.value?.close()
             executor.shutdown()
         }
     }
@@ -437,11 +440,12 @@ private fun InfoRow(label: String, value: String) {
     }
 }
 
-// YYMMDD -> YYYYMMDD
+// YYMMDD -> YYYYMMDD (for MRZ OCR auto-fill, always treat as recent dates)
 private fun yymmddToYyyymmdd(yymmdd: String): String {
     if (yymmdd.length != 6) return yymmdd
     val yy = yymmdd.substring(0, 2).toIntOrNull() ?: return yymmdd
-    val prefix = if (yy > 70) "19" else "20"
+    val currentYY = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR) % 100
+    val prefix = if (yy <= currentYY) "20" else "19"
     return "$prefix$yymmdd"
 }
 

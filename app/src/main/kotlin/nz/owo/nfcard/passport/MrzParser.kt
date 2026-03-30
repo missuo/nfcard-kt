@@ -5,7 +5,8 @@ package nz.owo.nfcard.passport
  * TD3 format (passport): 2 lines of 44 characters each.
  *
  * Line 1: P<ISSSURNAME<<GIVEN<NAMES<<<<<<<<<<<<<<<<<<
- * Line 2: DOCNUMBER<CNTYYMMDDSGENDERYYMMDDPERSONAL<<CK
+ * Line 2: DOCNUMBER#CNTDOB#GENDEREXP#PERSONAL######CK
+ *          0-------89 1013-189 2021-269 27------4142-43
  */
 data class MrzResult(
     val documentNumber: String,
@@ -14,9 +15,6 @@ data class MrzResult(
 )
 
 object MrzParser {
-
-    private val TD3_LINE2 = Regex("[A-Z0-9<]{44}")
-    private val TD3_LINE2_RELAXED = Regex("[A-Z0-9<O]{30,44}")
 
     /**
      * Try to extract MRZ data from OCR text.
@@ -31,7 +29,6 @@ object MrzParser {
             .map { it.trim() }
             .filter { it.length >= 30 }
 
-        // Find the second line of TD3 MRZ (starts with document number, not "P<")
         for (line in lines) {
             val padded = line.padEnd(44, '<')
             if (padded.length >= 44 && !padded.startsWith("P<") && !padded.startsWith("P0")) {
@@ -45,25 +42,22 @@ object MrzParser {
 
     private fun parseTD3Line2(line: String): MrzResult? {
         try {
-            // Positions in TD3 line 2:
-            // 0-8: Document number (9 chars)
-            // 9: Check digit
-            // 10-12: Nationality
-            // 13-18: Date of birth YYMMDD
-            // 19: Check digit
-            // 20: Gender
-            // 21-26: Date of expiry YYMMDD
-            // 27-41: Personal number + check digit
-            // 42-43: Overall check digits
-
-            val docNumber = line.substring(0, 9).replace("<", "").trim()
-            if (docNumber.isEmpty()) return null
-
+            val docNumberRaw = line.substring(0, 9)
+            val docCheckDigit = line[9]
             val dob = line.substring(13, 19)
-            if (!isValidDate(dob)) return null
-
+            val dobCheckDigit = line[19]
             val expiry = line.substring(21, 27)
+            val expiryCheckDigit = line[27]
+
+            val docNumber = docNumberRaw.replace("<", "").trim()
+            if (docNumber.isEmpty()) return null
+            if (!isValidDate(dob)) return null
             if (!isValidDate(expiry)) return null
+
+            // Verify check digits (ICAO 9303 Part 3)
+            if (!verifyCheckDigit(docNumberRaw, docCheckDigit)) return null
+            if (!verifyCheckDigit(dob, dobCheckDigit)) return null
+            if (!verifyCheckDigit(expiry, expiryCheckDigit)) return null
 
             return MrzResult(
                 documentNumber = docNumber,
@@ -73,6 +67,30 @@ object MrzParser {
         } catch (e: Exception) {
             return null
         }
+    }
+
+    /**
+     * ICAO 9303 check digit calculation.
+     * Each character is assigned a value, multiplied by weights 7, 3, 1 cyclically,
+     * summed, and the result mod 10 must equal the check digit.
+     */
+    private fun verifyCheckDigit(data: String, check: Char): Boolean {
+        if (!check.isDigit()) return false
+        val weights = intArrayOf(7, 3, 1)
+        var sum = 0
+        for (i in data.indices) {
+            val value = charValue(data[i])
+            if (value < 0) return false
+            sum += value * weights[i % 3]
+        }
+        return (sum % 10) == (check - '0')
+    }
+
+    private fun charValue(c: Char): Int = when (c) {
+        in '0'..'9' -> c - '0'
+        in 'A'..'Z' -> c - 'A' + 10
+        '<' -> 0
+        else -> -1
     }
 
     private fun isValidDate(yymmdd: String): Boolean {

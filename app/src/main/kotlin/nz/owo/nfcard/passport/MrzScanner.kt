@@ -15,10 +15,16 @@ class MrzAnalyzer(
 
     private val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
     private var processing = false
+    private var closed = false
+
+    fun close() {
+        closed = true
+        recognizer.close()
+    }
 
     @OptIn(ExperimentalGetImage::class)
     override fun analyze(imageProxy: ImageProxy) {
-        if (processing) {
+        if (processing || closed) {
             imageProxy.close()
             return
         }

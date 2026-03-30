@@ -69,6 +69,10 @@
     <string name="passport_tap">準備就緒</string>
     <string name="passport_tap_hint">請將護照緊貼手機背面，保持不動。讀取照片可能需要 10-20 秒，請勿移開。</string>
     <string name="passport_error">讀取護照失敗</string>
+    <string name="passport_error_not_passport">這似乎不是電子護照。請使用帶有電子護照標誌的護照。</string>
+    <string name="passport_error_auth">認證失敗。請檢查護照號碼、出生日期和有效期是否輸入正確。</string>
+    <string name="passport_error_tag_lost">連線中斷。請將護照緊貼手機背面，在整個讀取過程中不要移動。</string>
+    <string name="passport_error_generic">讀取護照時發生錯誤，請重試。</string>
     <string name="passport_retry">重試</string>
     <string name="passport_scan_another">掃描其他護照</string>
     <string name="passport_field_doc_number">證件號碼</string>

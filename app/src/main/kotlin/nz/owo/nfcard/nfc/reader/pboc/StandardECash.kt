@@ -98,15 +98,16 @@ class StandardECash : StandardPboc() {
     }
 
     private fun collectTLVFromRecords(tag: Iso7816.StdTag, tlvs: Iso7816.BerHouse) {
+        // Info files
         for (sfi in 1..10) {
-            var r = tag.readRecord(sfi, 1)
-            var idx = 2
-            while (r.isOkey() && idx <= 10) {
+            for (idx in 1..10) {
+                val r = tag.readRecord(sfi, idx)
+                if (!r.isOkey()) break
                 Iso7816.BerTLV.extractPrimitives(tlvs, r)
-                r = tag.readRecord(sfi, idx++)
             }
         }
 
+        // Determine log file SFI
         val logEntry = tlvs.findFirst(0x9F4D.toShort())
         val s: Int
         val e: Int
@@ -119,13 +120,14 @@ class StandardECash : StandardPboc() {
             e = 31
         }
 
+        // Log files
         for (sfi in s..e) {
-            var r = tag.readRecord(sfi, 1)
-            val findOne = r.isOkey()
-            var idx = 2
-            while (r.isOkey() && idx <= 10) {
+            var findOne = false
+            for (idx in 1..10) {
+                val r = tag.readRecord(sfi, idx)
+                if (!r.isOkey()) break
+                findOne = true
                 tlvs.add(MARK_LOG, r)
-                r = tag.readRecord(sfi, idx++)
             }
             if (findOne) break
         }
@@ -135,7 +137,8 @@ class StandardECash : StandardPboc() {
         var pan = parseString(tlvs, 0x5A)
         if (pan != null) {
             if (pan.length > 19) pan = pan.substring(0, 19)
-            app.setProperty(Spec.PROP.SERIAL, pan)
+            // Mask PAN for privacy: show first 4 and last 4 digits only
+            app.setProperty(Spec.PROP.SERIAL, maskPan(pan))
         }
 
         val name = parseApplicationName(tlvs, pan)
@@ -279,5 +282,14 @@ class StandardECash : StandardPboc() {
         } catch (e: Exception) {
             return null
         }
+    }
+
+    private fun maskPan(pan: String): String {
+        val digits = pan.replace("[^0-9A-F]".toRegex(), "")
+        if (digits.length <= 8) return digits
+        val first4 = digits.substring(0, 4)
+        val last4 = digits.substring(digits.length - 4)
+        val masked = "*".repeat(digits.length - 8)
+        return "$first4$masked$last4"
     }
 }

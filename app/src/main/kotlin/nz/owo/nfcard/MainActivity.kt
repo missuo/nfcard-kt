@@ -96,9 +96,7 @@ class MainActivity : ComponentActivity() {
                         ) {
                             NavigationBarItem(
                                 selected = currentPage == Page.SCAN || currentPage == Page.CARD_INFO,
-                                onClick = {
-                                    if (currentPage != Page.CARD_INFO) currentPage = Page.SCAN
-                                },
+                                onClick = { currentPage = Page.SCAN },
                                 icon = { Icon(Icons.Default.Nfc, contentDescription = null) },
                                 label = { Text(stringResource(R.string.nav_scan)) },
                                 colors = navColors,
@@ -259,6 +257,9 @@ class MainActivity : ComponentActivity() {
     private fun handleIntent(intent: Intent) {
         val tag = nfcManager.getTag(intent) ?: return
 
+        // Prevent re-entrant reads
+        if (isReading) return
+
         // If waiting for passport scan, handle passport reading
         if (currentPage == Page.PASSPORT && passportState == PassportState.READY) {
             val mrz = pendingPassportMrz ?: return
@@ -271,7 +272,7 @@ class MainActivity : ComponentActivity() {
                     passportState = PassportState.RESULT
                 } catch (e: Exception) {
                     passportData = null
-                    passportError = e.message ?: e.javaClass.simpleName
+                    passportError = friendlyPassportError(e)
                     passportState = PassportState.RESULT
                 }
                 isReading = false
@@ -288,12 +289,29 @@ class MainActivity : ComponentActivity() {
             if (result.hasReadingException || result.isUnknownCard) {
                 card = null
                 currentPage = Page.SCAN
+                val msg = if (result.hasReadingException)
+                    getString(R.string.nfc_error)
+                else
+                    getString(R.string.nfc_unknown_card)
+                android.widget.Toast.makeText(this@MainActivity, msg, android.widget.Toast.LENGTH_SHORT).show()
             } else {
                 card = result
                 currentPage = Page.CARD_INFO
                 historyManager.save(result)
                 historyEntries = historyManager.load()
             }
+        }
+    }
+
+    private fun friendlyPassportError(e: Exception): String {
+        val msg = e.message?.lowercase() ?: ""
+        return when {
+            e is IllegalArgumentException -> getString(R.string.passport_error_not_passport)
+            "bac" in msg || "authentication" in msg || "6982" in msg || "security" in msg ->
+                getString(R.string.passport_error_auth)
+            "tag was lost" in msg || "transceive" in msg ->
+                getString(R.string.passport_error_tag_lost)
+            else -> getString(R.string.passport_error_generic)
         }
     }
 }

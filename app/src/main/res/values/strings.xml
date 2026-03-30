@@ -75,6 +75,10 @@
     <string name="passport_tap">Ready to Scan</string>
     <string name="passport_tap_hint">Hold your passport firmly against the back of your phone and do NOT move it. Reading the photo may take 10-20 seconds.</string>
     <string name="passport_error">Failed to Read Passport</string>
+    <string name="passport_error_not_passport">This does not appear to be an electronic passport. Please try with a passport that has the e-passport symbol.</string>
+    <string name="passport_error_auth">Authentication failed. Please check that the document number, date of birth, and expiry date are entered correctly.</string>
+    <string name="passport_error_tag_lost">Connection lost. Please hold the passport firmly against your phone and do not move it during the entire reading process.</string>
+    <string name="passport_error_generic">An error occurred while reading the passport. Please try again.</string>
     <string name="passport_retry">Try Again</string>
     <string name="passport_scan_another">Scan Another</string>
     <string name="passport_field_doc_number">Document No.</string>

@@ -16,6 +16,7 @@ import org.jmrtd.lds.LDSFileUtil
 import org.jmrtd.lds.PACEInfo
 import org.jmrtd.lds.icao.DG1File
 import org.jmrtd.lds.icao.DG2File
+import org.jmrtd.lds.icao.DG11File
 import org.jmrtd.lds.iso19794.FaceImageInfo
 import java.io.ByteArrayInputStream
 import java.io.DataInputStream
@@ -33,85 +34,107 @@ object PassportReader {
         dateOfExpiry: String,  // YYMMDD
     ): PassportData = withContext(Dispatchers.IO) {
         val isoDep = IsoDep.get(tag)
+            ?: throw IllegalArgumentException("Not an ISO-DEP tag. This may not be an electronic passport.")
         isoDep.timeout = 30000
         val maxBlockSize = isoDep.maxTransceiveLength.coerceAtMost(PassportService.DEFAULT_MAX_BLOCKSIZE)
 
         val cardService = CardService.getInstance(isoDep)
-        cardService.open()
-
-        val service = PassportService(
-            cardService,
-            PassportService.NORMAL_MAX_TRANCEIVE_LENGTH,
-            maxBlockSize,
-            false,
-            false,
-        )
-        service.open()
-
-        service.sendSelectApplet(false)
-
-        val bacKey = BACKey(documentNumber, dateOfBirth, dateOfExpiry)
-        var paceSucceeded = false
-
-        // Try PACE first
         try {
-            val cardAccessStream = service.getInputStream(PassportService.EF_CARD_ACCESS, maxBlockSize)
-            val cardAccessFile = CardAccessFile(cardAccessStream)
-            val paceInfos = cardAccessFile.securityInfos.filterIsInstance<PACEInfo>()
-            if (paceInfos.isNotEmpty()) {
-                val paceInfo = paceInfos.first()
-                val paceKeySpec = PACEKeySpec.createMRZKey(bacKey)
-                service.doPACE(
-                    paceKeySpec,
-                    paceInfo.objectIdentifier,
-                    PACEInfo.toParameterSpec(paceInfo.parameterId),
-                    paceInfo.parameterId,
+            cardService.open()
+
+            val service = PassportService(
+                cardService,
+                PassportService.NORMAL_MAX_TRANCEIVE_LENGTH,
+                maxBlockSize,
+                false,
+                false,
+            )
+            try {
+                service.open()
+                service.sendSelectApplet(false)
+
+                val bacKey = BACKey(documentNumber, dateOfBirth, dateOfExpiry)
+                var paceSucceeded = false
+
+                // Try PACE first
+                try {
+                    val cardAccessStream = service.getInputStream(PassportService.EF_CARD_ACCESS, maxBlockSize)
+                    val cardAccessFile = CardAccessFile(cardAccessStream)
+                    val paceInfos = cardAccessFile.securityInfos.filterIsInstance<PACEInfo>()
+                    if (paceInfos.isNotEmpty()) {
+                        val paceInfo = paceInfos.first()
+                        val paceKeySpec = PACEKeySpec.createMRZKey(bacKey)
+                        service.doPACE(
+                            paceKeySpec,
+                            paceInfo.objectIdentifier,
+                            PACEInfo.toParameterSpec(paceInfo.parameterId),
+                            paceInfo.parameterId,
+                        )
+                        paceSucceeded = true
+                        Log.d(TAG, "PACE succeeded")
+                    }
+                } catch (e: Exception) {
+                    Log.d(TAG, "PACE failed or not supported: ${e.message}")
+                }
+
+                // Fall back to BAC if PACE didn't work
+                if (!paceSucceeded) {
+                    service.doBAC(bacKey)
+                    Log.d(TAG, "BAC succeeded")
+                }
+
+                // Read DG1 - personal info
+                val dg1Stream = service.getInputStream(PassportService.EF_DG1, maxBlockSize)
+                val dg1File = LDSFileUtil.getLDSFile(PassportService.EF_DG1, dg1Stream) as DG1File
+                val mrzInfo = dg1File.mrzInfo
+
+                // Read DG11 - full dates with 4-digit year (optional, not all passports have it)
+                var dg11File: DG11File? = null
+                try {
+                    val dg11Stream = service.getInputStream(PassportService.EF_DG11, maxBlockSize)
+                    dg11File = LDSFileUtil.getLDSFile(PassportService.EF_DG11, dg11Stream) as DG11File
+                    Log.d(TAG, "DG11 read successfully: fullDOB=${dg11File.fullDateOfBirth}")
+                } catch (e: Exception) {
+                    Log.d(TAG, "DG11 not available: ${e.message}")
+                }
+
+                // Read DG2 - photo (large file, keep passport steady)
+                val photo = try {
+                    val dg2Stream = service.getInputStream(PassportService.EF_DG2, maxBlockSize)
+                    val dg2File = LDSFileUtil.getLDSFile(PassportService.EF_DG2, dg2Stream) as DG2File
+                    decodeFacePhoto(dg2File)
+                } catch (e: Exception) {
+                    Log.w(TAG, "Failed to read/decode DG2 photo", e)
+                    null
+                }
+
+                // Resolve dates: prefer DG11 (YYYYMMDD), fall back to DG1 (YYMMDD) with sliding window
+                val dateOfBirth = resolveDateOfBirth(dg11File, mrzInfo.dateOfBirth ?: "")
+                val dateOfExpiry = formatDate(mrzInfo.dateOfExpiry ?: "", isBirthDate = false)
+
+                PassportData(
+                    documentType = mrzInfo.documentCode?.trim() ?: "",
+                    documentNumber = mrzInfo.documentNumber?.trim() ?: "",
+                    surname = mrzInfo.primaryIdentifier?.trim() ?: "",
+                    givenNames = (mrzInfo.secondaryIdentifierComponents?.joinToString(" ") ?: "").trim(),
+                    nationality = mrzInfo.nationality?.trim() ?: "",
+                    gender = when (mrzInfo.gender.toString().uppercase()) {
+                        "M", "MALE" -> "M"
+                        "F", "FEMALE" -> "F"
+                        else -> "X"
+                    },
+                    dateOfBirth = dateOfBirth,
+                    dateOfExpiry = dateOfExpiry,
+                    issuingState = mrzInfo.issuingState?.trim() ?: "",
+                    personalNumber = mrzInfo.personalNumber?.replace("<", "")?.trim() ?: "",
+                    photo = photo,
                 )
-                paceSucceeded = true
-                Log.d(TAG, "PACE succeeded")
+            } finally {
+                try { service.close() } catch (_: Exception) {}
             }
-        } catch (e: Exception) {
-            Log.d(TAG, "PACE failed or not supported: ${e.message}")
+        } finally {
+            try { cardService.close() } catch (_: Exception) {}
         }
-
-        // Fall back to BAC if PACE didn't work
-        if (!paceSucceeded) {
-            service.doBAC(bacKey)
-            Log.d(TAG, "BAC succeeded")
-        }
-
-        // Read DG1 - personal info
-        val dg1Stream = service.getInputStream(PassportService.EF_DG1, maxBlockSize)
-        val dg1File = LDSFileUtil.getLDSFile(PassportService.EF_DG1, dg1Stream) as DG1File
-        val mrzInfo = dg1File.mrzInfo
-
-        // Read DG2 - photo (large file, keep passport steady)
-        val photo = try {
-            val dg2Stream = service.getInputStream(PassportService.EF_DG2, maxBlockSize)
-            val dg2File = LDSFileUtil.getLDSFile(PassportService.EF_DG2, dg2Stream) as DG2File
-            decodeFacePhoto(dg2File)
-        } catch (e: Exception) {
-            Log.w(TAG, "Failed to read/decode DG2 photo", e)
-            null
-        }
-
-        PassportData(
-            documentType = mrzInfo.documentCode?.trim() ?: "",
-            documentNumber = mrzInfo.documentNumber?.trim() ?: "",
-            surname = mrzInfo.primaryIdentifier?.trim() ?: "",
-            givenNames = (mrzInfo.secondaryIdentifierComponents?.joinToString(" ") ?: "").trim(),
-            nationality = mrzInfo.nationality?.trim() ?: "",
-            gender = when (mrzInfo.gender.toString().uppercase()) {
-                "M", "MALE" -> "M"
-                "F", "FEMALE" -> "F"
-                else -> "X"
-            },
-            dateOfBirth = formatDate(mrzInfo.dateOfBirth ?: ""),
-            dateOfExpiry = formatDate(mrzInfo.dateOfExpiry ?: ""),
-            issuingState = mrzInfo.issuingState?.trim() ?: "",
-            personalNumber = mrzInfo.personalNumber?.replace("<", "")?.trim() ?: "",
-            photo = photo,
-        )
     }
 
     private fun decodeFacePhoto(dg2File: DG2File): Bitmap? {
@@ -209,14 +232,48 @@ object PassportReader {
         )
     }
 
-    // Convert YYMMDD to YYYY-MM-DD
-    private fun formatDate(yymmdd: String): String {
+    /**
+     * Resolve date of birth using DG11 (authoritative YYYYMMDD) if available,
+     * otherwise fall back to DG1 MRZ (YYMMDD) with sliding window heuristic.
+     */
+    private fun resolveDateOfBirth(dg11File: DG11File?, mrzDob: String): String {
+        // DG11: full date of birth in YYYYMMDD format - authoritative source
+        if (dg11File != null) {
+            val fullDob = dg11File.fullDateOfBirth
+            if (fullDob != null && fullDob.length >= 8) {
+                val yyyy = fullDob.substring(0, 4)
+                val mm = fullDob.substring(4, 6)
+                val dd = fullDob.substring(6, 8)
+                Log.d(TAG, "Using DG11 full date of birth: $yyyy-$mm-$dd")
+                return "$yyyy-$mm-$dd"
+            }
+        }
+
+        // Fallback: DG1 MRZ with sliding window
+        Log.d(TAG, "DG11 not available, falling back to MRZ sliding window")
+        return formatDate(mrzDob, isBirthDate = true)
+    }
+
+    /**
+     * Convert YYMMDD to YYYY-MM-DD using sliding window.
+     * Birth dates: 20YY must not be in the future.
+     * Expiry dates: 20YY must be within 20 years of now.
+     */
+    private fun formatDate(yymmdd: String, isBirthDate: Boolean): String {
         if (yymmdd.length != 6) return yymmdd
         val yyStr = yymmdd.substring(0, 2)
         val yy = yyStr.toIntOrNull() ?: return yymmdd
         val mm = yymmdd.substring(2, 4)
         val dd = yymmdd.substring(4, 6)
-        val prefix = if (yy > 70) "19" else "20"
+        val currentYear = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR)
+        val currentYY = currentYear % 100
+        val prefix = if (isBirthDate) {
+            // Birth date must be in the past: if 20YY > current year, it's 19YY
+            if (yy <= currentYY) "20" else "19"
+        } else {
+            // Expiry date: 20YY unless absurdly far in the future (>20 years)
+            if (2000 + yy <= currentYear + 20) "20" else "19"
+        }
         return "$prefix$yyStr-$mm-$dd"
     }
 }
