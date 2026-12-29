@@ -1,9 +1,5 @@
 package nz.owo.nfcard.ui.icons
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AccountBalanceWallet
-import androidx.compose.material.icons.rounded.CreditCard
-import androidx.compose.material.icons.rounded.DirectionsTransit
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
@@ -248,25 +244,5 @@ object AppIcons {
                 close()
             }
         }.build()
-    }
-}
-
-/**
- * Picks a domain-accurate icon for a scanned NFC card based on its localized or canonical name.
- */
-fun cardCategoryIcon(cardName: String): ImageVector {
-    val lower = cardName.lowercase()
-    return when {
-        "quickpass" in lower || "debit" in lower || "credit" in lower ||
-            "闪付" in lower || "閃付" in lower || "借记" in lower ||
-            "储蓄" in lower || "儲蓄" in lower || "信用" in lower ||
-            "贷记" in lower || "貸記" in lower || "hyundai" in lower || "现代" in lower || "現代" in lower ->
-            Icons.Rounded.CreditCard
-
-        "edy" in lower || "nanaco" in lower || "waon" in lower ||
-            "k-cash" in lower || "flashpay" in lower || "cepas" in lower ->
-            Icons.Rounded.AccountBalanceWallet
-
-        else -> Icons.Rounded.DirectionsTransit
     }
 }

@@ -48,8 +48,7 @@ import nz.owo.nfcard.ui.components.DetailTopBar
 import nz.owo.nfcard.ui.components.KeyValueRow
 import nz.owo.nfcard.ui.components.SectionCard
 import nz.owo.nfcard.ui.components.SectionHeader
-import nz.owo.nfcard.ui.components.TonalIconBox
-import nz.owo.nfcard.ui.icons.cardCategoryIcon
+import nz.owo.nfcard.ui.components.CardBadge
 import nz.owo.nfcard.ui.theme.NFCardThemeDefaults
 
 @Composable
@@ -133,11 +132,7 @@ private fun CardApplicationSection(app: CardApplicationSnapshot) {
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TonalIconBox(
-                icon = cardCategoryIcon(app.name),
-                size = 44.dp,
-                iconSize = 24.dp,
-            )
+            CardBadge(app.name)
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(

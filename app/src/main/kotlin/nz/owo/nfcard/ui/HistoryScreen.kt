@@ -53,8 +53,8 @@ import nz.owo.nfcard.spec.Spec
 import nz.owo.nfcard.history.CertificateStatus
 import nz.owo.nfcard.history.HistoryEntry
 import nz.owo.nfcard.history.HistoryKind
-import nz.owo.nfcard.ui.components.TonalIconBox
-import nz.owo.nfcard.ui.icons.cardCategoryIcon
+import nz.owo.nfcard.ui.components.CardBadge
+import nz.owo.nfcard.ui.components.IconBadge
 import nz.owo.nfcard.ui.icons.AppIcons
 import nz.owo.nfcard.ui.theme.NFCardThemeDefaults
 
@@ -276,13 +276,11 @@ private fun HistoryItemCard(
                 .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TonalIconBox(
-                icon = if (isPassport) AppIcons.PassportFilled else cardCategoryIcon(entry.title),
-                containerColor = iconBg,
-                iconTint = iconTint,
-                size = 44.dp,
-                iconSize = 22.dp,
-            )
+            if (isPassport) {
+                IconBadge(AppIcons.PassportFilled, containerColor = iconBg, iconTint = iconTint)
+            } else {
+                CardBadge(entry.title)
+            }
 
             Spacer(modifier = Modifier.width(12.dp))
 

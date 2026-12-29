@@ -178,6 +178,7 @@ Projects it is based on or refers to:
 - [CoreExtendedNFC](https://github.com/Lakr233/CoreExtendedNFC) by @Lakr233: readers for Japan, South Korea, Singapore and Wellington ([MIT](licenses/CoreExtendedNFC-MIT.txt))
 - [Metrodroid](https://github.com/metrodroid/metrodroid): readers for Opal, Clipper and ORCA, Japanese station names and card issuers, the current Octopus offset, and test data (GPL-3.0-or-later)
 - [FareBot](https://github.com/codebutler/farebot): Suica, PASMO and ICOCA test data (GPL-3.0)
+- [Wikimedia Commons](https://commons.wikimedia.org/) and Wikipedia: most of the card logos. The others come from the issuers' own sites and apps
 - [AndroidPassportReader](https://github.com/jllarraz/AndroidPassportReader) by jllarraz: reference for passport reading
 - [passportcerts](https://github.com/hannob/passportcerts) by Hanno Böck: research and data on weak passport certificates
 - [ICAO](https://pkddownload1.icao.int/CRLs/CHN.crl): list of revoked Chinese passport certificates
@@ -194,3 +195,7 @@ Libraries:
 ## License
 
 This project is licensed under the GNU General Public License v3.0 - see the [LICENSE](LICENSE) file for details.
+
+## Trademarks
+
+The card names and logos belong to their owners and are used only to identify the cards. They are not covered by this project's license, and NFCard is not affiliated with or endorsed by the owners. If you own one and want it removed, please open an issue.
