@@ -94,7 +94,7 @@ Open the project in Android Studio, or build from the command line with JDK 25 a
 
 GitHub Actions runs the tests and builds the APK on every push. Pushing a `v*` tag that matches `versionName` publishes a release.
 
-The APKs on the [Releases](https://github.com/missuo/nfcard-kt/releases) page from v1.1.0 on are unsigned. Android will not install them until you sign them with your own key:
+On the [Releases](https://github.com/missuo/nfcard-kt/releases) page, files ending in `-debug.apk` can be installed directly. Files ending in `-unsigned.apk` are smaller, but Android will not install them until you sign them with your own key:
 
 ```bash
 apksigner sign --ks your-key.jks NFCard-v1.1.0-unsigned.apk
