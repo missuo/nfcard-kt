@@ -1,8 +1,119 @@
 # NFCard
 
-A modern Android NFC card reader built with Kotlin and Jetpack Compose.
+An NFC card reader for Android, built with Kotlin and Jetpack Compose.
 
-NFCard reads contactless IC cards using NFC hardware. It can read account validity, offline balance, and transaction logs from transit cards, bank cards, and electronic passports.
+NFCard reads transit cards, prepaid cards, bank cards and electronic passports with your phone's NFC reader. It shows the balance, validity and recent transactions stored on the card. Everything is read and checked on the phone.
+
+- [Supported cards](#supported-cards)
+- [Features](#features)
+- [Download](#download)
+- [Building](#building)
+
+## Supported Cards
+
+**Status:** ✅ confirmed with physical cards, here or in the original NFCard · 🧪 checked only against card dumps and test data from other projects
+
+If you have a 🧪 card, please [open an issue](https://github.com/missuo/nfcard-kt/issues) and say whether it works.
+
+### Mainland China and Hong Kong
+
+| Card | Type | What is read | Status |
+|---|---|---|---|
+| Octopus (八达通), Hong Kong | FeliCa | Balance | ✅ |
+| Shenzhen Tong (深圳通) | ISO 7816 | Balance, validity, transactions | ✅ |
+| Shenzhen Tong (深圳通), older version | FeliCa | Balance | ✅ |
+| Shanghai Card (上海公交卡) | ISO 7816 | Balance, validity, transactions | ✅ |
+| Beijing Municipal Card (北京市政交通卡) | ISO 7816 | Balance, validity, transactions | ✅ |
+| Wuhan City Smart Card (武汉城市一卡通) | ISO 7816 | Balance, validity, transactions | ✅ |
+| Chang'an Tong (长安通), Xi'an | ISO 7816 | Balance, validity, transactions | ✅ |
+| Lingnan Pass (岭南通), Guangdong | ISO 7816 | Balance, validity, transactions | ✅ |
+| T-Union (交通联合), purse and e-cash | ISO 7816 | Balance, validity, transactions | ✅ |
+| City Union (城市一卡通互联互通), other cities | ISO 7816 | Balance, validity, transactions | ✅ |
+
+### Japan
+
+| Card | Type | What is read | Status |
+|---|---|---|---|
+| Suica, PASMO, ICOCA | FeliCa | Balance, last 20 records | 🧪 |
+| Kitaca, TOICA, manaca, PiTaPa, SUGOCA, nimoca, Hayakaken | FeliCa | Balance, last 20 records (same format as Suica) | 🧪 |
+| Rakuten Edy | FeliCa | Balance, last 6 records | 🧪 |
+| nanaco | FeliCa | Balance, last 5 records | 🧪 |
+| WAON | FeliCa | Balance, last 3 records | 🧪 |
+
+### South Korea
+
+| Card | Type | What is read | Status |
+|---|---|---|---|
+| T-money | ISO 7816 | Balance, validity, records | 🧪 |
+| Cashbee | ISO 7816 | Balance, validity, records | 🧪 |
+| MOIBA | ISO 7816 | Balance, validity, records | 🧪 |
+| EB Card | ISO 7816 | Balance, validity, records | 🧪 |
+| K-Cash | ISO 7816 | Balance, validity, records | 🧪 |
+| Hyundai Card (transit purse) | ISO 7816 | Balance, validity, records | 🧪 |
+
+### Singapore
+
+| Card | Type | What is read | Status |
+|---|---|---|---|
+| EZ-Link | CEPAS | Balance, validity, records | 🧪 |
+| NETS FlashPay | CEPAS | Balance, validity, records | 🧪 |
+| Other CEPAS 2 cards | CEPAS | Balance, validity, records | 🧪 |
+
+### Australia, New Zealand and United States
+
+| Card | Type | What is read | Status |
+|---|---|---|---|
+| Opal, Sydney | DESFire | Balance, last use | 🧪 |
+| Snapper, Wellington | ISO 7816 | Balance, validity | 🧪 |
+| Clipper, San Francisco Bay Area | DESFire | Balance, trips, top-ups | 🧪 |
+| ORCA, Seattle | DESFire | Balance, trips, top-ups | 🧪 |
+
+### Bank Cards
+
+| Card | Type | What is read | Status |
+|---|---|---|---|
+| UnionPay QuickPass debit (银联闪付借记卡) | PBOC | E-cash balance and transactions | ✅ |
+| UnionPay QuickPass credit (银联闪付信用卡) | PBOC | E-cash balance and transactions | ✅ |
+| UnionPay QuickPass quasi-credit (银联闪付准贷记卡) | PBOC | E-cash balance and transactions | ✅ |
+
+### Electronic Passports
+
+Passports that follow ICAO Doc 9303, unlocked with BAC or PACE. NFCard needs the passport number, date of birth and expiry date; type them in or scan them with the camera.
+
+| Data | Source |
+|---|---|
+| Name, nationality, passport number, date of birth, sex, expiry date | DG1 |
+| Photo (JPEG or JPEG 2000) | DG2 |
+| Signature image | DG7 |
+| Full name, place of birth, address and other personal details | DG11, if present |
+| Issuing authority and date of issue | DG12, if present |
+| Extra details from the issuing country, emergency contact | DG13 and DG16, if present |
+| Signing certificate | EF.SOD |
+
+### Limits
+
+- Cards that need a secret key, such as most MIFARE Classic cards, are not supported.
+- Station codes are shown as stored on the card, without station names.
+- The card's own balance is shown. It can differ from an account kept online.
+
+## Features
+
+- **Passport certificate check**: warns offline if the certificate that signed a passport has been revoked or uses a [known weak RSA key](https://github.com/hannob/passportcerts). It does not prove that a passport is authentic
+- **Encrypted history**: keeps the last 50 transit card and passport readings on the phone, encrypted with a key in the Android Keystore. Passport entries include the personal details and photo. Bank cards are never saved. You can delete one entry or all of them
+- **MRZ camera scan**: fills in the passport details with on-device text recognition
+- **Light and dark mode**, and a themed icon on Android 13 and later
+- **Languages**: English, Simplified Chinese (简体中文) and Traditional Chinese (繁體中文)
+
+## Download
+
+Get the latest version from [Releases](https://github.com/missuo/nfcard-kt/releases). NFCard needs Android 8.0 or later and a phone with NFC.
+
+- `-debug.apk` can be installed directly.
+- `-unsigned.apk` is smaller, but Android will not install it until you sign it with your own key:
+
+```bash
+apksigner sign --ks your-key.jks NFCard-v1.2.0-unsigned.apk
+```
 
 ## Motivation
 
@@ -10,7 +121,36 @@ I first discovered the original NFCard project about six or seven years ago when
 
 Years later, I noticed it had been removed from the Google Play Store. When I checked the GitHub repository, I found the codebase was over a decade old and had not been maintained for years. It was still targeting SDK 22 (Android 5.1), and many of its APIs had long been deprecated. Worse, Google Play Store now requires a minimum target SDK far above 22, making it impossible to publish the original app anymore.
 
-I decided to rewrite it from scratch in Kotlin with modern Android SDK and Jetpack Compose, so that this useful little tool can live on. Going forward, I hope to expand support for more transit card systems, especially those used outside of China.
+I decided to rewrite it from scratch in Kotlin with modern Android SDK and Jetpack Compose, so that this useful little tool can live on. It now also reads transit cards from Japan, South Korea, Singapore, Australia, New Zealand and the United States.
+
+## What's Changed from the Original
+
+### Complete Rewrite
+- **Java → Kotlin**: Entire codebase rewritten in idiomatic Kotlin
+- **SDK 22 → SDK 37**: From Android 5.1 era to Android 17, fixing all deprecated API usage
+- **XML Views → Jetpack Compose**: Modern declarative UI with Material 3 design
+- **AsyncTask → Coroutines**: Card reading uses Kotlin coroutines instead of the deprecated AsyncTask
+- **Gradle Groovy → Kotlin DSL**: Build scripts use type-safe Kotlin DSL with version catalogs
+
+### Bug Fixes
+- **PR [#33](https://github.com/sinpolib/nfcard/pull/33)**: Fixed `toStringR()` not padding zero when remainder < 10, which caused incorrect serial number display for Shanghai Card
+- **Octopus balance**: Fixed the balance showing HK$15 too much, because Octopus changed the stored offset in 2017
+- **PendingIntent crash on Android 12+**: Added `FLAG_MUTABLE` flag
+- **NFC Beam removed**: Removed all NFC Beam (Android Beam) code, which was deleted in Android 10
+- **ClipboardManager**: Migrated from deprecated `android.text.ClipboardManager` to `android.content.ClipboardManager`
+- **System status bar**: Proper light/dark icon handling via `enableEdgeToEdge()`
+
+## Building
+
+Open the project in Android Studio, or build from the command line with JDK 25 and Android SDK 37.2:
+
+```bash
+./gradlew :app:testDebugUnitTest :app:lintDebug  # tests and lint
+./gradlew :app:assembleDebug                     # installable debug APK
+./gradlew :app:assembleRelease                   # unsigned release APK
+```
+
+GitHub Actions runs the tests and builds the APK on every push. Pushing a `v*` tag that matches `versionName` publishes a release.
 
 ## Tech Stack
 
@@ -27,82 +167,13 @@ I decided to rewrite it from scratch in Kotlin with modern Android SDK and Jetpa
 | Passport Reading | JMRTD 0.8.11, scuba-sc-android 0.1.2 |
 | MRZ Scanning | CameraX 1.7.0 + Google ML Kit Text Recognition 16.0.1 |
 
-## Supported Cards
-
-### Transit Cards (ISO 7816 / PBOC)
-- Beijing Municipal Card (北京市政交通卡)
-- Wuhan City Smart Card (武汉城市一卡通)
-- City Union / Interoperable Cards (城市一卡通互联互通)
-- T-Union (交通联合卡)
-- Shenzhen Tong (深圳通)
-- Lingnan Pass (岭南通) **[NEW]**
-- Shanghai Card (上海公交卡)
-- Changan Tong (长安通)
-
-### Transit Cards (FeliCa)
-- Octopus Card, Hong Kong (八达通)
-- Shenzhen Tong, FeliCa version (深圳通 FeliCa 版)
-
-### Bank Cards (EMV / PBOC)
-- China UnionPay QuickPass Debit (银联闪付借记卡)
-- China UnionPay QuickPass Credit (银联闪付信用卡)
-- China UnionPay QuickPass Quasi-credit (银联闪付准贷记卡)
-
-### Identity Documents **[NEW]**
-- Electronic Passport (e-MRTD / ICAO Doc 9303)
-  - BAC / PACE authentication
-  - Personal info (name, nationality, date of birth, expiry)
-  - Face photo (JPEG / JPEG2000)
-  - MRZ camera scanning via ML Kit OCR
-  - Offline warning for passports signed with [weak or revoked certificates](https://github.com/hannob/passportcerts)
-
-## What's Changed from the Original
-
-### Complete Rewrite
-- **Java → Kotlin**: Entire codebase rewritten in idiomatic Kotlin
-- **SDK 22 → SDK 37**: From Android 5.1 era to Android 17, fixing all deprecated API usage
-- **XML Views → Jetpack Compose**: Modern declarative UI with Material 3 design
-- **AsyncTask → Coroutines**: Card reading uses Kotlin coroutines instead of the deprecated AsyncTask
-- **Gradle Groovy → Kotlin DSL**: Build scripts use type-safe Kotlin DSL with version catalogs
-
-### Bug Fixes
-- **PR [#33](https://github.com/sinpolib/nfcard/pull/33)**: Fixed `toStringR()` not padding zero when remainder < 10, which caused incorrect serial number display for Shanghai Card
-- **PendingIntent crash on Android 12+**: Added `FLAG_MUTABLE` flag
-- **NFC Beam removed**: Removed all NFC Beam (Android Beam) code, which was deleted in Android 10
-- **ClipboardManager**: Migrated from deprecated `android.text.ClipboardManager` to `android.content.ClipboardManager`
-- **System status bar**: Proper light/dark icon handling via `enableEdgeToEdge()`
-
-### New Features
-- **Electronic Passport Reading**: Full e-passport support with BAC/PACE authentication, DG1 personal info, DG2 face photo decoding (JPEG + JPEG2000 via JJ2000)
-- **MRZ Camera Scanning**: Scan passport MRZ zone with camera using ML Kit OCR to auto-fill document number, date of birth, and expiry date
-- **Lingnan Pass Support**: Added dedicated reader for Lingnan Pass (岭南通) transit cards
-- **Passport Certificate Check**: Warns offline if the certificate that signed a passport has been revoked or uses a known weak RSA key. It does not prove that a passport is authentic
-- **Reading History**: Automatically saves card reading results (up to 50 entries) with card type, serial number, balance, and full details
-- **Light / Dark Mode**: Automatic theme switching following system preference
-- **Bottom Navigation**: Tab-based navigation (Scan / Passport / History / About)
-- **i18n**: Full localization in English, Simplified Chinese (简体中文), and Traditional Chinese (繁體中文) with proper CJK-Latin spacing
-
-## Building
-
-Open the project in Android Studio, or build from the command line with JDK 25 and Android SDK 37.2:
-
-```bash
-./gradlew :app:testDebugUnitTest :app:lintDebug  # tests and lint
-./gradlew :app:assembleDebug                     # installable debug APK
-./gradlew :app:assembleRelease                   # unsigned release APK
-```
-
-GitHub Actions runs the tests and builds the APK on every push. Pushing a `v*` tag that matches `versionName` publishes a release.
-
-On the [Releases](https://github.com/missuo/nfcard-kt/releases) page, files ending in `-debug.apk` can be installed directly. Files ending in `-unsigned.apk` are smaller, but Android will not install them until you sign them with your own key:
-
-```bash
-apksigner sign --ks your-key.jks NFCard-v1.1.1-unsigned.apk
-```
-
 ## Credits
 
 This project is a Kotlin rewrite of [NFCard](https://github.com/sinpolib/nfcard) originally created by [Sinpo Lib](https://github.com/sinpolib). The passport reading implementation references [AndroidPassportReader](https://github.com/jllarraz/AndroidPassportReader) by jllarraz.
+
+The readers for cards outside China are ported from:
+- [CoreExtendedNFC](https://github.com/Lakr233/CoreExtendedNFC) by @Lakr233 (Japan, South Korea, Singapore, Wellington), under the [MIT License](licenses/CoreExtendedNFC-MIT.txt)
+- [Metrodroid](https://github.com/metrodroid/metrodroid) (Opal, Clipper, ORCA), under the GNU General Public License v3.0 or later
 
 ## License
 
