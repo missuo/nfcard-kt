@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Themed icon for Android 13+: only the shape counts, so the card is an outline -->
+    <group
+        android:scaleX="0.86"
+        android:scaleY="0.86"
+        android:translateX="9"
+        android:translateY="7.5">
+        <group
+            android:pivotX="47"
+            android:pivotY="56"
+            android:rotation="-12">
+            <path
+                android:pathData="M48,53.36 A4,4 0 0 1 48,58.64"
+                android:strokeWidth="2.5"
+                android:strokeColor="#000000"
+                android:strokeLineCap="round" />
+            <path
+                android:pathData="M51.375,50.39 A8.5,8.5 0 0 1 51.375,61.61"
+                android:strokeWidth="2.5"
+                android:strokeColor="#000000"
+                android:strokeLineCap="round" />
+            <path
+                android:pathData="M54.75,47.42 A13,13 0 0 1 54.75,64.58"
+                android:strokeWidth="2.5"
+                android:strokeColor="#000000"
+                android:strokeLineCap="round" />
+            <path
+                android:pathData="M31.25,45.25 H60.75 A3,3 0 0 1 63.75,48.25 V63.75 A3,3 0 0 1 60.75,66.75 H31.25 A3,3 0 0 1 28.25,63.75 V48.25 A3,3 0 0 1 31.25,45.25 Z"
+                android:strokeWidth="2.5"
+                android:strokeColor="#000000" />
+            <group>
+                <!-- Everything except the card and the gap around it -->
+                <clip-path android:pathData="M-60,-60 H170 V170 H-60 Z M31,42 A6,6 0 0 0 25,48 V64 A6,6 0 0 0 31,70 H61 A6,6 0 0 0 67,64 V48 A6,6 0 0 0 61,42 Z" />
+                <group
+                    android:pivotX="47"
+                    android:pivotY="56"
+                    android:rotation="12">
+                    <path
+                        android:fillColor="#000000"
+                        android:pathData="M49.5,24 H67.5 A6.5,6.5 0 0 1 74,30.5 V77.5 A6.5,6.5 0 0 1 67.5,84 H49.5 A6.5,6.5 0 0 1 43,77.5 V30.5 A6.5,6.5 0 0 1 49.5,24 Z" />
+                </group>
+            </group>
+        </group>
+    </group>
+</vector>

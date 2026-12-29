@@ -19,6 +19,16 @@
     <string name="cur_usd">美元</string>
     <string name="cur_cny">人民幣</string>
     <string name="cur_hkd">港幣</string>
+    <string name="cur_jpy">日圓</string>
+    <string name="cur_krw">韓元</string>
+    <string name="cur_sgd">新加坡元</string>
+    <string name="cur_aud">澳元</string>
+    <string name="cur_nzd">紐西蘭元</string>
+
+    <string name="log_trip">乘車</string>
+    <string name="log_purchase">消費</string>
+    <string name="log_topup">加值</string>
+    <string name="log_other">其他</string>
 
     <string name="app_unknown">未知卡</string>
     <string name="app_shenzhentong">深圳通</string>
@@ -35,15 +45,6 @@
     <string name="app_tunion_ec">交通聯合卡（擴展賬戶）</string>
     <string name="app_cityunion">城市一卡通（%1$s）</string>
     <string name="app_lingnanpass">嶺南通</string>
-    <string name="cur_jpy">日圓</string>
-    <string name="cur_krw">韓元</string>
-    <string name="cur_sgd">新加坡元</string>
-    <string name="cur_aud">澳元</string>
-    <string name="cur_nzd">紐西蘭元</string>
-    <string name="log_trip">乘車</string>
-    <string name="log_purchase">消費</string>
-    <string name="log_topup">加值</string>
-    <string name="log_other">其他</string>
     <string name="app_japanic">日本交通卡（Suica / PASMO / ICOCA）</string>
     <string name="app_edy">樂天 Edy（日本）</string>
     <string name="app_nanaco">nanaco（日本）</string>
@@ -63,9 +64,12 @@
     <string name="app_orca">ORCA（西雅圖）</string>
     <string name="zip_unknown">未知城市</string>
 
-    <string name="nfc_not_supported">未能偵測 NFC，NFCard 只支援備有 NFC 的手機。</string>
-    <string name="nfc_disabled">NFC 已關閉，需先開啟。</string>
+    <string name="nfc_not_supported_title">不支援 NFC</string>
+    <string name="nfc_not_supported">目前裝置未偵測到 NFC 硬體，無法讀取卡片。</string>
+    <string name="nfc_disabled_title">NFC 已關閉</string>
+    <string name="nfc_disabled">請先在系統設定中開啟 NFC，以讀取非接觸式卡片與電子護照。</string>
     <string name="nfc_disabled_action">可到系統設定 - 無線與網路裡開啟。</string>
+    <string name="nfc_open_settings">前往開啟 NFC</string>
     <string name="nfc_no_card">沒有卡片資訊，請將卡片靠近手機機背進行讀卡。</string>
     <string name="nfc_error">讀卡時發生錯誤。讀卡時請將卡片靠近手機背面的 NFC 天線並持續幾秒鐘，以便讀取資訊。多次失敗時可以嘗試關閉 NFC 後重新開啟，請勿過早移離卡片。</string>
     <string name="nfc_unknown_card">未知卡片</string>
@@ -77,7 +81,13 @@
     <string name="action_copy">複製</string>
     <string name="action_share">分享</string>
     <string name="action_back">返回</string>
-    <string name="info_copied">卡片資訊已經拷貝到剪貼簿</string>
+    <string name="action_close">關閉</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_delete">刪除</string>
+    <string name="info_copied">已複製到剪貼簿</string>
+
+    <string name="card_details_title">卡片詳情</string>
+    <string name="card_section_transactions">交易紀錄</string>
 
     <string name="nav_scan">掃描</string>
     <string name="nav_passport">護照</string>
@@ -100,6 +110,7 @@
     <string name="passport_error_tag_lost">連線中斷。請將護照緊貼手機背面，在整個讀取過程中不要移動。</string>
     <string name="passport_error_generic">讀取護照時發生錯誤，請重試。</string>
     <string name="passport_retry">重試</string>
+    <string name="passport_edit_mrz">修改 MRZ</string>
     <string name="passport_scan_another">掃描其他護照</string>
     <string name="passport_field_doc_number">證件號碼</string>
     <string name="passport_field_type">類型</string>
@@ -115,6 +126,7 @@
     <string name="passport_reading_photo">正在讀取照片…</string>
     <string name="passport_reading_hint">%1$d%% · 請保持護照不動</string>
     <string name="passport_section_personal">附加個人資訊</string>
+    <string name="passport_name_truncated">姓名較長，護照上可能有截斷或縮寫</string>
     <string name="passport_field_full_name">全名</string>
     <string name="passport_field_place_of_birth">出生地</string>
     <string name="passport_field_address">永久地址</string>
@@ -134,6 +146,9 @@
     <string name="passport_cert_warning_advice">這不代表您的護照是假的，也不代表個人資訊已外洩。問題在於簽發金鑰可被還原，他人可能藉此偽造護照資料；會查詢撤銷清單的系統也可能拒絕您的護照。請洽詢護照簽發機關。</string>
     <string name="passport_cert_affected">受影響，詳見上方提醒</string>
     <string name="passport_cert_not_affected">未發現已知問題</string>
+    <string name="passport_cert_badge_ok">憑證正常</string>
+    <string name="passport_cert_badge_affected">憑證受影響</string>
+    <string name="passport_cert_badge_unknown">未檢測</string>
     <string name="passport_cert_show_details">顯示詳情</string>
     <string name="passport_cert_hide_details">收合詳情</string>
     <string name="passport_cert_scope">此項僅比對內建名單並檢測已知的弱金鑰特徵，不能證明護照真偽。</string>
@@ -152,14 +167,46 @@
     <string name="passport_sub_service">公務護照</string>
 
     <string name="history_title">識別歷史</string>
+    <string name="history_encrypted_note">本機加密儲存</string>
     <string name="history_empty">暫無識別紀錄</string>
+    <string name="history_empty_hint">識別過的交通卡與電子護照會加密儲存在這裏。</string>
     <string name="history_clear">清空歷史</string>
+    <string name="history_clear_confirm_title">清空全部歷史？</string>
+    <string name="history_clear_confirm_body">本機儲存的所有加密卡片與護照識別紀錄將會永久刪除。</string>
+    <string name="history_clear_confirm_action">全部清空</string>
+    <string name="history_delete_item_title">刪除這筆紀錄？</string>
+    <string name="history_delete_item_body">這筆加密識別紀錄將從本機永久刪除。</string>
+    <string name="history_detail_unavailable">無法解密或讀取這筆紀錄的詳細內容。</string>
+    <string name="history_filter_all">全部</string>
+    <string name="history_filter_cards">卡片</string>
+    <string name="history_filter_passports">護照</string>
 
-    <string name="about_description">NFCard 使用手機 NFC 讀取非接觸式 IC 卡中的資訊。\n\n支援 ISO7816-4、FeliCa 智能卡，用於讀取電子錢包（主要是電子收費卡）、電子現金（如銀聯閃付卡）賬戶中沒有設定讀取限制的有效期、離線餘額、交易記錄。\n\n已經確認可以讀出的卡片有：深圳通、上海公交卡、香港八達通、北京市政一卡通、長安通、武漢城市一卡通、嶺南通、銀聯閃付卡、交通聯合卡（包括電子現金）、城市一卡通互聯互通卡。</string>
-    <string name="about_credits_title">致謝</string>
-    <string name="about_credits_body">本專案基於 Sinpo Lib 開發的 NFCard 使用 Kotlin 重寫，採用現代 Android SDK 和 Jetpack Compose 建構，並新增了更多卡片支援。</string>
+    <string name="about_version_format">版本 %1$s</string>
+    <string name="about_tagline">離線 NFC 讀卡工具，支援交通卡、銀聯閃付電子現金與 ICAO 電子護照讀取。</string>
+    <string name="about_section_supported">支援的卡片與證件</string>
+    <string name="about_supported_china_title">中國大陸及香港交通卡</string>
+    <string name="about_supported_china_summary">北京、上海、深圳通、八達通、嶺南通、交通聯合等</string>
+    <string name="about_supported_china_detail">已確認支援：北京市政交通卡、上海公交卡、深圳通（ISO 7816 與 FeliCa 版）、香港八達通卡、長安通、武漢城市一卡通、嶺南通、交通聯合卡（含電子現金）、城市一卡通互聯互通卡。</string>
+    <string name="about_supported_intl_title">海外交通與儲值卡（實驗性）</string>
+    <string name="about_supported_intl_summary">日本、韓國、新加坡、雪梨、威靈頓、舊金山、西雅圖</string>
+    <string name="about_supported_intl_detail">日本 Suica / PASMO / ICOCA、樂天 Edy、nanaco、WAON；韓國 T-money、Cashbee、MOIBA、EB Card、K-Cash、現代卡；新加坡 EZ-Link、NETS FlashPay、CEPAS；雪梨 Opal；威靈頓 Snapper；舊金山灣區 Clipper；西雅圖 ORCA。已透過測試資料驗證，部分尚未以實體卡實測。</string>
+    <string name="about_supported_bank_title">銀行卡（銀聯閃付）</string>
+    <string name="about_supported_bank_summary">中國銀聯儲蓄卡、信用卡、准貸記卡離線電子現金</string>
+    <string name="about_supported_passport_title">電子護照（e-MRTD）</string>
+    <string name="about_supported_passport_summary">支援 BAC / PACE 認證、相機掃描 MRZ、照片讀取及離線弱憑證檢測</string>
+    <string name="about_section_privacy">隱私與儲存</string>
+    <string name="about_privacy_offline_title">完全離線運作</string>
+    <string name="about_privacy_offline_body">讀卡、MRZ 文字辨識與簽發憑證檢測均在本機完成，無需連線。</string>
+    <string name="about_privacy_encrypted_title">本機加密歷史</string>
+    <string name="about_privacy_encrypted_body">儲存的卡片與護照識別紀錄透過 Android Keystore 保護的 AES-256-GCM 在本機加密儲存。</string>
+    <string name="about_section_project">專案資訊</string>
+    <string name="about_section_credits">致謝與授權</string>
+    <string name="about_original_title">原版 NFCard</string>
+    <string name="about_original_subtitle">sinpolib/nfcard（使用 Kotlin 與 Jetpack Compose 重寫）</string>
+    <string name="about_open_source_title">開源專案致謝</string>
+    <string name="about_open_source_body">海外卡片解析移植自 CoreExtendedNFC（MIT）與 Metrodroid（GPLv3+）；護照讀取與弱憑證檢測基於 JMRTD 與 hannob/passportcerts。</string>
+    <string name="about_license_subtitle">GNU 通用公眾授權條款第三版（GPLv3）</string>
     <string name="about_author_title">作者</string>
     <string name="about_source_title">原始碼</string>
     <string name="about_license_title">授權條款</string>
-    <string name="about_license_body">本程式免費、代碼公開，遵照自由軟體基金會的通用公眾授權條款第三版（GNU GPLv3）。</string>
 </resources>

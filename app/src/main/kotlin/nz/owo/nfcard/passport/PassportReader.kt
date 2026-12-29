@@ -169,7 +169,7 @@ object PassportReader {
                     personalNumber = mrzInfo.personalNumber?.replace("<", "")?.trim() ?: "",
                     photo = photo,
                     signature = signature,
-                    fullName = dg11File?.nameOfHolder?.trim()?.replace("<", " ")?.replace("  ", " ") ?: "",
+                    fullName = dg11File?.nameOfHolder?.replace("<", " ")?.trim()?.replace(Regex("\\s+"), " ") ?: "",
                     placeOfBirth = (dg11File?.placeOfBirth ?: emptyList<String>()).joinToString(", ").trim(),
                     permanentAddress = (dg11File?.permanentAddress ?: emptyList<String>()).joinToString(", ").trim(),
                     telephone = dg11File?.telephone?.trim() ?: "",

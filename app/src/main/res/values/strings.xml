@@ -22,6 +22,18 @@
     <string name="cur_cny">CNY</string>
     <string name="cur_hkd">HKD</string>
 
+    <string name="cur_jpy">JPY</string>
+    <string name="cur_krw">KRW</string>
+    <string name="cur_sgd">SGD</string>
+    <string name="cur_aud">AUD</string>
+    <string name="cur_nzd">NZD</string>
+
+    <!-- Transaction types -->
+    <string name="log_trip">Trip</string>
+    <string name="log_purchase">Purchase</string>
+    <string name="log_topup">Top-up</string>
+    <string name="log_other">Other</string>
+
     <!-- Application names -->
     <string name="app_unknown">Unknown Application</string>
     <string name="app_shenzhentong">Shenzhen Tong</string>
@@ -38,15 +50,6 @@
     <string name="app_tunion_ec">T-Union (Expanded)</string>
     <string name="app_cityunion">City Union ( %1$s )</string>
     <string name="app_lingnanpass">Lingnan Pass</string>
-    <string name="cur_jpy">JPY</string>
-    <string name="cur_krw">KRW</string>
-    <string name="cur_sgd">SGD</string>
-    <string name="cur_aud">AUD</string>
-    <string name="cur_nzd">NZD</string>
-    <string name="log_trip">Trip</string>
-    <string name="log_purchase">Purchase</string>
-    <string name="log_topup">Top-up</string>
-    <string name="log_other">Other</string>
     <string name="app_japanic">Japan IC (Suica / PASMO / ICOCA)</string>
     <string name="app_edy">Rakuten Edy (Japan)</string>
     <string name="app_nanaco">nanaco (Japan)</string>
@@ -67,9 +70,12 @@
     <string name="zip_unknown">Unknown city</string>
 
     <!-- NFC status messages -->
-    <string name="nfc_not_supported">No NFC hardware found, NFCard will NOT work.</string>
-    <string name="nfc_disabled">NFC hardware has been disabled. Please enable it first.</string>
+    <string name="nfc_not_supported_title">NFC Unavailable</string>
+    <string name="nfc_not_supported">No NFC hardware was found on this device.</string>
+    <string name="nfc_disabled_title">NFC is Turned Off</string>
+    <string name="nfc_disabled">Enable NFC in system settings to read contactless cards and passports.</string>
     <string name="nfc_disabled_action">Touch HERE to turn it on.</string>
+    <string name="nfc_open_settings">Open NFC Settings</string>
     <string name="nfc_no_card">No card has been read. Please hold the card near the back of your phone and try again.</string>
     <string name="nfc_error">Error occurred when reading card. Please hold the card close to the NFC antenna and keep it steady for a few seconds. If it fails repeatedly, try toggling NFC off and on.</string>
     <string name="nfc_unknown_card">Unknown card</string>
@@ -82,7 +88,14 @@
     <string name="action_copy">Copy</string>
     <string name="action_share">Share</string>
     <string name="action_back">Back</string>
-    <string name="info_copied">Card information has been copied to clipboard</string>
+    <string name="action_close">Close</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="info_copied">Copied to clipboard</string>
+
+    <!-- Card details -->
+    <string name="card_details_title">Card Details</string>
+    <string name="card_section_transactions">Transaction Logs</string>
 
     <!-- Navigation -->
     <string name="nav_scan">Scan</string>
@@ -106,6 +119,7 @@
     <string name="passport_error_tag_lost">Connection lost. Please hold the passport firmly against your phone and do not move it during the entire reading process.</string>
     <string name="passport_error_generic">An error occurred while reading the passport. Please try again.</string>
     <string name="passport_retry">Try Again</string>
+    <string name="passport_edit_mrz">Edit MRZ</string>
     <string name="passport_scan_another">Scan Another</string>
     <string name="passport_field_doc_number">Document No.</string>
     <string name="passport_field_type">Type</string>
@@ -121,6 +135,7 @@
     <string name="passport_reading_photo">Reading photo…</string>
     <string name="passport_reading_hint">%1$d%% · Keep the passport still</string>
     <string name="passport_section_personal">Additional Personal Details</string>
+    <string name="passport_name_truncated">The passport may have shortened this name</string>
     <string name="passport_field_full_name">Full Name</string>
     <string name="passport_field_place_of_birth">Place of Birth</string>
     <string name="passport_field_address">Address</string>
@@ -140,6 +155,9 @@
     <string name="passport_cert_warning_advice">This does not mean your passport is fake or your data has leaked. The signing key can be recovered, so others could forge passport data with it, and checks that use the revocation list may reject your passport. Contact the issuing authority for advice.</string>
     <string name="passport_cert_affected">Affected. See the warning above.</string>
     <string name="passport_cert_not_affected">No known problem found</string>
+    <string name="passport_cert_badge_ok">Certificate OK</string>
+    <string name="passport_cert_badge_affected">Certificate affected</string>
+    <string name="passport_cert_badge_unknown">Not checked</string>
     <string name="passport_cert_show_details">Show details</string>
     <string name="passport_cert_hide_details">Hide details</string>
     <string name="passport_cert_scope">This checks a built-in list and known weak-key patterns. It does not prove the passport is authentic.</string>
@@ -159,15 +177,47 @@
 
     <!-- History -->
     <string name="history_title">Reading History</string>
+    <string name="history_encrypted_note">Encrypted on device</string>
     <string name="history_empty">No reading history yet</string>
+    <string name="history_empty_hint">Scanned transit cards and electronic passports are saved here with local encryption.</string>
     <string name="history_clear">Clear history</string>
+    <string name="history_clear_confirm_title">Clear all history?</string>
+    <string name="history_clear_confirm_body">All encrypted card and passport scan records on this device will be permanently removed.</string>
+    <string name="history_clear_confirm_action">Clear All</string>
+    <string name="history_delete_item_title">Delete this record?</string>
+    <string name="history_delete_item_body">This encrypted scan record will be permanently removed from your device.</string>
+    <string name="history_detail_unavailable">This record could not be decrypted or loaded.</string>
+    <string name="history_filter_all">All</string>
+    <string name="history_filter_cards">Cards</string>
+    <string name="history_filter_passports">Passports</string>
 
     <!-- About -->
-    <string name="about_description">NFCard reads contactless IC card information using NFC hardware.\n\nSupports ISO7816-4 and FeliCa compliant e-purse/e-cash. It can read account validity, offline balance and transaction logs from these cards if no read restriction.\n\nConfirmed supported cards: Shenzhen Tong, Shanghai Card, Octopus Card (Hong Kong), Beijing Municipal Card, Changan Card, Wuhan City Smart Card, Lingnan Pass, QuickPass (China, e-cash), T-Union (China, e-purse &amp; e-cash), City Union (China).</string>
-    <string name="about_credits_title">Credits</string>
-    <string name="about_credits_body">This project is a Kotlin rewrite of the original NFCard by Sinpo Lib, with modernized Android SDK, Jetpack Compose UI, and additional card support.</string>
+    <string name="about_version_format">Version %1$s</string>
+    <string name="about_tagline">Offline NFC reader for contactless transit cards, QuickPass e-cash, and ICAO electronic passports.</string>
+    <string name="about_section_supported">Supported Cards &amp; Documents</string>
+    <string name="about_supported_china_title">China Transit Cards</string>
+    <string name="about_supported_china_summary">Beijing, Shanghai, Shenzhen, Octopus, Lingnan Pass, T-Union &amp; more</string>
+    <string name="about_supported_china_detail">Confirmed cards: Beijing Municipal Card, Shanghai Card, Shenzhen Tong (ISO 7816 &amp; FeliCa), Octopus Card (Hong Kong), Changan Tong, Wuhan City Smart Card, Lingnan Pass, T-Union (e-purse &amp; e-cash), and City Union interoperable cards.</string>
+    <string name="about_supported_intl_title">International Transit (Experimental)</string>
+    <string name="about_supported_intl_summary">Japan, South Korea, Singapore, Sydney, Wellington, Bay Area, Seattle</string>
+    <string name="about_supported_intl_detail">Suica / PASMO / ICOCA, Rakuten Edy, nanaco, WAON (Japan); T-money, Cashbee, MOIBA, EB Card, K-Cash, Hyundai Card (South Korea); EZ-Link, NETS FlashPay, CEPAS (Singapore); Opal (Sydney); Snapper (Wellington); Clipper (San Francisco Bay Area); ORCA (Seattle). Verified against test dumps and not yet tested on all physical cards.</string>
+    <string name="about_supported_bank_title">Bank Cards (QuickPass)</string>
+    <string name="about_supported_bank_summary">China UnionPay Debit, Credit, and Quasi-credit offline e-cash</string>
+    <string name="about_supported_passport_title">Electronic Passports (e-MRTD)</string>
+    <string name="about_supported_passport_summary">BAC/PACE authentication, MRZ camera OCR, face photo, and offline weak-certificate check</string>
+    <string name="about_section_privacy">Privacy &amp; Storage</string>
+    <string name="about_privacy_offline_title">Completely Offline</string>
+    <string name="about_privacy_offline_body">Card reading, MRZ text recognition, and signing certificate checks run locally with no network access.</string>
+    <string name="about_privacy_encrypted_title">Encrypted History</string>
+    <string name="about_privacy_encrypted_body">Saved card and passport records are encrypted on device with AES-256-GCM backed by Android Keystore.</string>
+    <string name="about_section_project">Project</string>
+    <string name="about_section_credits">Credits &amp; License</string>
+    <string name="about_original_title">Original NFCard</string>
+    <string name="about_original_subtitle">sinpolib/nfcard (rewritten in Kotlin and Jetpack Compose)</string>
+    <string name="about_open_source_title">Open Source Acknowledgments</string>
+    <string name="about_open_source_body">International readers ported from CoreExtendedNFC (MIT) and Metrodroid (GPLv3+); passport support powered by JMRTD and hannob/passportcerts.</string>
+    <string name="about_license_subtitle">GNU General Public License v3.0</string>
     <string name="about_author_title">Author</string>
     <string name="about_source_title">Source Code</string>
     <string name="about_license_title">License</string>
-    <string name="about_license_body">This is free and open source software distributed under the GNU General Public License v3.</string>
 </resources>

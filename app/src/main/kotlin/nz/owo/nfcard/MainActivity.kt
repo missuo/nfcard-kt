@@ -7,33 +7,49 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.Crossfade
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Article
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Nfc
+import androidx.compose.material.icons.outlined.Contactless
+import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.rounded.Contactless
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import nz.owo.nfcard.history.CardHistoryManager
+import nz.owo.nfcard.history.HistoryDetail
 import nz.owo.nfcard.history.HistoryEntry
 import nz.owo.nfcard.nfc.CardReader
 import nz.owo.nfcard.nfc.NfcManager
@@ -49,7 +65,9 @@ import nz.owo.nfcard.ui.HistoryScreen
 import nz.owo.nfcard.ui.MainScreen
 import nz.owo.nfcard.ui.PassportScreen
 import nz.owo.nfcard.ui.PassportState
+import nz.owo.nfcard.ui.icons.AppIcons
 import nz.owo.nfcard.ui.theme.NFCardTheme
+import nz.owo.nfcard.ui.theme.NFCardThemeDefaults
 
 class MainActivity : ComponentActivity() {
 
@@ -63,6 +81,8 @@ class MainActivity : ComponentActivity() {
     private var nfcEnabled by mutableStateOf(true)
     private var historyEntries by mutableStateOf<List<HistoryEntry>>(emptyList())
     private var selectedHistoryEntry by mutableStateOf<HistoryEntry?>(null)
+    private var selectedHistoryDetail by mutableStateOf<HistoryDetail?>(null)
+    private var isLoadingHistoryDetail by mutableStateOf(false)
 
     // Passport state
     private var passportState by mutableStateOf(PassportState.INPUT)
@@ -83,60 +103,87 @@ class MainActivity : ComponentActivity() {
         historyManager = CardHistoryManager(this)
         nfcSupported = nfcManager.isSupported
         nfcEnabled = nfcManager.isEnabled
-        historyEntries = historyManager.load()
+        refreshHistoryAsync()
 
         setContent {
             BackHandler(enabled = canGoBack) { goBack() }
             NFCardTheme {
+                val ext = NFCardThemeDefaults.extendedColors
                 Scaffold(
+                    containerColor = MaterialTheme.colorScheme.background,
                     bottomBar = {
-                        val navColors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = MaterialTheme.colorScheme.primary,
-                            selectedTextColor = MaterialTheme.colorScheme.primary,
-                            unselectedIconColor = MaterialTheme.colorScheme.onBackground,
-                            unselectedTextColor = MaterialTheme.colorScheme.onBackground,
-                            indicatorColor = MaterialTheme.colorScheme.surfaceContainer,
-                        )
-                        NavigationBar(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ) {
-                            NavigationBarItem(
-                                selected = currentPage == Page.SCAN || currentPage == Page.CARD_INFO,
-                                onClick = { currentPage = Page.SCAN },
-                                icon = { Icon(Icons.Default.Nfc, contentDescription = null) },
-                                label = { Text(stringResource(R.string.nav_scan)) },
-                                colors = navColors,
+                        Column {
+                            HorizontalDivider(color = ext.cardBorder, thickness = 1.dp)
+                            val navColors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = MaterialTheme.colorScheme.primary,
+                                selectedTextColor = MaterialTheme.colorScheme.primary,
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
                             )
-                            NavigationBarItem(
-                                selected = currentPage == Page.PASSPORT,
-                                onClick = {
-                                    currentPage = Page.PASSPORT
-                                    if (passportState == PassportState.RESULT) {
-                                        // Keep showing result
-                                    }
-                                },
-                                icon = { Icon(Icons.AutoMirrored.Filled.Article, contentDescription = null) },
-                                label = { Text(stringResource(R.string.nav_passport)) },
-                                colors = navColors,
-                            )
-                            NavigationBarItem(
-                                selected = currentPage == Page.HISTORY || currentPage == Page.HISTORY_DETAIL,
-                                onClick = {
-                                    historyEntries = historyManager.load()
-                                    selectedHistoryEntry = null
-                                    currentPage = Page.HISTORY
-                                },
-                                icon = { Icon(Icons.Default.History, contentDescription = null) },
-                                label = { Text(stringResource(R.string.nav_history)) },
-                                colors = navColors,
-                            )
-                            NavigationBarItem(
-                                selected = currentPage == Page.ABOUT,
-                                onClick = { currentPage = Page.ABOUT },
-                                icon = { Icon(Icons.Default.Info, contentDescription = null) },
-                                label = { Text(stringResource(R.string.nav_about)) },
-                                colors = navColors,
-                            )
+                            val scanSelected = currentPage == Page.SCAN || currentPage == Page.CARD_INFO
+                            val passportSelected = currentPage == Page.PASSPORT
+                            val historySelected = currentPage == Page.HISTORY || currentPage == Page.HISTORY_DETAIL
+                            val aboutSelected = currentPage == Page.ABOUT
+
+                            NavigationBar(
+                                containerColor = MaterialTheme.colorScheme.surface,
+                                tonalElevation = 0.dp,
+                            ) {
+                                NavigationBarItem(
+                                    selected = scanSelected,
+                                    onClick = { currentPage = Page.SCAN },
+                                    icon = {
+                                        Icon(
+                                            imageVector = if (scanSelected) Icons.Rounded.Contactless else Icons.Outlined.Contactless,
+                                            contentDescription = null,
+                                        )
+                                    },
+                                    label = { Text(stringResource(R.string.nav_scan)) },
+                                    colors = navColors,
+                                )
+                                NavigationBarItem(
+                                    selected = passportSelected,
+                                    onClick = { currentPage = Page.PASSPORT },
+                                    icon = {
+                                        Icon(
+                                            imageVector = if (passportSelected) AppIcons.PassportFilled else AppIcons.PassportOutlined,
+                                            contentDescription = null,
+                                        )
+                                    },
+                                    label = { Text(stringResource(R.string.nav_passport)) },
+                                    colors = navColors,
+                                )
+                                NavigationBarItem(
+                                    selected = historySelected,
+                                    onClick = {
+                                        selectedHistoryEntry = null
+                                        selectedHistoryDetail = null
+                                        currentPage = Page.HISTORY
+                                        refreshHistoryAsync()
+                                    },
+                                    icon = {
+                                        Icon(
+                                            imageVector = if (historySelected) Icons.Rounded.History else Icons.Outlined.History,
+                                            contentDescription = null,
+                                        )
+                                    },
+                                    label = { Text(stringResource(R.string.nav_history)) },
+                                    colors = navColors,
+                                )
+                                NavigationBarItem(
+                                    selected = aboutSelected,
+                                    onClick = { currentPage = Page.ABOUT },
+                                    icon = {
+                                        Icon(
+                                            imageVector = if (aboutSelected) Icons.Rounded.Info else Icons.Outlined.Info,
+                                            contentDescription = null,
+                                        )
+                                    },
+                                    label = { Text(stringResource(R.string.nav_about)) },
+                                    colors = navColors,
+                                )
+                            }
                         }
                     },
                 ) { innerPadding ->
@@ -153,7 +200,12 @@ class MainActivity : ComponentActivity() {
                                     nfcEnabled = nfcEnabled,
                                 )
                                 Page.CARD_INFO -> {
-                                    card?.let { CardInfoScreen(it) }
+                                    card?.let {
+                                        CardInfoScreen(
+                                            card = it,
+                                            onBack = { currentPage = Page.SCAN },
+                                        )
+                                    }
                                 }
                                 Page.PASSPORT -> PassportScreen(
                                     state = passportState,
@@ -167,7 +219,6 @@ class MainActivity : ComponentActivity() {
                                         passportError = null
                                     },
                                     onRetry = {
-                                        // After a lost connection, scan again without retyping the MRZ
                                         passportState = if (canRetryPassport && pendingPassportMrz != null) {
                                             PassportState.READY
                                         } else {
@@ -184,23 +235,34 @@ class MainActivity : ComponentActivity() {
                                 )
                                 Page.HISTORY -> HistoryScreen(
                                     entries = historyEntries,
-                                    onEntryClick = { entry ->
-                                        selectedHistoryEntry = entry
-                                        currentPage = Page.HISTORY_DETAIL
-                                    },
+                                    onEntryClick = { entry -> openHistoryEntry(entry) },
                                     onClear = {
-                                        historyManager.clear()
-                                        historyEntries = emptyList()
+                                        lifecycleScope.launch {
+                                            withContext(Dispatchers.IO) { historyManager.clear() }
+                                            historyEntries = emptyList()
+                                        }
                                     },
                                 )
                                 Page.HISTORY_DETAIL -> {
-                                    selectedHistoryEntry?.let { HistoryDetailScreen(it) }
+                                    selectedHistoryEntry?.let { entry ->
+                                        HistoryDetailScreen(
+                                            entry = entry,
+                                            detail = selectedHistoryDetail,
+                                            isLoading = isLoadingHistoryDetail,
+                                            onBack = {
+                                                selectedHistoryEntry = null
+                                                selectedHistoryDetail = null
+                                                currentPage = Page.HISTORY
+                                            },
+                                            onDelete = { deleteHistoryEntry(entry) },
+                                        )
+                                    }
                                 }
                                 Page.ABOUT -> AboutScreen()
                             }
                         }
 
-                        // The passport screen shows its own progress
+                        // Compact card reading indicator (passport screen renders its own progress)
                         if (isReading && passportProgress == null) {
                             Dialog(
                                 onDismissRequest = {},
@@ -209,7 +271,28 @@ class MainActivity : ComponentActivity() {
                                     dismissOnClickOutside = false,
                                 ),
                             ) {
-                                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                                Surface(
+                                    color = MaterialTheme.colorScheme.surface,
+                                    shape = RoundedCornerShape(16.dp),
+                                    border = BorderStroke(1.dp, ext.cardBorder),
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 24.dp, vertical = 18.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        CircularProgressIndicator(
+                                            modifier = Modifier.size(24.dp),
+                                            strokeWidth = 2.5.dp,
+                                            color = MaterialTheme.colorScheme.primary,
+                                        )
+                                        Spacer(modifier = Modifier.width(16.dp))
+                                        Text(
+                                            text = stringResource(R.string.nfc_reading),
+                                            style = MaterialTheme.typography.bodyLarge,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
@@ -218,6 +301,38 @@ class MainActivity : ComponentActivity() {
         }
 
         handleIntent(intent)
+    }
+
+    private fun refreshHistoryAsync() {
+        lifecycleScope.launch {
+            historyEntries = withContext(Dispatchers.IO) { historyManager.load() }
+        }
+    }
+
+    private fun openHistoryEntry(entry: HistoryEntry) {
+        selectedHistoryEntry = entry
+        selectedHistoryDetail = null
+        isLoadingHistoryDetail = true
+        currentPage = Page.HISTORY_DETAIL
+        lifecycleScope.launch {
+            val detail = withContext(Dispatchers.IO) { historyManager.loadDetail(entry) }
+            if (selectedHistoryEntry?.id == entry.id) {
+                selectedHistoryDetail = detail
+                isLoadingHistoryDetail = false
+            }
+        }
+    }
+
+    private fun deleteHistoryEntry(entry: HistoryEntry) {
+        lifecycleScope.launch {
+            val updated = withContext(Dispatchers.IO) { historyManager.delete(entry.id) }
+            historyEntries = updated
+            if (selectedHistoryEntry?.id == entry.id) {
+                selectedHistoryEntry = null
+                selectedHistoryDetail = null
+                currentPage = Page.HISTORY
+            }
+        }
     }
 
     override fun onPause() {
@@ -255,6 +370,7 @@ class MainActivity : ComponentActivity() {
             }
             Page.HISTORY_DETAIL -> {
                 selectedHistoryEntry = null
+                selectedHistoryDetail = null
                 currentPage = Page.HISTORY
             }
             else -> {}
@@ -285,6 +401,10 @@ class MainActivity : ComponentActivity() {
                     passportData = result
                     passportError = null
                     passportState = PassportState.RESULT
+                    historyEntries = withContext(Dispatchers.IO) {
+                        historyManager.savePassport(result)
+                        historyManager.load()
+                    }
                 } catch (e: Exception) {
                     passportData = null
                     passportError = friendlyPassportError(e)
@@ -314,8 +434,10 @@ class MainActivity : ComponentActivity() {
             } else {
                 card = result
                 currentPage = Page.CARD_INFO
-                historyManager.save(result)
-                historyEntries = historyManager.load()
+                historyEntries = withContext(Dispatchers.IO) {
+                    historyManager.save(result)
+                    historyManager.load()
+                }
             }
         }
     }

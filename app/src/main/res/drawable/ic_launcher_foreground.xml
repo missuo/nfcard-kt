@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Phone with a contactless card held against it, inside the 66dp safe zone -->
+    <group
+        android:scaleX="0.86"
+        android:scaleY="0.86"
+        android:translateX="9"
+        android:translateY="7.5">
+        <path
+            android:fillColor="#1B1D22"
+            android:pathData="M49.5,24 H67.5 A6.5,6.5 0 0 1 74,30.5 V77.5 A6.5,6.5 0 0 1 67.5,84 H49.5 A6.5,6.5 0 0 1 43,77.5 V30.5 A6.5,6.5 0 0 1 49.5,24 Z" />
+        <group
+            android:pivotX="47"
+            android:pivotY="56"
+            android:rotation="-12">
+            <!-- Gap around the card, in the background colour -->
+            <path
+                android:fillColor="#FFC83D"
+                android:pathData="M31,42 H61 A6,6 0 0 1 67,48 V64 A6,6 0 0 1 61,70 H31 A6,6 0 0 1 25,64 V48 A6,6 0 0 1 31,42 Z" />
+            <path
+                android:fillColor="#FFFFFF"
+                android:pathData="M31.2,44 H60.8 A4.2,4.2 0 0 1 65,48.2 V63.8 A4.2,4.2 0 0 1 60.8,68 H31.2 A4.2,4.2 0 0 1 27,63.8 V48.2 A4.2,4.2 0 0 1 31.2,44 Z" />
+            <path
+                android:pathData="M48,53.36 A4,4 0 0 1 48,58.64"
+                android:strokeWidth="2.5"
+                android:strokeColor="#1B1D22"
+                android:strokeLineCap="round" />
+            <path
+                android:pathData="M51.375,50.39 A8.5,8.5 0 0 1 51.375,61.61"
+                android:strokeWidth="2.5"
+                android:strokeColor="#1B1D22"
+                android:strokeLineCap="round" />
+            <path
+                android:pathData="M54.75,47.42 A13,13 0 0 1 54.75,64.58"
+                android:strokeWidth="2.5"
+                android:strokeColor="#1B1D22"
+                android:strokeLineCap="round" />
+        </group>
+    </group>
+</vector>
