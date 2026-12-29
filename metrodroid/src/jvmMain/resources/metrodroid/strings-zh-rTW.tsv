@@ -1,0 +1,104 @@
+import_xml	匯入
+delete_card	移除卡片
+lawyercats	Metrodroid 及其作者與任何公共交通機構都沒有關聯。
+unknown_card	不明卡片
+export_filename	匯出檔案名
+copy_xml	複製
+export	匯出
+machine_id	機器 ID
+save_xml	儲存到檔案
+preferences	偏好設定
+no_trip_data	找不到旅程。這張卡有使用過嗎？
+hw_detail	生產商資訊
+scanned_cards	歷史記錄
+data	原始資料
+fully_locked_desc	此卡沒有任何可以無需密鑰便可讀取的部分，而且沒有可用作解密的弱點。 \n \n除非有取得密鑰的方法，否則此卡很可能永遠都無法使用 Metrodroid 讀取。 \n \n請您要求發卡機構允許開放讀取此卡。以現代的智能卡而言，允許讀取是安全的，有些機構甚至會提供資料格式的開放文件！
+reading_card	讀取中…
+unknown_card_description	Metrodroid 尚未支援此卡。只能顯示原始資料。
+balance_speech	餘額 %s
+locked_mfd_card	上鎖的 MIFARE DESFire 卡
+nfc_off_error	NFC 功能關閉
+transaction_counter	交易數量
+license	授權條款
+import_clipboard	從剪貼簿貼上
+dont_move	請勿移動卡片
+about	關於
+advanced_info	進階資訊
+no_scanned_cards	您沒有掃描過任何卡片。
+unknown_more_info_desc	點選以瞭解更多有關 Metrodroid 支援此卡的資訊。
+share_xml	分享
+directions	請拍卡。
+title_activity_license	開放原始碼授權條款
+turn_on_nfc	請開啓 NFC 而讀取卡片資料。
+unknown_more_info	更多資訊
+last_refill	最近一次充值
+nfc_settings	NFC 設定
+history	歷史
+locked_mfu_card	上鎖的 MIFARE Ultralight 卡
+export_all	全部匯出
+fully_locked_title	完全鎖上的卡。
+unknown_card_header	不支援的卡格式
+locked_mfc_card	上鎖的 MIFARE Classic 卡
+fully_locked_desc_unlockable	此卡在沒有密鑰的情況下沒有任何可讀的資料。您沒有安裝有效的密鑰。 \n \n當密鑰安裝後，此卡便能讀取。密鑰通常每張卡都不同。您可以在說明文件找到更多取得和安裝密鑰的資訊。 \n \n請您要求發卡機構允許開放讀取此卡。以現代的智能卡而言，允許讀取是安全的，有些機構甚至會提供資料格式的開放文件！
+loading	載入中…
+import_file	從檔案匯入
+copyright	© 2015 – 2025 Michael Farrell 著作權所有
+supported_cards	支援的卡片列表
+machine_id_format	機器 ID %s
+felica_process_purchase_special_ticket	車票（特殊公車／路面電車）
+felica_terminal_fare_adjustment	補票機
+felica_terminal_portable	攜帶型數據終端
+felica_terminal_vehicle	車上終端機（公車內）
+felica_terminal_ticket	售票機
+felica_terminal_tvm_tokyo_monorail	東京單軌電車售票機
+felica_terminal_tvm_etc	自助售票機，等。
+felica_terminal_turnstile	十字轉門
+felica_terminal_ticket_validator	簡易驗票閘門
+felica_terminal_ticket_booth	售票窗口
+felica_terminal_ticket_office_green	售票窗口（綠色通道）
+felica_terminal_ticket_gate_terminal	驗票閘門終端
+felica_terminal_mobile_phone	手機
+felica_terminal_simple_deposit	簡易存款機
+felica_terminal_vending	自動販賣機
+felica_process_fare_exit_gate	出口轉柵
+felica_process_purchase_magnetic	磁性車票
+felica_process_fare_adjustment	票價調漲
+felica_process_admission_payment	支付繳費區
+felica_process_booth_exit	站長室出口
+felica_process_payment_shinkansen	新幹線付款
+felica_process_entry_a_autocharge	輸入欄 A（自動填寫）
+felica_process_merchandise_purchase	購物
+felica_process_register_deposit	櫃檯加值
+felica_process_merchandise_cancel	取消購物
+felica_process_merchandise_admission	商品販售/入場費
+felica_process_merchandise_purchase_cash	購買商品（部分現金交易）
+felica_process_payment_thirdparty	支付（第三方）
+kmt_last_trx_amount	最近一筆交易金額
+mrtj_extra_note	餘額與最近一筆交易金額。
+hsl_language	語言
+hsl_english	英語
+hsl_extra_note	支援舊款（綠色）與新款（藍色）卡片，可重複加值與單次使用型態皆適用。
+hsl_customer_profile	客戶資料
+hsl_region_lahiseutu_2	周邊國家2（ESP+VAN+KIR+KER+SIP）
+hsl_region_lahiseutu_3	周邊國家3 (HEL+ESP+VAN+KIR+KER+SIP)
+hsl_transport_bussi	公車
+hsl_transport_bussi_2	公車二路
+hsl_transport_bussi_3	公車三路
+hsl_transport_bussi_4	公車四路
+hsl_transport_raitiovaunu	輕軌
+hsl_transport_metro	捷運
+hsl_transport_juna	火車
+hsl_transport_lautta	渡輪船
+hsl_transport_u_linja	U-line
+metroq_fare_card	通勤月票
+opal_automatic_top_up	自動儲值
+opal_vehicle_bus	公車
+opal_vehicle_ferry_lr	渡輪或輕軌
+opal_vehicle_rail	鐵路
+opal_action_none	無（全新未使用卡片）
+convert_timezones_summary_off	行程時間將以運輸機構所在地的時區顯示。
+convert_timezones_summary_on	行程時間將轉換為您目前的時區。
+szt_bus	深圳公車
+payment_method_debit_card	簽帳金融卡
+payment_method_credit_card	信用卡
+payment_method_transit_card	交通票券

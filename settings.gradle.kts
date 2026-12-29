@@ -17,3 +17,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "NFCard"
 include(":app")
+include(":metrodroid")

@@ -25,7 +25,7 @@ jobs:
           distribution: temurin
           java-version: 25
           cache: gradle
-      - run: ./gradlew :app:testDebugUnitTest :app:lintDebug --parallel --console=plain
+      - run: ./gradlew :metrodroid:jvmTest :app:testDebugUnitTest :app:lintDebug --parallel --console=plain
 
   apk:
     name: Unsigned release APK

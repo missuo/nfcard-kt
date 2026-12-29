@@ -1,0 +1,1204 @@
+manufacturer_fudan_microelectronics	复旦微电子集团
+nfc_settings	NFC设置
+trip_description	(从)%1$s [→] (到)%2$s
+trip_description_unknown_start	到%s
+location_adelaide	阿德莱德，澳大利亚
+location_auckland	奥克兰，新西兰
+location_beijing	北京，中国
+location_brisbane_seq_australia	布里斯班和昆士兰州东南部，澳大利亚
+location_brussels	布鲁塞尔，比利时
+location_boston	波士顿，麻萨诸塞州，美国
+location_cadiz	加的斯市，西班牙
+location_chicago	芝加哥，伊利诺伊州，美国
+location_china_mainland	中国大陆
+location_christchurch_nz	基督城，新西兰
+location_france	法国
+location_denmark	丹麦
+location_germany	德国
+location_grenoble	格勒诺布尔，法国
+location_helsinki_finland	赫尔辛基，芬兰
+location_hong_kong	香港
+location_houston	休斯敦，得克萨斯州，美国
+location_ireland	爱尔兰
+location_israel	以色列
+location_istanbul	伊斯坦布尔，土耳其
+location_jakarta	雅加达，印度尼西亚
+location_kiev	基辅，乌克兰
+location_lisbon	里斯本，葡萄牙
+location_london	伦敦，英国
+location_los_angeles	洛杉矶，加利福尼亚州，美国
+location_milan	米兰，意大利
+location_minneapolis	明尼阿波利斯，明尼苏达州，美国
+location_montpellier	蒙彼利埃，法国
+location_orlando	奧蘭多，佛罗里达州，美国
+location_paris	巴黎，法国
+location_pisa	比萨，意大利
+location_portland	波特兰，俄勒冈州，美国
+location_quebec	魁北克省，加拿大
+location_rotorua	罗托鲁瓦，新西兰
+location_san_francisco	旧金山，加利福尼亚州，美国
+location_sao_paulo	圣保罗，巴西
+location_seattle	西雅图，华盛顿，美国
+location_seoul	首尔，韩国
+location_stockholm	斯德哥尔摩，瑞典
+location_sydney_australia	悉尼，澳大利亚
+location_taipei	台北市
+location_tampere	坦佩雷，芬兰
+location_tartu	答尔丢夫，爱沙尼亚
+location_the_netherlands	荷兰
+location_tokyo	东京，日本
+location_toulouse	图卢兹，法国
+location_vancouver	温哥华，不列颠哥伦比亚省，加拿大
+location_venezia	威尼斯，意大利
+location_victoria_australia	维多利亚省，澳大利亚
+location_wellington_nz	惠灵顿，新西兰
+location_wa_australia	西澳大利亚州，澳大利亚
+mode_bus	公共汽车
+mode_train	火车
+clipper_ticket_type_senior	長者
+clipper_ticket_type_youth	青少年
+card_name_suica	日本Suica
+card_name_icoca	ICOCA
+card_name_pasmo	PASMO
+felica_terminal_mobile_phone	手机
+hsl_mins_format	%s分钟
+opal_vehicle_bus	公共汽车
+card_name_szt	深圳通
+szt_metro	深圳地铁
+card_name_beijing	北京市政交通一卡通
+card_name_tunion	交通联合
+gender_female	女
+gender_male	男
+adelaide_ticket_type_student	学生
+card_name_troika	三套车
+troika_fare_90mins	90分钟
+moscow_monorail	莫斯科单轨铁路交通系统
+moscow_mcc	莫斯科中央环线
+led_metro	圣彼得堡地铁
+crypto_algo_3des	3DES
+tmoney_issuer_mondex	Mondex
+tmoney_issuer_kec	韩国道路公社
+tmoney_issuer_kscc	韩国智能卡
+tmoney_tcode_sk	SK电讯
+tmoney_tcode_kt	韩国电信 （KT公司）
+tmoney_tcode_lg	LG U+
+tmoney_ccode_kb	国民銀行
+tmoney_ccode_bc	BC卡
+tmoney_ccode_samsung	三星信用卡
+tmoney_ccode_shinhan	新韓銀行
+tmoney_ccode_exchange	韩国外换银行
+charlie_2nd_card_number	第二个号码
+maps	地图
+location_shanghai	上海，中国
+card_name_shanghai	上海公共交通卡
+umarsh_student	学生
+location_santiago_chile	圣地亚哥，智利
+location_warsaw	华沙，波兰
+history	历史
+scanned_cards	历史记录
+binary_title_format	二进制资料
+error	错误
+delete	删除
+checksum	校验和
+saving_card	正在保存卡…
+location_malaysia	马拉西亚
+location_singapore	新加坡
+card_name_tmoney	韩国T-Money
+crypto_algo_header	加密演算法
+tmoney_issuer_seoul_bus	首尔巴士
+card_number	卡号码
+card_name_kiev	基辅地铁
+card_name_penza	奔萨交通卡
+card_name_kirov	基洛夫交通卡
+sector_title_format_empty	扇区: %s (空白)
+unauthorized_sector_title_format	扇区: %s (未授权)
+sector_title_format	扇区: %s
+nfcv_system_info	系统信息
+unauthorized_page_title_format	页: %s (未授权)
+page_title_format_empty	页: %s (空白)
+page_title_format	虚拟页：%s
+invalid_file_title_format	文件: %1$s (无效的: %2$s)
+unauthorized_file_title_format	文件: %s (未授权)
+file_title_format	文件: %s
+mfc_aid_title_format	MIFARE 经典 AID: %1$s #%2$d
+application_title_format	应用程序: %s
+block_title_format_unauthorized	区块: %s (未授权)
+block_title_format	区块: %s
+no_scanned_cards	你没有扫描过任何卡片。
+lawyercats	Metrodroid及其作者与任何公共交通机构都没有关联。
+unknown_more_info_desc	点击此卡获取更多支持Metrodroid的信息。
+unknown_more_info	更多信息
+unknown_card_description	Metrodroid还不支持此卡。只能显示原始数据。
+unknown_card_header	不支持的卡格式
+last_refill	最近一次充值
+machine_id	机器ID
+machine_id_format	机器 ID %s
+turn_on_nfc	请开启NFC功能来读取卡信息。
+nfc_off_error	NCF功能未开启
+fully_locked_title	完全锁卡。
+balance_speech	余额 %s
+fully_locked_desc_unlockable	没有密钥，这张卡的任何部分都不能自由读取。您没有为它安装有效的密钥。 \n \n一旦为卡安装了钥匙，卡就可以工作。这些通常是不同的卡片。关于获取和安装密钥的更多信息可以在文档中找到。 \n \n请咨询发卡机构允许公开访问已发行卡上的数据。它是安全的允许开放的，只读访问的数据与现代智能卡技术。一些机构甚至提供关于数据格式的开放文档!
+fully_locked_desc	这张卡的任何部分没有密钥是自由可读的，目前这种格式没有实际的缺陷。 \n \nMetrodroid不支持您的卡，也不太可能支持，除非它的密钥被破译。 \n \n请咨询发卡机构允许公开访问已发行卡上的数据。它是安全的允许开放的，只读访问的数据与现代智能卡技术。一些机构甚至提供关于数据格式的开放文档!
+transaction_counter	交易次数
+supported_cards	支持的卡片列表
+scanned_at_format	已扫描 %1$s 之 %2$s
+loading	载入中…
+preferences	首选项
+about	关于
+export_all	导出所有
+export_filename	导出文件名
+export	导出
+import_file	从文件导入
+import_clipboard	从粘贴板粘贴
+import_xml	导入
+no_trip_data	没有更多发现，这张卡用过了吗?
+save_xml	保存到文件
+share_xml	分享
+copy_xml	复制
+data	原始数据
+hw_detail	制造商信息
+locked_mfd_card	锁住的M-DES卡片
+locked_mfu_card	锁住的MU卡片
+locked_mfc_card	锁住的MC卡片
+unknown_card	未知卡片
+delete_card	删除卡片
+advanced_info	高级设置
+dont_move	请勿移动卡片
+reading_card	读取中…
+directions	拍上卡片。
+title_activity_license	开源许可证
+license	许可证
+copyright	版权所有© 2015 – 2025 Michael Farrell
+desfire_type	类型
+location_nagoya	日本名古屋
+mode_pos	销售点
+location_gothenburg	瑞典哥德堡
+location_yaroslavl	俄罗斯雅罗斯拉夫尔
+location_yoshkar_ola	俄罗斯，约什卡尔奥拉
+clipper_zone_number	区域#%s
+clipper_single	单车(%1$s)
+clipper_return	返回 (%1$s)
+edy_file_id	Edy身份
+card_name_japan_ic	日本IC
+desfire_standard_file	标准文件
+desfire_unknown_file	未知文件类型
+desfire_confirmation	确认
+desfire_keyex	密钥交换
+desfire_protocol	协议
+manufacturer_name	制造商
+location_germany_and_switzerland	德国和瑞士
+location_gironde	吉伦特，法国
+location_kirov	基洛夫，俄罗斯
+location_otago	新西兰奥塔哥
+clipper_ticket_type_adult	成人
+mode_tram	有轨电车
+mode_metro	地铁
+mode_ferry	渡船
+clipper_end_of_line	（行尾）
+card_name_edy	死亡
+edy_file_history	生命史
+felica_specification_version	规范版本
+raw_level_all	所有领域
+raw_level_none	无(已禁用)
+cepas_credit_trp	信用交易指针（TRP）
+cepas_can	卡号（CAN）
+desfire_batch_number	批号
+desfire_general_info	一般信息
+desfire_storage_size	存储大小
+desfire_vendor_id	供应商ID
+location_barnaul	俄罗斯巴瑙尔
+location_penza	俄罗斯奔萨
+location_orenburg	俄罗斯奥伦堡
+location_izhevsk	俄罗斯伊热夫斯克
+saved_metrodroid_zip	Metrodroid-Export.Zip保存到USB存储。
+enabled	开
+theme_dark	黑暗
+theme_light	明亮
+location_fribourg_ch	瑞士弗里堡
+location_finland	芬兰
+date	日期
+keys	密钥
+location_crimea	克里米亚
+manufacture_week	制造周期
+location_gauteng	南非豪登省
+calypso_manufacture_country	制造国
+location_saint_petersburg	俄罗斯圣彼得堡
+calypso_serial_number	序列号
+felica_pmm	制造参数（PMm）
+cepas_purse_info	钱包信息
+cepas_issuer_data_length	发卡机构数据长度
+cepas_last_txn_info	关于上次交易的信息
+cepas_credit_header	信用社名称
+cepas_purse_balance	钱包余额
+cepas_purse_id	钱包ID
+cepas_version	CEPAS版本
+hardware_information	硬件信息
+desfire_linear_record	线性记录
+desfire_value_file	值文件
+map_tiles_help	查看TileLayer文档说明
+map_tiles_help_summary	有关使用地图瓦片URL的帮助，请参阅LEAFLE的在线文档(仅有英文版本)。
+location_act_australia	澳大利亚首都直辖区
+location_shenzhen	中国深圳
+auth_retries	身份验证重试
+mifare_classic	MIFARE经典版
+about_card_format	关于此卡片格式
+need_stations_submit	报告
+need_stations	有些站点名称未知。
+transaction_type	交易类型
+card_epoch	卡片纪元
+vehicle_type	车辆类型
+last_transaction	最后一笔交易
+launch_from_background	从后台启动
+nfc_unavailable	NFC不可用
+card_keys_not_supported	Metrodroid不支持这种类型的卡的密钥。
+pref_theme	主题
+file_exported	文件已导出。
+cant_delete_with_obfuscation	删除密钥当前不可用
+delete_key_confirm_title	确实要删除密钥吗？
+desfire_response	响应
+info	信息
+never	从不
+cepas_purse_num	CEPAS钱包编号%d
+felica_response_time_auth2	身份验证2命令
+felica_response_time_read	读取命令（1块）
+felica_response_time_write	写入命令（1个块）
+location_dubai	阿联酋迪拜
+location_ekaterinburg	俄罗斯叶卡捷琳堡
+location_krasnodar	俄罗斯克拉斯诺达尔
+location_moscow	俄罗斯莫斯科
+location_nizhniy_novgorod	俄罗斯下诺夫哥罗德
+location_vladimir	弗拉基米尔，俄罗斯
+mode_ticket_machine	售票机
+mode_vending_machine	自动售货机
+ez_bus_number	公共汽车 #%s
+ez_topup	加满
+location_omsk	俄罗斯鄂木斯克
+location_bretagne	布列塔尼，法国
+location_oahu	欧胡岛，夏威夷州，美国
+location_russia	俄罗斯
+location_ontario	加拿大安大略省
+location_samara	俄罗斯萨马拉
+location_wuhan	中国武汉
+mode_banned	禁止
+mode_trolleybus	无轨电车
+mode_monorail	单轨铁路
+mode_unknown	未知
+ez_first_use	第一次使用
+edy_file_purse_balance	Edy钱包余额
+invalid_sector_title_format	扇区: %1$s (无效: %2$s)
+felica_system_title_format	系统: %1$s (%2$s)
+felica_service_title_format	服务: %1$s (%2$s)
+record_title_format	记录:%s
+valid_format	有效期从%1$s 到 %2$s
+valid_to_format	有效期至%1$s
+valid_from_format	有效日期为 %1$s
+valid_origin_destination	有效期从%1$s 到 %2$s
+valid_origin_destination_via	有效期从 %1$s 到 %2$s 通过 %3$s
+subscription_cost	费用
+unknown_format	未知 (%s)
+unknown	未知
+keys_required	需要加密密钥才能读取此卡。
+keys_loaded	已加载此卡的加密密钥。
+load_keys	加载密钥
+add_key	添加密钥
+rejected	拒绝
+delete_key_confirm_message	密钥文件 %1$s (包含 %2$s) 将永远消失。
+cant_delete_with_obfuscation_message	出于安全考虑，在启用卡号混淆的情况下不能删除密钥。如果要删除密钥，请禁用该选项。
+add_key_directions	将密钥的二进制转储保存为扩展名为.farebotkey的文件，将其作为附件通过电子邮件发送给您自己，然后在此设备上打开它。
+no_keys	没有密钥。
+time	时间
+card_not_supported_on_device	您的设备不支持此卡。
+card_preview_reader	测试版读卡器。
+visit_website	访问网站
+title_activity_about	关于
+card_format	卡片格式
+select_file	选择文件
+copied_to_clipboard	复制到剪贴板
+saved_xml_custom	已将XML保存到USB存储。
+map_tiles_url	地图切片URL
+map_tiles_url_summary	对嵌入的地图使用自定义切片服务器，并使用LEAFLET TileLayer语法。
+map_tiles_subdomains	地图切片子域
+map_tiles_subdomains_summary	如果在映射URL中使用{S}，则使用逗号分隔的子域列表或单字符的子域列表。
+online_services	在线服务
+raw_level_unknown_only	仅未知字段
+pref_theme_desc	选择外观和样式
+pref_show_local_and_english_title	同时显示本地和英语车站名称
+pref_show_local_and_english_desc	无论区域设置如何，都显示本地名称和英文名称，禁用时使用最合适的变量。
+answer_to_request	ATQA（对请求的答复）
+manufacture_year	制造年份
+manufacture_id	制造ID
+select_acknowledge	SAK（选择确认）
+desfire_value_format	类型：%1$s，范围：%2$s-%3$s，有限信用：%4$s（%5$s）
+cepas_debit_options	借记选项
+desfire_subtype	子类型
+desfire_major_version	主要版本
+desfire_minor_version	次要文本
+disabled	关
+cepas_purse_status	钱包状态
+cepas_purse_creation_date	钱包创建日期
+cepas_autoload_amount	自动加载数量
+cepas_other_purse_info	其他钱包信息
+cepas_logfile_record_count	日志文件记录计数
+cepas_issuer_data	发卡机构特定数据
+cepas_purse_num_history	CEPAS钱包编号%d历史记录
+cepas_csn	卡序列号（CSN）
+cepas_trp	事务指针（TRP）
+felica_manufacturer_code	制造商代码
+felica_idm	制造商ID（IDm）
+felica_card_identification_number	卡识别号
+felica_rom_type	ROM类型
+felica_ic_type	IC类型
+felica_maximum_response_time	最大响应时间
+felica_response_time_variable	请求服务命令（1个节点）
+felica_response_time_fixed	固定响应时间命令
+felica_response_time_auth1	身份验证1命令（1个节点）
+felica_response_time_other	发布命令
+felica_basic_version	基本规范版本
+felica_option_version_list	可选版本列表
+manufacture_date	制造日期
+time_from_to	从%1$s 到 %2$s
+mfc_uid_mode	UID 长度
+desfire_backup_file	备份文件
+desfire_challenge	挑战
+desfire_cyclic_record	循环记录
+desfire_key_number	密钥 %s
+time_from_unknown_to	??:?? → %s
+location_worldwide	全球
+location_abu_dhabi	阿布扎比,阿联酋
+location_fukuoka_city	日本福冈
+location_fukuoka_prefecture	日本福冈
+location_kansai	日本关西
+location_kazan	俄罗斯喀山
+card_note_clipper	支持塑料（可重新加载）和纸质（金门轮渡和穆尼发行的一次性卡）单次卡。
+location_sophia_antipolis	索菲娅 安提波利斯，法国
+mode_toll_road	收费公路
+free_transfers_until	免费换乘截止时间
+location_waikato	瓦卡托,新西兰
+ez_bus_refund	巴士退款
+ez_mrt	MRT
+ez_retail_purchase	零售价
+ez_service_charge	服务费
+card_name_hayakaken	福冈Hayakaken
+card_name_kitaca	北海道Kitaca
+felica_process_merchandise_admission_cash	商品/入场券（部分使用现金）
+felica_terminal_ticket	售票机
+felica_terminal_tvm_tokyo_monorail	东京单轨列车售票机
+felica_terminal_tvm_etc	自动售票机等。
+suica_file_in_out	Suica 出入记录
+mfc_key_b	密钥B
+mfc_key_a	密钥A
+general	概况
+lang_default	系统默认
+requires_android_17	需要安卓 4.2 或更高版本。
+localise_places_longdesc_button	关于语言提示…
+localise_places_longdesc_title	关于语言提示
+mfd_reading	读取 MIFARE DESFire 卡…
+mfc_reading_blocks	读取扇区 %d…
+mfc_other_key	为扇区 %d 尝试用户提供的备用密钥…
+mfc_have_key	尝试用户提供的 %d 扇区密钥…
+obfuscation_fares	混淆票价
+obfuscation_fares_desc	随机更改显示的票价
+obfuscation_times_desc	对行程、订阅和扫描的时间戳进行模糊处理并降低分辨率
+obfuscation_times	混淆时间
+obfuscation_dates_desc	将行程、订购、到期和扫描日期显示为不同的随机日期
+obfuscation_title	混淆
+mfc_fallback	反馈阅读器
+speak_balance	大声说出平衡
+pref_hide_unsupported_ribbon	隐藏 "不支持 "功能区
+mfc_key_ab	密钥A|B
+card_name_toica	名古屋TOICA
+felica_process_payment_thirdparty	付款（第三方）
+card_name_manaca	名古屋manaca
+card_name_nimoca	福冈nimoca
+card_name_pitapa	日本PiTaPa
+card_name_sugoca	福冈SUGOCA
+felica_terminal_vehicle	车辆终点站(公共汽车)
+felica_terminal_deposit_quick_charge	快速加注机
+felica_process_admission_thirdparty	支付接口费(第三方)
+suica_file_history	穗卡历史
+felica_terminal_fare_adjustment	补票机
+felica_terminal_portable	便携式终端
+auth_retries_summary	每个扇区尝试验证的次数
+mfc_fallback_desc	有些机构的卡片上没有识别魔法。要读取它们，您必须明确选择一个机构。
+requires_android_21	需要安卓 5.0 或更高版本。
+pref_hide_unsupported_ribbon_desc_off	该设备无法读取的卡将在其图样上显示红色的 "不支持 "警告
+pref_hide_unsupported_ribbon_desc_on	不支持的卡将不会有任何东西覆盖其图样
+obfuscation_card_numbers	隐藏卡号
+obfuscation_card_numbers_desc	不要在任何地方显示卡号
+obfuscation_balance	混淆平衡
+obfuscation_balance_desc	随机更改显示的余额
+obfuscation_dates	混淆日期
+accessibility	无障碍环境
+speak_balance_summary	扫描卡片时，余额会自动朗读。即使屏幕阅读器没有运行，也能正常工作。
+localise_places_desc	将语言提示(LocaleSpan)添加到地名中，例如桩号、停靠点、线路和路线名称。这改变了屏幕阅读器和其他辅助功能软件使用的发音。
+localise_places	为地名添加语言提示
+localise_places_longdesc	文本到语音语音通常只适用于一种语言。 \n \nLocaleSpan 提示用于将文本标记为不同的语言。当应用到车站、停靠站、线路或路线名称时，支持这些提示的屏幕阅读器将使用地名母语的合成语音来发音，而不是您配置 Android 使用的语言。 \n \n启用此选项通常会改善非国际知名外国地名的发音，但你可能会发现它更难理解。 \n \n这通常不会改变地名的屏幕显示，但有些设备可能会使用不同的字体。 \n \n这要求无障碍软件支持 LocaleSpan API（如 Google TalkBack），并且安装了适当的语音。
+lang_override	应用语言
+lang_override_desc	更改应用程序语言。需要重新启动应用程序才能应用
+unsupported_tag	不支持 NFC 卡介质
+mfp_reading	阅读MIFARE 附加卡…
+mfc_default_key	正在尝试 %d 扇区的知名密钥…
+iso14a_detect	检测ISO 14443卡类型..…
+mfc_reading	读取 MIFARE 经典卡…
+mfc_rwid	读取：%1$s，写入：%2$s，递增：%3$s，递减：%4$s
+mfc_key_never	从不
+hsl_transport_bussi	公交车
+hsl_transport_bussi_2	2 路公交
+hsl_transport_bussi_3	3 路公交
+card_note_adelaide	只能读取序列、行程和订阅信息
+purse_serial_number	钱包序列号
+ticket_type	机票类型
+compass_ticket_type_concession	特许权
+hsl_customer_profile	客户简介
+felica_terminal_connection_adjustment	连接调整机
+felica_process_booth_deduction	售票处付款
+felica_process_merchandise_purchase	购买商品
+felica_process_merchandise_cancel	取消商品
+felica_process_merchandise_admission	商品/门票
+felica_process_merchandise_purchase_cash	购买商品（部分使用现金）
+suica_file_admission	Suica入场券
+card_name_kmt	卡尔图之旅
+hsl_language	语言
+hsl_finnish	芬兰
+hsl_swedish	瑞典
+hsl_extra_note	支持旧卡（绿色）和新卡（蓝色）。支持可重复充值和一次性使用。
+hsl_region_helsinki	赫尔辛基
+hsl_region_espoo	埃斯堡
+hsl_region_nurmijarvi	努尔米耶尔维
+opal_weekly_trips	每周旅行
+opal_vehicle_ferry_lr	轮渡或轻轨
+opal_action_tap_on_rejected	刷卡进站被拒绝
+card_note_opal	不支持免费旅行通行证和单程票。
+ovc_banned	禁止
+compass_sub_two_zone_with_yvr	2区与YVR
+adelaide_ticket_type_regular	常规
+with_receipt	附收据
+en1545_network_id	网络 ID
+weekly_subscription	每周订阅
+en1545_card_expiry_date_profile	资料有效期
+subscription_started	已开始
+subscription_used	使用中
+payment_method_cheque	支票
+payment_method_free	免费
+postal_code	邮政编码
+troika_unknown_ticket	未知三驾马车票据类型 %s
+troika_unformatted	此三驾马车格式不正确。需要在售票柜台充值后才能使用。
+card_name_strelka	斯特雷卡
+strelka_long_serial	Strelka 长号码
+tmoney_disrate_veteran_companion	退伍军人，伴侣
+tmoney_ccode_nonghyup	农协银行
+felica_terminal_turnstile	旋转门
+felica_terminal_pos	销售终端
+felica_terminal_vending	自动售货机
+felica_process_fare_exit_gate	出口转门
+felica_process_charge	填充
+felica_process_purchase_magnetic	磁票
+felica_process_admission_payment	支付接口费
+felica_process_booth_exit	站长室出口
+kmt_file_history	KMT 历史
+kmt_file_id	KMT 身份
+mrtj_file_id	MRTJ 身份
+mrtj_file_purse_balance	MRTJ 钱包余额
+hsl_balance_refill	余额充值
+hsl_balance_ticket	超值门票
+hsl_zone_station	地区%s
+hsl_kausi_format	%s 的周期通行证
+hsl_english	英文
+hsl_adult	成人
+hsl_region_sipoo	西普
+waltti_city_zone	%1$s，区域 %2$s
+waltti_city_zones	%1$s,区%2$s
+opal_action_transfer_same_mode	换乘（相同交通方式）
+opal_action_journey_completed_auto_on	行程已完成（不能点击）
+szt_bus	深圳公交
+szt_station_gate	闸门 %s
+card_name_wuhantong	武汉通
+ovc_no	否
+ovc_sub_ov_jaarkaart	个人年度通行证
+ovc_sub_daluren_oost_nederland	东部非高峰折扣
+ovc_sub_studenten_ov_chipkaart_weekend_2009	学生 OV-chipkaart 周末（2009 年）
+ovc_sub_studentenkaart_korting_week_2009	学生证折扣周（2009 年）
+compass_sub_bulk_two_zone	散装二区
+compass_sub_bulk_three_zone	散装三区
+gender	性别
+compass_sub_gradpass	毕业通行证
+remaining_trip_count	剩余行程
+subscription_inactive	不活动
+daily_subscription	每天订阅
+payment_method	付款方式
+payment_method_cash	现金
+card_name_ravkav	拉夫-卡夫
+none	无
+tmoney_ccode_citi	韩国花旗银行
+vicinity_reading	阅读周边卡…
+card_partial_read_title	卡片部分已读！
+calypso_reading	阅读 Calypso 卡…
+erg_agency_id	机构 ID
+mfu_reading	读取 MIFARE Ultralight 卡…
+card_reading_type	读取 %s…
+orca_topup	充值
+key_data	密钥数据
+felica_process_bus_pitapa	公共汽车（PiTaPa）
+felica_process_bus_iruca	公共汽车 (IruCa)
+hsl_period	有效期
+seqgo_ticket_type_senior	高级
+ovc_yes	是
+ovc_sub_ns_businesscard	NS-名片
+ovc_sub_voordeelurenabonnement_twee_jaar	Dal Voordeel（非高峰期 40%折扣）
+ovc_sub_reizen_op_saldo_bij_ns_2de_klasse	信用卡旅行，二等舱
+ovc_sub_dalkorting	达尔科尔廷
+ovc_sub_studenten_ov_chipkaart_week_2009	学生 OV 芯片卡周（2009 年）
+compass_sub_three_zone	三区
+compass_sub_daypass_with_yvr	提供YVR日间通行证
+seller_agency	卖方代理
+subscription_expired	过期
+card_holders_id	持卡人身份证号码
+troika_layout	三驾马车布局
+moscow_subway	莫斯科地铁
+moscow_ground_transport	莫斯科地面交通
+tmoney_ccode_lotte	乐天卡
+tmoney_ccode_hana_sk	Hana SK 卡
+tmoney_balance	T-Money 余额
+china_balance	余额编号 %d
+card_name_emv_long	EMV （信用卡和借记卡）
+felica_terminal_simple_deposit	简易存款机
+felica_process_fare_adjustment	票价调整
+felica_process_issue_new	新问题
+felica_process_bonus_charge	奖励笔芯
+felica_process_register_deposit	在收银台补货
+suica_file_id	Suica 身份
+kmt_file_purse_balance	KMT钱包余额
+mrtj_extra_note	零钱和上次交易信息。
+hsl_pass_ticket	季节性门票
+hsl_arvo_format	%s 的电子票
+hsl_child	儿 童
+hsl_region_lahiseutu_2	周边国家 2 (ESP+VAN+KIR+KER+SIP)
+opal_automatic_top_up	自动充值
+opal_action_transfer_diff_mode	换乘（不同交通方式）
+opal_action_manly_new_journey	新旅程（曼利渡口）
+opal_action_manly_transfer_same_mode	转船（从其他轮渡前往曼利轮渡）
+seqgo_ticket_type_concession	特许权
+ovc_autocharge	自动充值
+ovc_sub_ov_bijkaart_1e_klas	可选附加季票，头等舱
+compass_sub_one_zone	一区
+clipboard_error	无法访问剪贴板
+compass_sub_two_zone	两个区
+compass_sub_free_sea_island	海岛免费门票
+compass_sub_exit	退出
+compass_sub_one_zone_with_yvr	一个区域与 YVR
+passenger_class	班级
+without_receipt	无收据
+card_type	卡类型
+card_type_anonymous	匿名
+card_type_declarative	声明
+card_type_personal	个人资料
+card_type_provider_specific	针对具体提供方
+felica_terminal_ticket_validator	票务验证器
+felica_terminal_ticket_booth	售票点
+felica_terminal_ticket_office_green	售票处（绿色窗口）
+felica_terminal_ticket_gate_terminal	检票口终端
+felica_terminal_transfer_adjustment	传送调整机
+felica_process_reissue	重复议题
+felica_process_entry_a_autocharge	输入 A（自动填充）
+felica_process_exit_a_autocharge	出口 A（自动充值）
+felica_process_deposit_bus	公共汽车押金
+felica_process_purchase_special_ticket	车票（专用客车/有轨电车票）
+kmt_other_data	其他数据
+card_name_mrtj	MRTJ 多次乘车卡
+hsl_region_vantaa	万塔
+hsl_region_kirkkonummi_siuntio	基尔库克库姆米-塞诺蒂奥
+hsl_region_vihti	维赫蒂
+hsl_region_kerava_sipoo_tuusula	凯拉瓦-西普-图苏拉
+hsl_region_lahiseutu_3	周边国家3 (HEL+ESP+VAN+KIR+KER+SIP)
+hsl_transport_bussi_4	4 路公交
+hsl_transport_raitiovaunu	有轨电车
+hsl_transport_juna	火车
+hsl_transport_u_linja	U 型线
+opal_vehicle_rail	铁路
+opal_action_none	无（未使用过的新卡）
+opal_action_new_journey	新旅程
+opal_action_manly_transfer_diff_mode	换乘（从其他方式前往曼利渡口）
+opal_action_journey_completed_distance	完成的旅程（距离票价）
+opal_action_journey_completed_flat_rate	完成旅程（定额票价）
+opal_action_journey_completed_auto_off	行程已完成（未能关闭）
+opal_action_tap_on_reversal	轻点反向
+opal_agency_tfnsw	新南威尔士州交通局
+seqgo_ticket_type_adult	成人
+seqgo_ticket_type_child	儿 童
+seqgo_refill_manual	手动充值
+seqgo_refill_automatic	自动充值
+suica_bus_area_line_stop	巴士区域 %1$s，线路 %2$s，站点 %3$s
+suica_area_line_station	区域 %1$s, 线路 %2$s, 站点 %3$s
+card_note_card_number_only	只能读取卡号。
+nextfare	Cubic Nextfare 票务系统
+nextfare_system_code	系统代码
+card_name_octopus	八达通
+card_name_octopus_szt_dual	胡同兴
+card_note_octopus_ios	不支持胡同兴。
+card_name_cityunion	城市联盟
+ovc_autocharge_information	自动充值信息
+ovc_autocharge_limit	自动充电限制
+ovc_autocharge_amount	自动充电收费
+ovc_sub_reizen_op_saldo_bij_ns_1e_klasse	信用卡旅行，头等舱
+ovc_sub_voordeelurenabonnement_reizen_op_saldo	Dal Voordeel，信用卡旅行
+ovc_sub_reizen_op_saldo_tijdelijk_eerste_klas	信用卡旅行（2-1 天）
+ovc_sub_reizen_op_saldo_tijdelijk_tweede_klas	信用卡旅行（1-2 天）
+ovc_sub_reizen_op_saldo_tijdelijk_eerste_klas_korting	信用卡旅行（2-1 折扣）
+ovc_sub_student_weekend_vrij	学生周末免费
+ovc_sub_student_week_korting	学生平日折扣
+ovc_sub_student_week_vrij	学生平日 Vrij
+ovc_sub_fietssupplement	OV-fiets 季票
+ovc_sub_dalu_dalkorting	达鲁达尔科廷
+ovc_sub_studentenkaart_korting_weekend_2009	学生证周末折扣（2009 年）
+date_of_birth	出生日期
+software_information	软件信息
+convert_timezones	转换时区
+convert_timezones_summary_off	行程时间将以公交公司的当地时区显示。
+convert_timezones_summary_on	行程时间将转换为您当前所在的时区。
+compass_product_type	产品类型
+compass_ticket_type_regular	常规
+expiry_date	有效期
+compass_sub_bulk_daypass	散装日票
+compass_sub_bulk_one_zone	散装一区
+adelaide_ticket_type_concession	特许权
+adelaide_ticket_type_seniors	老年人
+card_issuer	发行人
+purchase_date	购买日期
+single_trips	单程旅行
+monthly_subscription	每月订阅
+subscription_unused	未使用
+payment_method_credit_card	信用卡
+payment_method_debit_card	借记卡
+payment_method_transit_card	通用乘车卡
+card_holders_name	持卡人姓名
+ravkav_agency_topup_app	Rav-Kav 移动充值
+ravkav_generic_trips	旅行
+card_name_podorozhnik	波多罗日尼克
+card_name_troika_podorozhnik_hybrid	三驾马车+波多罗日尼克
+troika_fare_single	单程
+card_name_troika_strelka_hybrid	三驾马车+斯特雷卡
+troika_druzhinnik_card	德鲁日尼克卡
+mobile_carrier	移动运营商
+financial_institution_name	金融机构名称
+tmoney_ccode_woori	友利银行
+tmoney_ccode_hyundai	现代资金服务公司
+card_reading_emv	读取 EMV（信用卡或借记卡）…
+snapper_issuer_snapper	Snapper服务有限公司。
+kmt_last_trx_amount	上次交易金额
+hsl_region_seutu	地区（赫尔辛基+埃斯波-万塔）
+hsl_transport_metro	地铁
+hsl_transport_lautta	渡船
+metroq_fare_card	公交储值卡
+metroq_day_pass	每日通行证
+seqgo_ticket_type_adult_explore	成人探索/观看 Q
+nextfare_ticket_class	票务类别代码 %d
+city_union_city	城市
+ovc_sub_student_weekend_korting	学生周末折扣
+card_name_snapper	惠灵顿Snapper
+mfu_detect	检测 MIFARE Ultralight 卡类型…
+mfd_unlocking	解锁 %s 卡…
+iso7816_probing	探测 ISO/IEC 7816 卡…
+card_partial_read_desc	读卡时超出范围。 \n \n 读取了一些数据，但可能不足以获得有用的数据。 \n \n 厚重的外壳和金属可能会干扰 NFC 操作。失败也可能表明卡或设备的 NFC 天线已损坏。
+show_partial_data	显示不完整数据
+hidden_card_number	隐藏的卡号
+felica_process_payment_shinkansen	新干线费用
+kmt_extra_note	仅适用于新的 FeliCa 卡。
+kmt_agency	印度尼西亚 Kereta 通勤车
+compass_machine_code	机器代码
+compass_note	仅限单程票
+compass_sub_three_zone_with_yvr	三区与YVR
+compass_sub_daypass	日票
+compass_sub_four_zone_wce_one_way	四区 WCE（单向）
+last_used_on	最后使用
+card_note_russia	不支持银行发行的卡。
+cardtype_mobile_postpay	移动电话后付费
+emv_application_currency	适用货币
+emv_application_interchange_profile	应用交换简介
+lisboaviva_unknown_period	未知有效性 %1$x/%2$x
+lisboaviva_sub_fertagus_pal_lis_ml	费尔塔古斯-帕尔梅拉至里斯本+市区
+siticard_purse_sarov	Sarov 电子钱包
+led_bus	圣彼得堡巴士
+blank_mfd_card	空白 MIFARE DESFire 卡
+cardtype_postpay	后付费
+tmoney_usercode_child	儿 童
+tmoney_usercode_youth	青少年
+tmoney_usercode_senior	高级
+tmoney_usercode_disabled	残疾人
+tmoney_usercode_inactive	闲置
+tmoney_disrate_veteran_basic	退伍军人,基本
+emv_issuer_public_key_certificate	发行人的公钥证书
+emv_service_code	服务代码
+tlv_tags	TLV 标记
+emv_card_fdda	fDDA 卡认证相关数据
+emv_fdda_transaction_qualifiers	fDDA 交易限定符
+app_version	版本：%s
+ios_version	iOS 版本: %1$s
+balances_and_subscriptions	票
+pref_show_raw_station_ids_desc_on	除名称外，还显示车站和路线 ID
+developer_options_desc	使用台站数据库、混淆模式…
+nfc	近场通信
+iso7816_raw	原始数据
+iso7816_tlv	TLV 标签
+classic_key	MIFARE Classic 密钥
+refill_counter	充值次数
+mifare_desfire	MIFARE DESFire
+felica_skipped_system	跳读系统
+leap_daily_accumulators	每日票价上限
+initialisation_date	启用日期
+issue_date	议题日期
+card_note_oyster	只支持第一代卡（MIFARE Classic）。新一代卡（左下角印有 D）是完全锁定的 DESFire 卡，因此不支持。
+lisboaviva_sub_vermelho_a1	红色 A1
+card_id	卡片 ID
+tap_for_more_info	点击获取更多信息…
+card_name_russia_omsk_social	社交卡
+card_name_russia_omsk_school_unlimited_15d	学校无限制（15 天）
+emv_fdda_tail	fDDA 剩余字节
+no_data_in_clipboard	剪贴板中无数据。
+android_os	安卓系统: %1$s (%2$s)
+nfc_enabled	NFC： 开启
+nfc_disabled	NFC： 关闭
+advanced_options	高级选项
+istanbulkart_2nd_card_number	二级序列
+app_fci	应用 FCI
+iso7816_sfi	短文件标识符 (SFI) %s
+classic_key_format_a	密钥 (A)： %s
+classic_key_format_b	密钥 (B)： %s
+classic_key_format	密钥： %s
+classic_key_b	密钥B
+trip_counter	行程次数
+card_media_felica	费利卡
+felica_lite_read_write	可重写数据
+card_format_ndef	NDEF
+felica_first_system_pref_summary_off	Metrodroid 将读取 FeliCa 卡上的所有系统。这是默认设置。
+felica_empty_system	空系统
+leap_retrieve_keys_longdesc	与爱尔兰交通局共享您的银行卡信息，以便应对 Leap 卡的身份验证挑战。TFI 会知道您在这张卡上使用了 Metrodroid。没有该密钥，就无法读取该卡。
+locked_leap	锁定的Leap
+leap_period_start	开始时间
+leap_accumulator_region	地区
+lisboaviva_sub_ass_pra_lis	普拉加尔至里斯本
+lisboaviva_sub_passe_mts	MTS 订阅（通行证）
+transfer	换乘
+copy_card_number	复制卡号
+card_serial_number	序列号
+serial_only_card_description_more_research	对该卡的支持正在开发中，目前只能读取序列号。
+full_serial_number	完整序列号
+card_name_yargor	亚罗斯拉夫市交通局
+yargor_sub_weekday_tram	平日电车套餐
+yargor_transports_valid	适用于以下运输工具
+card_name_zolotaya_korona	佐洛塔亚-科罗纳
+zolotaya_korona_discount_100	100：50%用于市政，0%用于铁路，0%用于水运
+zolotaya_korona_discount_111	111：50%用于市政，50%用于铁路，50%用于水运
+card_name_yaroslavl_etk	雅罗斯拉夫尔 ETK
+card_name_samara_etk	萨马拉 ETK
+card_name_samara_school	萨马拉学校学生证
+card_name_samara_student	萨马拉学生证
+card_name_kazan	喀山交通卡
+card_name_orenburg_student	奥伦堡学生证
+card_name_orenburg_school	奥伦堡学校学生证
+card_name_strizh	斯特里兹
+barnaul_ewallet	电子钱包
+card_name_siticard	西提卡
+card_name_siticard_vladimir	西提卡（弗拉基米尔）
+card_name_ekarta	埃卡尔塔
+siticard_aerial_tramway	空中缆车
+siticard_adult_90min_xfer_purse	90 分钟接送钱包（成人）
+siticard_edinyj_3_days	Edinyj（统一票价） 3 天
+card_name_yoshkar_ola	吉卡尔-奥拉交通卡
+card_name_umarsh	乌马什
+ground_trips	地面旅行
+podorozhnik_gate	闸门 %s
+led_shared_taxi	圣彼得堡共享出租车
+blank_mfu_card	空白 MIFARE Ultralight 卡
+blank_nfcv_card	空白 Vicinity 卡
+blank_mfc_card	空白 MIFARE Classic 卡
+balance_command	余额指令
+agency_card_serial_number	机构卡序列号
+tmoney_issuer_mybi	韩国Mybi
+tmoney_disrate_none	无折扣
+tmoney_disrate_disabled_basic	残疾人,基本
+emv_track_2	轨道 2
+emv_icc_public_key_modulus	ICC 公钥模数
+emv_pan_sequence_number	PAN 序列号
+emv_application_priority_indicator	应用程序优先级指标
+pref_show_raw_station_ids	显示原始站点和路线 ID
+pref_show_raw_station_ids_desc_off	除非未知，否则站点和路由 ID 将被隐藏
+station_database	车站数据库
+classic_key_a	密钥A
+lisboaviva_engraved_serial	镌刻编号
+lisboaviva_sub_ass_fog_lis	福格埃特罗至里斯本
+lisboaviva_sub_navegante_lisboa	里斯本 Navegante
+no_static_key_assignment	静态密钥不能分配给单张卡。
+card_note_kiev	只能读取 2016 年之前的卡。只能读取行程日志。
+purse_ride_counter	使用钱包乘车的计数器
+fully_blank_title	空白卡
+branch_code	分支机构代码
+supported_protocols	支持的协议
+cardtype_header	银行卡支付条款
+tmoney_issuer_kftci	韩国金融电信和清算院
+emv_track_2_equiv	第 2 轨等效数据
+emv_track_1_discretionary_data	第 1 轨自行决定数据
+emv_cryptogram_information_data	密码信息数据
+unknown_tags	未知标签
+lisboaviva_sub_ass_pal_lis	帕尔梅拉至里斯本
+key_file_empty	密钥文件为空！
+untitled_key_group	无标题钥匙组
+emv_icc_public_key_certificate	ICC 公钥证书
+emv_application_file_locator	应用程序文件定位器
+emv_application_cryptogram	应用密码
+emv_fdda_unpredictable_number	fDDA 不可预测数
+emv_fdda_rfu	fDDA 区 域 联 盟
+lisboaviva_sub_navegante_urbano	城市水手
+tmoney_issuer_cardnet	卡片网络
+tmoney_usercode_regular	常规
+tmoney_usercode_lorry	货车（过路费）
+tmoney_usercode_test	测试
+emv_issuer_public_key_exponent	发行人的公开密钥指数
+emv_icc_public_key_exponent	ICC 公钥指数
+emv_application_currency_exponent	适用货币指数
+emv_ca_public_key_index	认证机构公钥索引
+nfc_not_available	NFC：不可用
+serial_only_card_header	纯串行卡
+deduplicate_cards	复制卡
+yargor_sub_weekday_trolley	平日无轨电车套餐
+yargor_sub_allday_all	全天候全交通套餐
+zolotaya_korona_region	地区
+zolotaya_korona_discount	差异
+card_name_samara_garden_dacha	萨马拉花园别墅卡
+kazan_blank	空白
+card_name_orenburg_ekg	奥伦堡统一居民身份证
+card_name_omka	OMKA
+siticard_adult_60min_xfer_purse	60 分钟接送钱包（成人）
+card_name_russia_omsk_citizen	公民卡
+subway_trips	地铁出行
+podorozhnik_topup	Podorozhnik 充值
+cardtype_prepaid	预付费
+crypto_algo_seed	SEED
+tmoney_issuer_korail	KORAIL 网络
+tmoney_usercode_bus	巴士（公路收费）
+discount_type	折扣类型
+tmoney_disrate_disabled_companion	残疾人,伴侣
+emv_name_1	姓名 1
+emv_name_2	姓名 2
+issuer_country	发行国
+emv_language_preference	语言偏好
+emv_signed_static_application_data	签名静态应用数据
+emv_issuer_application_data	发行人申请数据
+emv_issuer_code_table_index	发行人代码表索引
+emv_application_transaction_counter	应用交易计数器
+emv_gpo_response	获取处理选项 (GPO) 响应
+emv_data_response	获取数据 %s 响应
+emv_fdda_version_no	fDDA 版本号
+leap_retrieve_keys	检索 Leap 卡的密钥
+leap_accumulator_total	总开支
+leap_accumulator_agency	%s 总支出
+leap_locked_warning	该卡未解锁。请在 NFC 偏好设置中打开 "为 Leap 卡找回密钥"。
+card_note_leap	需要从 TFI 获取密钥，必须在 NFC 偏好设置中打开 TFI。
+device_model	模式:%1$s(%2$s)
+mfc_supported	MIFARE Classic： 支持
+mfc_not_supported	MIFARE Classic： 不支持
+file_fci	文件 FCI
+card_media_felica_lite	FeliCa 简易版
+felica_lite_read_only	只读数据
+felica_system_common	公共区域（FeliCa 网络）
+felica_system_cybernet	日本 IC（赛博网络）
+about_key_formats	关于密钥格式…
+invalid_json	无效的 JSON
+invalid_key_file	无效密钥文件
+vehicle_number	车辆 %s
+card_name_kiev_digital	基辅数字
+serial_only_card_description_not_stored	该卡只包含一个序列号。其余额和历史记录只存储在中央数据库中。
+serial_only_card_description_locked	该卡已锁定，只能读取序列号。卡上可能存储余额和历史记录，但无法访问。
+zolotaya_korona_discount_200	200：100%用于市政，0%用于铁路，0%用于水运
+card_name_krasnodar_etk	克拉斯诺达尔 ETK
+siticard_edinyj_16_trips	Edinyj（统一票价） 16 次
+siticard_edinyj_30_trips	Edinyj（统一票价） 30 次
+card_name_crimea_trolleybus	克里米亚无轨电车卡
+card_name_crimea_parus_school	帕鲁斯学生证
+card_name_russia_omsk_pensioner	养老金领取卡
+card_name_russia_omsk_school_unlimited_1m	学校无限制（1 个月）
+card_name_russia_omsk_adult_unlimited_15d	成人不限次数（15 天）
+card_name_russia_omsk_adult_unlimited_1m	成人无限量（1 个月）
+card_name_russia_omsk_adult_60d_60t	成人 60 天（60 次）
+card_name_russia_omsk_adult_60d_30t	成人 60 天（30 次）
+fully_blank_desc	这张卡似乎是空白的。它已格式化，但没有写入任何数据，只有一个序列号，通过序列号可以唯一地识别它并将其链接到数据库。
+maximum_balance	最高余额
+one_time_transaction_limit	一次性交易限额
+encryption_key_version	加密密钥版本
+authentication_id	身份验证 ID
+rfu	留作未来使用
+additional_file_references	其他参考文件
+discretionary_data	自由裁量数据
+tmoney_issuer_eb	EB 卡公司
+emv_track_1	轨道 1
+emv_track_3_equiv	第 3 轨等效数据
+emv_issuer_public_key_modulus	发行人的公钥模数
+felica_first_system_pref	只读取第一个系统
+device_manufacturer	制造商: %1$s(%2$s)
+felica_first_system_pref_summary_on	Metrodroid 只能读取 FeliCa 卡上的第一个系统。这模拟了 iOS 中一个错误的变通方法。对多系统 FeliCa 卡的读取将是不完整的！
+developer_options	开发人员选项
+nfc_options_desc	MIFARE Classic 的备用读卡器、物理卡接口设置…
+felica_first_system_notice	FeliCa 读取的内容将不完整。
+leap_weekly_accumulators	每周票价上限
+card_name_barnaul	巴尔瑙尔电子卡
+oyster_travelpass	旅行通票/季票
+lisboaviva_sub_metro_cp_r_mouro_melecas	地铁 CP 号线 - 里约德莫罗/梅莱萨斯
+russia_region_42_kemerovo	克麦罗沃州
+venezia_profile	概况
+venezia_profile_normal	正常，超出区域
+raw_level_desc	在解析后的数据中显示多少原始信息。并非所有解析器都支持此选项
+ios_nfcreader_connecting	连接到 %s
+exported_at	由 Metrodroid 在 %s 导出
+russia_region_28_amur	阿穆尔州
+russia_region_45_kurgan	库尔干州
+russia_region_79_jewish_autonomous	犹太自治州
+navigo_sector_station_id	区段 %1$s, 车站 ID %2$d
+oura_billet_tarif_normal	普通价格票
+gironde_line	线路号%d
+ricaricami_yearly_urban	城市年度订阅
+ricaricami_monthly_urban	城市包月套餐
+ricaricami_m1_3_ord_single	普通 1 号 3 区 Mi1-Mi3
+venezia_airport_bus_ticket	机场大巴票
+venezia_carnet_traghetto	Traghetto 通行证
+open_arrow	开放名单
+cli_supported_command_help	列出 Metrodroid 支持的所有智能卡
+ndef_text	文本
+ndef_mime_record	未知 MIME 类型条目
+ndef_uri_typed_record	未知 URI 类型条目
+ndef_ext_typed_record	未知 NFC 论坛外部类型
+ndef_binary_record	NDEF 未知类型记录
+ndef_android_pkg_record	安卓软件包记录
+ndef_android_pkg_value	安卓软件包
+ndef_invalid_record	无效的 NDEF 记录
+emv_card_effective	卡的有效期为
+emv_card_expiration_date	信用卡有效期
+kiev_digital_uid	卡片 UID
+ndef_wifi_record	无线网络记录
+ndef_wifi_unknown_vendor_extension	未知供应商扩展名
+card_name_myway	Myway
+card_name_smartrider	智能骑手
+smartrider_autoload_threshold	自动加载阈值
+cli_notices_command_help	许可证通知列表
+cli_hwinfo_command_help	打印卡的硬件信息
+amiibo_character	人物特征
+amiibo_character_variant	字符变体
+amiibo_series	系列
+touchngo_machine	机器 %d
+rkf_card_status	卡片状态
+rkf_status_not_ok	永久中止
+card_note_chc_metrocard	只能读取 2016 年以前的（MIFARE Classic）卡。不支持较新的完全锁定的 DESFire 卡。
+android_nfc_settings	安卓 NFC 设置
+ios_scan_card	扫描卡
+ios_menu_cancel	取消
+ios_error_ok	好的
+ios_nfcreader_connection_error	连接错误：%s
+ios_nfcreader_reading	读取 %s
+ios_nfcreader_tap	点击您的卡片
+russia_region_12_mari_el	马里共和国
+russia_region_18_udmurt	乌德穆尔特共和国
+russia_region_23_krasnodar	克拉斯诺达尔边疆区
+russia_region_25_primorsky	滨海边疆区
+russia_region_29_arkhangelsk	阿尔汉格尔斯克州
+russia_region_33_vladimir	弗拉基米尔州
+russia_region_52_nizhnij_novgorod	下诺夫哥罗德州
+russia_region_63_samara	萨马拉州
+russia_region_65_sakhalin	库页岛州
+umarsh_91_crimea	克里米亚
+touchngo_cardno	备用号码（"CardNo）
+nfc_connection_failed	与 %s 的 NFC 连接失败
+show_debug_spans_desc	绿色突出显示默认语言，黄色突出显示英语，蓝色突出显示本地语言
+navigo_forfait_jour	日票
+mobib_jump_1_trip	跳 1 次
+mobib_jump_10_trips	跳跃 10 次
+mobib_airport_bus	机场巴士单程票
+rkf_stockholm_30_days	斯德哥尔摩 30 天票
+rkf_stockholm_7_days	斯德哥尔摩 7 日套票
+rkf_stockholm_72_hours	斯德哥尔摩72小时票
+ricaricami_single_urban	城市门票
+ricaricami_urban_2x6	城市每周2x6张票
+venezia_ticket_24h	24小时票
+venezia_rete_unica_100min	100 分钟 Rete Unica
+cards_search	搜索
+mfu_get_version	获取版本响应
+mfu_get_version_raw	原始响应
+mfu_product_type	产品类型
+ndef_id	NDEF ID
+ndef_type	NDEF 类型
+ndef_payload	NDEF 有效载荷
+ndef_uri	通用资源识别号
+ndef_wifi_enctype_aes	AES
+ndef_wifi_enctype_unencrypted	未加密
+ndef_wifi_enctype_wep	WEP
+ndef_wifi_enctype_tkip	TKIP
+ndef_wifi_network_index	网络索引
+ndef_wifi_password	密码
+ndef_wifi_unknown	未知 (%s)
+umarsh_adult	成人
+amiibo_type_yarn	Yarn
+touchngo_travel_pass	吉隆坡旅游通票
+raw_header	原始字段
+hardware	硬件
+russia_region_55_omsk	鄂木斯克州
+show_debug_spans	显示本地跨度的调试颜色
+mfu_product_subtype	产品子类型
+emv_interchange_control	交换控制
+ndef_wifi_key_is_shareable_yes	是
+russia_region_04_altai_republic	阿尔泰共和国
+russia_region_53_novgorod	诺夫哥罗德州
+russia_region_54_novosibirsk	新西伯利亚州
+russia_region_66_sverdlovsk	斯维尔德洛夫斯克州
+russia_region_76_yaroslavl	雅罗斯拉夫尔州
+card_name_nol	诺尔
+large_file_yes	无论如何加载（存在崩溃风险）
+ndef_wifi_authtype_wpa_enterprise	WPA 企业
+russia_region_27_khabarovsk	哈巴罗夫斯克边疆区
+rkf_status_ok	好的，已启用
+rkf_status_temp_disabled	暂时或永久中止
+location_tbilisi	格鲁吉亚，第比利斯
+import_mct_file	从 MCT 文件导入
+subscription_id	订阅 ID
+import_mfc_file	从 MFC 文件导入
+ios_nfc_usage	显示交通卡余额的应用程序
+ios_menu_button	更 正
+unknown_date_title	日期不详
+card_name_tampere	坦佩雷旅行卡
+pisa_abb_ann_pers_pisa_sbe	每年订阅 Pisa
+ndef_text_encoding	文本编码
+ndef_text_language	文本语言
+ndef_empty_record	NDEF 空白记录
+ndef_wifi_authtype_wpa2_personal	WPA2 个人
+ndef_wifi_manufacturer	制造商
+ndef_wifi_bands	频段
+ndef_wifi_version1	版本1
+amiibo_type	类型
+amiibo_type_figure	图
+amiibo_type_card	卡片
+amiibo_model_number	型号
+warsaw_90_days	90 天订阅
+rkf_status_action_pending	有待采取行动
+raw_level	原始水平
+ios_main_screen_back	主页
+ios_menu_title	菜单
+ios_nfcreader_exception	出现异常：%s
+ios_unknown_mifare	未知 Mifare：%s
+ios_unknown_tag	不明标签类型:%s
+russia_region_11_komi	科米共和国
+russia_region_22_altai	阿尔泰边疆区
+russia_region_41_kamchatka	堪察加边疆区
+russia_region_43_kirov	基洛夫州
+russia_region_56_orenburg	奥伦堡州
+russia_region_58_penza	奔萨州
+umarsh_school	学校学生
+russia_region_74_chelyabinsk	车里雅宾斯克州
+unsupported_tag_message	Metrodroid 目前不支持此标签。 \n 标签标识符：%1$s \n 支持的技术： \n %2$s
+unknown_ultralight_message	未知 MIFARE Ultralight 标签
+nol_red	红色
+nol_silver	银色
+card_name_easycard	悠游卡
+navigo_sector_id_station_id	区 ID %1$d，站 ID %2$d
+card_name_hafilat	阿布扎比Hafilat
+ricaricami_daily_urban	城市每日票
+venezia_rete_unica_75min	75 分钟 Rete Unica
+venezia_bus_ticket_75min	75 分钟车票
+pisa_abb_mens_pers_pisa_sbe	每月订阅 Pisa
+pisa_carnet_10_bgl_70_min_pisa	10 张套票，70 分钟
+pisa_abb_trim_pers_pisa	订阅三部曲 比萨
+hotel_room_number	房间号
+hotel_checkin	办理手续
+hotel_checkout	离开
+app_logo_description	Metrodroid 标志
+closed_arrow	折叠列表
+clipper_base_date	基准日期
+mfu_model	超轻型
+mfu_size	尺寸
+mfu_vendor	供应商
+mfu_version	版本
+mfu_size_id	尺寸 ID
+mfu_protocol_type	协议类型
+cli_identify_command_help	识别 Metrodroid 文件中的存储卡
+cli_parse_command_help	解析 Metrodroid 文件中的卡
+cli_unrecognized_command_help	列出 Metrodroid 文件中未识别的卡
+cli_smartcard_command_help	使用 PC/SC API 与卡通信
+ndef_uri_record	通用资源识别号记录
+ndef_text_record	文本记录
+ndef_rtd_record	NFC 论坛知名类型
+ndef_wifi_ap_channel	AP 频道
+ndef_wifi_auth_types	认证类型
+ndef_wifi_authtype_open	认证类型_开放
+ndef_wifi_authtype_wpa_personal	WPA 个人
+ndef_wifi_authtype_wpa2_enterprise	WPA2 企业
+ndef_wifi_enc_types	加密类型
+ndef_wifi_device_name	设备名称
+ndef_wifi_mac_address	MAC 地址
+ndef_wifi_model_name	机型名称
+ndef_wifi_model_number	型号
+ndef_wifi_band_2_4	2.4 GHz
+ndef_wifi_band_60	60 GHz
+ndef_wifi_serial_number	序列号
+ndef_wifi_ssid	SSID
+ndef_wifi_uuid_enrollee	UUID 注册人
+ndef_wifi_uuid_registrar	UUID 注册员
+ndef_wifi_version2	版本2
+ndef_wifi_key_provided_automatically	密钥自动提供
+ndef_wifi_key_provided_automatically_yes	是
+ndef_wifi_key_is_shareable	密钥可以共享吗？
+ndef_wifi_key_is_shareable_no	否
+ndef_wifi_bitmap_unknown	未知 (%d)
+ndef_wifi_wfa_extension	WFA 扩展
+smartrider_autoload_value	自动加载值
+smartrider_fare_standard	标准
+smartrider_fare_concession	特许权
+smartrider_fare_senior	老年人
+smartrider_fare_pensioner	养老金领取者
+smartrider_fare_student	学生
+smartrider_fare_tertiary	高等教育学生
+agency_name_transperth	亚珀斯Transperth
+smartrider_fare_convention	大会通行证
+card_name_metromoney	元货币
+mobib_jump_24h_bus_airport	跳转 24 小时 + 机场巴士
+russia_region_60_pskov	普斯科夫州
+large_file_warning	您选择的文件较大 (%s) ，可能会导致应用程序崩溃。您想继续吗？
+large_file_no	取消（安全）
+cli_makejson_command_help	将 Metrodroid XML/JSON 转换为最新版本的 JSON
+cli_mad_command_help	打印带有有效 MiFare Classic Access 目录及其内容的卡片
+ndef_wifi_authtype_wep_shared	WEP 共享
+ndef_wifi_band_5	5 GHz
+ndef_wifi_key_provided_automatically_no	否
+agency_name_action	行动
+smartrider_fare_staff	工作人员
+navigo_forfait_mois	月票
+navigo_forfait_annuel	年票
+tisseo_mensuel	月度订阅
+tisseo_annuel	年度订阅
+navigo_forfait_semaine	周票
+milliseconds_short	%s 毫秒
+block_count	%d 扇区
+record_count	%d记录
+lisboaviva_valid_months	有效期为%d个月
+bytes	%d byte
+passengers	乘客
+trips_remaining	剩余 %d 次
+trips_remaining_total	剩余%d次过闸（共%d次）
+troika_rides	%d单车
+lisboaviva_valid_days	有效期%d天
+obfuscation_mode_notice	%d 启用模糊处理标志
+cards_imported	%d 卡已导入。
+felica_service_count	%d 服务
+cards_deduped	%d已删除复制卡
+desfire_standard_format	类型：%1$s，长度：%2$s字节
+desfire_record_format	类型：%1$s，%2$d条记录（最多%3$d），记录大小：%4$d
+hsl_zones	地区%s
+travel_zones	%d 旅行区域
+hsl_valid_days_24h	%d 天
+hsl_valid_hours	%d小时
+hsl_valid_mins	%d分钟
+remaining_day_count	剩余天数 %d
+hsl_valid_days_calendar	%d 日历天
+hidden_key_data	隐藏的关键数据 (%d byte)
+remaining_trip_on_day	%1$d的行程仍在%2$s上
+felica_skipped_service_codes	%d 跳过服务代码
+felica_empty_service_codes	%d 空服务代码
+keytype_mfc	%d MIFARE Classic 密钥
+keytype_mfc_static	%d 静态 MIFARE Classic 密钥
+emv_pin_attempts_remaining	剩余密码尝试次数
+supported_cards_format	%d卡
+mfu_num_pages	%d 页

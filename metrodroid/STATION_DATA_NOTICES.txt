@@ -1,0 +1,297 @@
+Station and vehicle databases in src/jvmMain/resources/mdst
+
+They are built by Metrodroid (https://github.com/metrodroid/metrodroid) and are
+under GPL-3.0-or-later, except for the parts from the sources below. These notices
+are copied from the data folder of Metrodroid.
+
+========================================================================
+amiibo/NOTICE-prefix
+========================================================================
+
+This software contains data from AmiiboAPI, a database of information about Nintendo Amiibos. The
+following terms apply to AmiiboAPI:
+
+========================================================================
+clipper/NOTICE
+========================================================================
+
+The following notices apply to Metrodroid's Clipper card stop database:
+
+1. Bay Area Rapid Transit (BART) station names and locations are derived from BART's GTFS feed, made available under the Developer License Agreement by BART.
+
+You can obtain a copy of the raw data and its license at:
+
+   http://www.bart.gov/schedules/developers/developer-license-agreement
+
+   http://www.bart.gov/schedules/developers/gtfs
+
+2. San Francisco Municipal Railway (Muni) station/stop names and locations are derived from San Francisco Municipal Transportation Agency's (SFMTA) GTFS feed, made under available under the SFMTA Transit Data License Agreement.
+
+You can obtain a copy of the raw data and its license at:
+
+   https://www.sfmta.com/reports/gtfs-transit-data
+
+3. Santa Clara Valley Transportation Authority (VTA) station locations are derived from VTA's GTFS feed, made available under the Developer License Agreement by VTA.
+
+You can obtain a copy of the raw data and its license at:
+
+   http://www.vta.org/getting-around/gtfs-info/dev-terms-of-use
+
+   http://www.vta.org/getting-around/gtfs-info/data-file
+
+4. San Francisco Bay Ferry (SFBF) station locations and Golden Gate Transit (GGT) station names and locations are derived from SFBF's and GGT's GTFS feeds, respectively. These are made available under the 511 Data Disseminator Agreement.
+
+You can obtain a copy of the raw data and its license at:
+
+   https://511.org/open-data/transit
+
+   https://511.org/sites/default/files/pdfs/511_Data_Agreement_Final.pdf
+
+5. Station, stop and agency ID mappings for Clipper card are not provided by the aforementioned agencies. This information is available in Metrodroid's source repository, and is subject to the same license terms as Metrodroid.
+
+Mapping data is contributed by:
+ * Chris Hundt
+ * David Hoover
+ * Devin Carraway
+ * Jason Hsu
+ * Sebastian Oliva
+ * Shayan Guha
+ * Mike Castleman
+ * Bao-Long Nguyen-Trong
+ * Eric Butler
+ * Dustin L. Howett
+ * Brendan Dwyer
+ * Kevin Thomas
+ * Hernan Monserrat
+ * Vladimir Serbinenko
+ * Michael Farrell
+ * Robbie Trencheny
+ * Eric J Nguyen
+ * Stefano Rivera
+
+========================================================================
+compass/NOTICE
+========================================================================
+
+This software contains Compass public transit data provided by Toomas Losin. The following terms
+apply to this data:
+
+Copyright (C) 2018 Toomas Losin
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+========================================================================
+ezlink/NOTICE
+========================================================================
+
+Contains information from "Train Station Codes and Chinese Names" and "TrainStation" accessed on 12-Aug-2018 from "https://www.mytransport.sg/content/dam/datamall/datasets/PublicTransportRelated/Train%20Station%20Codes%20and%20Chinese%20Names.zip" and https://www.mytransport.sg/content/dam/datamall/datasets/Geospatial/TrainStation.zip which is made available under the terms of the Singapore Open Data Licence version 1.0 https://www.mytransport.sg/content/mytransport/home/dataMall/SingaporeOpenDataLicence.html
+
+========================================================================
+gironde/license.txt
+========================================================================
+
+--
+-- This file is part of Cardpeek, the smartcard reader utility.
+--
+-- Copyright 2009-2013 by 'L1L1'
+-- Copyright 2013-2014 by 'kalon33'
+--
+-- Cardpeek is free software: you can redistribute it and/or modify
+-- it under the terms of the GNU General Public License as published by
+-- the Free Software Foundation, either version 3 of the License, or
+-- (at your option) any later version.
+--
+-- Cardpeek is distributed in the hope that it will be useful,
+-- but WITHOUT ANY WARRANTY; without even the implied warranty of
+-- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+-- GNU General Public License for more details.
+--
+-- You should have received a copy of the GNU General Public License
+-- along with Cardpeek.  If not, see <http://www.gnu.org/licenses/>.
+--
+
+---------------------------------------------------------------------
+-- Most of the data and coding ideas in this file 
+-- was contributed by 'Pascal Terjan', based on location 
+-- data from 'Nicolas Derive'.
+---------------------------------------------------------------------
+
+========================================================================
+lax_tap/NOTICE
+========================================================================
+
+The LAX TAP stop database used in this software contains information derived from GTFS feeds by Los Angeles County transit operators, including:
+
+   - Los Angeles County Metropolitan Transportation Authority (Metro)
+
+You may obtain a copy of the raw data and its license at:
+
+   https://gitlab.com/LACMTA/gtfs_rail
+
+Stop mapping information is available in Metrodroid's source repository.
+
+========================================================================
+lisboa_viva/license-prefix.txt
+========================================================================
+
+This software contains Lisbon public transit data from Opendatasoft. The following terms apply to this data:
+
+========================================================================
+mobib/NOTICE
+========================================================================
+
+This software contains a Mobib station and line code database derived from Brussels public transit
+data provided by STIB/MIVB, and Mobib public data from MOBIB Extractor, which has been modified for
+use in Metrodroid.
+
+The following terms apply to MOBIB Extractor data:
+
+(c) 2009 MOBIB Extractor project. This software is provided 'as-is',
+without any express or implied warranty. In no event will the authors be held
+liable for any damages arising from the use of this software.
+
+Permission is granted to anyone to use this software for any purpose,
+including commercial applications, and to alter it and redistribute it
+freely, subject to no restriction.
+
+Technical remarks and questions can be addressed to
+<tania.martin@uclouvain.be>
+<jean-pierre.Szikora@uclouvain.be>
+
+========================================================================
+navigo/NOTICE
+========================================================================
+
+This software contains a Navigo card stop database derived from Cardpeek. The
+following terms apply to Cardpeek:
+
+Copyright 2009-2013 by 'L1L1'
+
+Cardpeek is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+Cardpeek is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with Cardpeek.  If not, see <http://www.gnu.org/licenses/>.
+
+Most of the data and coding ideas in this file was contributed by Pascal
+Terjan, based on location data from Aurélien Baro.
+
+========================================================================
+orca/NOTICE
+========================================================================
+
+ORCA station and lines data is available in Metrodroid's source repository, and is subject to the same license terms as Metrodroid. It's contributed by:
+
+ * Sean CyberKitsune McClenaghan
+ * Tim Bond
+ * Kramer Campbell
+ * Chris Hundt
+ * Tom Powell
+ * Eric Butler
+ * Karl Koscher
+ * Trevor Nielsen
+
+========================================================================
+oura/NOTICE
+========================================================================
+
+This software contains an OuRA card stop database derived from Cardpeek. The
+following terms apply to Cardpeek:
+
+Copyright 2009-2013 by 'L1L1'
+Copyright 2013-2014 by 'kalon33'
+
+Cardpeek is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+Cardpeek is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with Cardpeek.  If not, see <http://www.gnu.org/licenses/>.
+
+Most of the data and coding ideas in this file was contributed by Pascal
+Terjan, based on location data from Nicolas Derive.
+
+========================================================================
+ravkav/NOTICE
+========================================================================
+
+This software contains a Rav-Kav card stop database derived from Cardpeek. The
+following terms apply to Cardpeek:
+
+Copyright 2009-2013 by Alain Pannetrat <L1L1@gmx.com>
+
+Cardpeek is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+Cardpeek is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with Cardpeek.  If not, see <http://www.gnu.org/licenses/>.
+
+This file is based on c376n2.lua, which was authored and contributed to
+cardpeek by Anthony Berkow (C) 2013
+
+========================================================================
+seq_go/NOTICE
+========================================================================
+
+The SEQ Go Card stop database used in this software contains information derived from Translink's GTFS feed, made available under the Creative Commons Attribution 3.0 Australia license by the Queensland Department of Transport and Main Roads.
+
+You may obtain a copy of the raw data and its license at:
+
+   https://data.qld.gov.au/dataset/general-transit-feed-specification-gtfs-seq
+
+Stop mapping information is available in Metrodroid's source repository.
+
+========================================================================
+smartrider/NOTICE
+========================================================================
+
+The SmartRider stop database used in this software contains information derived from Transperth's GTFS feed, provided by the Public Transport Authority of Western Australia.
+
+You may obtain a copy of the raw GTFS data free of charge, and its full license at:
+
+   https://www.transperth.wa.gov.au/About/Spatial-Data-Access
+
+SmartRider stop mapping information is available in Metrodroid's source repository, and was contributed by jakcron.
+
+========================================================================
+tfi_leap/NOTICE
+========================================================================
+
+The Leap stop database used in this software contains information derived from Transport for Ireland GTFS feed, made available under the Creative Commons Attribution 4.0 International license by Transport for Ireland.
+
+You may obtain a copy of the raw data and its license at:
+
+   https://data.gov.ie/pages/opendatalicence
+   https://www.transportforireland.ie/transitData/PT_Data.html
+
+Stop mapping information is available in Metrodroid's source repository.
