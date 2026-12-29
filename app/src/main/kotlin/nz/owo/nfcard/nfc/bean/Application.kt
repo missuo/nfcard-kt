@@ -14,6 +14,13 @@ open class Application {
 
     fun hasProperty(prop: Spec.PROP): Boolean = getProperty(prop) != null
 
+    fun removeProperty(prop: Spec.PROP) {
+        properties.remove(prop.ordinal)
+    }
+
+    val details: List<Spec.Detail>
+        get() = (getProperty(Spec.PROP.DETAILS) as? List<*>).orEmpty().filterIsInstance<Spec.Detail>()
+
     fun getStringProperty(prop: Spec.PROP): String {
         val v = getProperty(prop)
         return v?.toString() ?: ""

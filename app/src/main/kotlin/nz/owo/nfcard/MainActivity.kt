@@ -59,6 +59,7 @@ import nz.owo.nfcard.passport.PassportConnectionLostException
 import nz.owo.nfcard.passport.PassportData
 import nz.owo.nfcard.passport.PassportProgress
 import nz.owo.nfcard.passport.PassportReader
+import nz.owo.nfcard.spec.Spec
 import nz.owo.nfcard.ui.AboutScreen
 import nz.owo.nfcard.ui.CardInfoScreen
 import nz.owo.nfcard.ui.HistoryDetailScreen
@@ -78,6 +79,7 @@ class MainActivity : ComponentActivity() {
     private var currentPage by mutableStateOf(Page.SCAN)
     private var card by mutableStateOf<Card?>(null)
     private var isReading by mutableStateOf(false)
+    private var cardProgress by mutableStateOf<Float?>(null)
     private var nfcSupported by mutableStateOf(true)
     private var nfcEnabled by mutableStateOf(true)
     private var historyEntries by mutableStateOf<List<HistoryEntry>>(emptyList())
@@ -281,11 +283,22 @@ class MainActivity : ComponentActivity() {
                                         modifier = Modifier.padding(horizontal = 24.dp, vertical = 18.dp),
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
-                                        CircularProgressIndicator(
-                                            modifier = Modifier.size(24.dp),
-                                            strokeWidth = 2.5.dp,
-                                            color = MaterialTheme.colorScheme.primary,
-                                        )
+                                        // Only cards that take long tell how far they are
+                                        val progress = cardProgress
+                                        if (progress == null) {
+                                            CircularProgressIndicator(
+                                                modifier = Modifier.size(24.dp),
+                                                strokeWidth = 2.5.dp,
+                                                color = MaterialTheme.colorScheme.primary,
+                                            )
+                                        } else {
+                                            CircularProgressIndicator(
+                                                progress = { progress },
+                                                modifier = Modifier.size(24.dp),
+                                                strokeWidth = 2.5.dp,
+                                                color = MaterialTheme.colorScheme.primary,
+                                            )
+                                        }
                                         Spacer(modifier = Modifier.width(16.dp))
                                         Text(
                                             text = stringResource(R.string.nfc_reading),
@@ -422,14 +435,21 @@ class MainActivity : ComponentActivity() {
 
         // Normal card reading
         isReading = true
+        val keys = (application as NFCardApp).cardKeys.retriever
         lifecycleScope.launch {
-            var result = CardReader.readCard(tag)
-            if (result.isUnknownCard && nfcManager.mayBePhone(tag)) {
+            var result = CardReader.readCard(tag, keys) { cardProgress = it }
+            cardProgress = null
+            // A phone may show a bank card first, although a transit card is also in its wallet
+            val isBankCard = result.getApplications().any { it.hasProperty(Spec.PROP.PRIVATE) }
+            if ((result.isUnknownCard || isBankCard) && nfcManager.mayBePhone(tag)) {
                 // After a search, Android finds the same phone again if it is still there
                 val justSearched = SystemClock.elapsedRealtime() - lastFelicaSearch < 2000
                 if (!justSearched) {
                     try {
-                        nfcManager.findFelica()?.let { result = CardReader.readCard(it) }
+                        nfcManager.findFelica()?.let { found ->
+                            val felica = CardReader.readCard(found, keys)
+                            if (!felica.isUnknownCard || result.isUnknownCard) result = felica
+                        }
                     } finally {
                         nfcManager.stopFelicaSearch()
                     }

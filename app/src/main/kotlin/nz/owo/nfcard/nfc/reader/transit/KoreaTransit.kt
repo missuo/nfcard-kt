@@ -1,5 +1,5 @@
 /*
- * Singapore CEPAS and Korea KS X 6924 cards. Commands and record layouts are ported from
+ * Korean KS X 6924 cards. Commands and record layouts are ported from
  * CoreExtendedNFC, Copyright (c) 2026 @Lakr233, MIT License (licenses/CoreExtendedNFC-MIT.txt).
  */
 package nz.owo.nfcard.nfc.reader.transit
@@ -7,77 +7,8 @@ package nz.owo.nfcard.nfc.reader.transit
 import nz.owo.nfcard.spec.Spec
 import java.io.IOException
 import java.time.LocalDate
-import java.time.LocalDateTime
 
-/** EZ-Link, NETS FlashPay and other CEPAS cards. */
-object Cepas {
-    private val SELECT = hexBytes("00A40000024000")
-    private val GET_PURSE = hexBytes("9032030000")
-    private val GET_PURSE_LEGACY = hexBytes("903203000000")
-    private val EPOCH = LocalDateTime.of(1995, 1, 1, 0, 0) // Singapore time
-
-    @Throws(IOException::class)
-    fun read(link: CardLink): TransitCard? {
-        if (!link.apdu(SELECT).isOk) return null
-        var response = link.apdu(GET_PURSE)
-        if (response.sw == 0x6700) response = link.apdu(GET_PURSE_LEGACY)
-        val purse = response.data
-        if (!response.isOk || purse.size < 63 || purse.u8(0) != 2) return null
-
-        val serial = purse.hex(8, 8)
-        return TransitCard(
-            app = when (serial.take(3)) {
-                "100" -> Spec.APP.EZLINK
-                "111" -> Spec.APP.NETSFLASHPAY
-                else -> Spec.APP.CEPAS
-            },
-            currency = Spec.CUR.SGD,
-            serial = serial,
-            balance = purse.intBE(2, 3),
-            validFrom = EPOCH.plusDays(purse.uintBE(26, 2)).toLocalDate(),
-            validUntil = EPOCH.plusDays(purse.uintBE(24, 2)).toLocalDate(),
-            logs = readHistory(link, purse.u8(40)),
-        )
-    }
-
-    private fun readHistory(link: CardLink, count: Int): List<TransitLog> {
-        val logs = ArrayList<TransitLog>()
-        while (logs.size < count) {
-            val length = minOf(15, count - logs.size) * 16
-            val page = link.apdu(
-                byteArrayOf(0x90.toByte(), 0x32, 0x03, 0x00, 0x01, logs.size.toByte(), length.toByte())
-            )
-            if (!page.isOk || page.data.size < 16) break
-            for (start in 0..page.data.size - 16 step 16) {
-                logs += parse(page.data.copyOfRange(start, start + 16))
-            }
-        }
-        return logs
-    }
-
-    private fun parse(record: ByteArray): TransitLog {
-        val type = record.u8(0)
-        val kind = when (type) {
-            0x30, 0x31 -> LogKind.TRIP
-            0x03, 0x75, 0x76 -> LogKind.TOPUP // 0x76: bus refund
-            0x01, 0x04 -> LogKind.PURCHASE
-            else -> LogKind.OTHER
-        }
-        val text = record.copyOfRange(8, 16)
-        val isText = text.all { it == 0.toByte() || it in 0x20..0x7E }
-        return TransitLog(
-            time = EPOCH.plusSeconds(record.uintBE(4, 4)),
-            kind = kind,
-            change = if (kind == LogKind.OTHER) null else record.intBE(1, 3),
-            detail = if (isText) {
-                val detail = String(text, Charsets.US_ASCII).trim { it <= ' ' }
-                if (type == 0x30) detail.replace("-", ROUTE_ARROW) else detail
-            } else "",
-        )
-    }
-}
-
-/** T-money, Cashbee and other KS X 6924 cards, and Snapper from Wellington, which shares T-money's AID. */
+/** T-money, Cashbee and other KS X 6924 cards. */
 object KoreaTransit {
     private val T_MONEY = hexBytes("D4100000030001")
     private val AIDS = listOf(
@@ -101,17 +32,17 @@ object KoreaTransit {
             val balance = link.apdu(GET_BALANCE)
             if (!balance.isOk || balance.data.size < 4) continue
             val records = readRecords(link)
-            val isSnapper = app == Spec.APP.TMONEY && isSnapper(records)
+            // Metrodroid's reader knows the trips of these
+            if (app == Spec.APP.TMONEY && isSnapper(records)) return null
             val purse = findTag(fci.data, 0xB0)?.takeIf { it.size >= 25 }
             return TransitCard(
-                app = if (isSnapper) Spec.APP.SNAPPER else app,
-                currency = if (isSnapper) Spec.CUR.NZD else Spec.CUR.KRW,
+                app = app,
+                currency = Spec.CUR.KRW,
                 serial = purse?.hex(4, 8) ?: "",
                 balance = balance.data.uintBE(0, 4),
                 validFrom = purse?.let { bcdDate(it, 17) },
                 validUntil = purse?.let { bcdDate(it, 21) },
-                // Snapper records have a different layout
-                logs = if (isSnapper) emptyList() else records.mapNotNull(::parse),
+                logs = records.mapNotNull(::parse),
             )
         }
         return null
@@ -124,7 +55,7 @@ object KoreaTransit {
             .map { it.data }
             .toList()
 
-    /** Snapper fills the bytes where T-money keeps the date with 0xFF in every record. */
+    /** Snapper, from Wellington, shares the AID of T-money, but fills the bytes where T-money keeps the date with 0xFF in every record. */
     private fun isSnapper(records: List<ByteArray>): Boolean =
         records.isNotEmpty() && records.all { r -> r.size == 46 && (26 until 46).all { r.u8(it) == 0xFF } }
 

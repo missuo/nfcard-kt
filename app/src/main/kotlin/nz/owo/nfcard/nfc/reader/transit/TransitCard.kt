@@ -36,22 +36,42 @@ data class TransitLog(
     val terminal: String? = null,
     /** Counts the transactions of the card. */
     val number: Long? = null,
+    /** The end of a trip, if the card stores it apart from [time]. */
+    val endTime: LocalDateTime? = null,
+    /** Name of a [au.id.micolous.metrodroid.transit.Trip.Mode]. */
+    val mode: String? = null,
+    val line: String? = null,
+    val company: String? = null,
+    val vehicle: String? = null,
+    val passengers: Int? = null,
+    /** Set if it is not that of the card. */
+    val currency: Spec.Currency? = null,
 )
 
 /** What a transit card reader found. [balance] is in the smallest currency unit, null if unreadable. */
 data class TransitCard(
-    val app: Spec.APP,
-    val currency: Spec.CUR,
+    /** A [Spec.APP], or the name of the card. */
+    val app: Any,
+    val currency: Spec.Currency,
     val serial: String,
     val balance: Long?,
     val validFrom: LocalDate? = null,
     val validUntil: LocalDate? = null,
     val logs: List<TransitLog> = emptyList(),
+    val details: List<Spec.Detail> = emptyList(),
+    /** False if this kind of card stores no balance, which is different from an unreadable one. */
+    val hasBalance: Boolean = true,
+    /** True to keep the card out of the history. */
+    val isPrivate: Boolean = false,
 ) {
     fun toApplication() = Application().apply {
         setProperty(Spec.PROP.ID, app)
         setProperty(Spec.PROP.CURRENCY, currency)
-        setProperty(Spec.PROP.BALANCE, balance?.let { currency.toMajor(it).toFloat() } ?: Float.NaN)
+        if (hasBalance) {
+            setProperty(Spec.PROP.BALANCE, balance?.let { currency.toMajor(it).toFloat() } ?: Float.NaN)
+        }
+        if (details.isNotEmpty()) setProperty(Spec.PROP.DETAILS, details)
+        if (isPrivate) setProperty(Spec.PROP.PRIVATE, true)
         if (serial.isNotEmpty()) setProperty(Spec.PROP.SERIAL, serial)
         validity()?.let { setProperty(Spec.PROP.DATE, it) }
         if (logs.isNotEmpty()) {
@@ -67,18 +87,26 @@ data class TransitCard(
     internal fun formatLog(log: TransitLog, kindName: String): String = buildList {
         add(log.time?.format(if (log.hasTime) DATE_TIME else DATE) ?: "----.--.--")
         add(kindName)
-        log.change?.let { add((if (it > 0) "+" else "") + format(it)) }
-        log.balanceAfter?.let { add("→ ${format(it)}") }
+        log.change?.let { add((if (it > 0) "+" else "") + format(it, log.currency ?: currency)) }
+        log.balanceAfter?.let { add("→ ${format(it, currency)}") }
         if (log.detail.isNotEmpty()) add("[${log.detail}]")
         log.number?.let { add("[no:$it]") }
         log.terminal?.let { add("[t:$it]") }
+        log.endTime?.let { add("[e:${it.format(if (it.toLocalDate() == log.time?.toLocalDate()) TIME else DATE_TIME)}]") }
+        log.mode?.let { add("[m:$it]") }
+        log.line?.let { add("[l:$it]") }
+        log.company?.let { add("[c:$it]") }
+        log.vehicle?.let { add("[v:$it]") }
+        log.passengers?.let { add("[p:$it]") }
+        log.currency?.let { add("[s:$it]") }
     }.joinToString(" ")
 
-    private fun format(amount: Long) =
+    private fun format(amount: Long, currency: Spec.Currency) =
         String.format(Locale.ROOT, "%.${currency.decimals}f", currency.toMajor(amount))
 
     private companion object {
         val DATE: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyy.MM.dd", Locale.ROOT)
+        val TIME: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT)
         val DATE_TIME: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyy.MM.dd HH:mm", Locale.ROOT)
     }
 }

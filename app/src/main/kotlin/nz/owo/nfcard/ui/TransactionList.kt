@@ -16,6 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ReceiptLong
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.DirectionsBoat
 import androidx.compose.material.icons.rounded.DirectionsBus
 import androidx.compose.material.icons.rounded.DirectionsTransit
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
@@ -38,6 +39,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import au.id.micolous.metrodroid.multi.Localizer
+import au.id.micolous.metrodroid.transit.Trip
 import nz.owo.nfcard.R
 import nz.owo.nfcard.nfc.reader.transit.ROUTE_ARROW
 import nz.owo.nfcard.spec.Spec
@@ -79,7 +82,7 @@ fun TransactionList(logs: List<String>, currency: String) {
                 HorizontalDivider(color = ext.divider, modifier = Modifier.padding(start = 48.dp))
             }
             if (line != null) {
-                TransactionRow(line, symbol, showNoDate = line.date == null && !headings[index], reserveArrow = anyDetails)
+                TransactionRow(line, line.currency ?: symbol, showNoDate = line.date == null && !headings[index], reserveArrow = anyDetails)
             } else UnknownRow(text)
         }
     }
@@ -116,7 +119,8 @@ private fun TransactionRow(line: TransactionLine, symbol: String, showNoDate: Bo
         TonalIconBox(
             icon = when {
                 isTopUp -> Icons.Rounded.Add
-                line.note?.startsWith("BUS") == true -> Icons.Rounded.DirectionsBus
+                line.mode in BUS_MODES -> Icons.Rounded.DirectionsBus
+                line.mode == Trip.Mode.FERRY.name -> Icons.Rounded.DirectionsBoat
                 isTrip -> Icons.Rounded.DirectionsTransit
                 kind == purchase -> Icons.Rounded.ShoppingBag
                 else -> Icons.AutoMirrored.Rounded.ReceiptLong
@@ -135,7 +139,8 @@ private fun TransactionRow(line: TransactionLine, symbol: String, showNoDate: Bo
             )
             val details = listOfNotNull(
                 line.time ?: if (showNoDate) stringResource(R.string.log_no_date) else null,
-                kind.takeIf { line.route != null },
+                line.mode?.let(::modeName) ?: kind.takeIf { line.route != null },
+                line.lineName,
                 line.note,
                 line.overdraft?.let { stringResource(R.string.log_overdraft, Spec.withSymbol(it, symbol)) },
             )
@@ -208,6 +213,10 @@ private fun TransactionDetails(line: TransactionLine, symbol: String) {
                 )
             }
             val fields = listOfNotNull(
+                line.endTime?.let { stringResource(R.string.log_end_time) to it },
+                line.company?.let { stringResource(R.string.log_company) to it },
+                line.vehicle?.let { stringResource(R.string.log_vehicle) to it },
+                line.passengers?.let { stringResource(R.string.log_passengers) to it },
                 line.terminal?.let { stringResource(R.string.log_terminal) to it },
                 line.number?.let { stringResource(R.string.log_number) to it },
             )
@@ -275,6 +284,11 @@ private fun UnknownRow(text: String) {
         modifier = Modifier.padding(vertical = 10.dp),
     )
 }
+
+private val BUS_MODES = setOf(Trip.Mode.BUS.name, Trip.Mode.TROLLEYBUS.name)
+
+private fun modeName(mode: String): String? =
+    Trip.Mode.entries.firstOrNull { it.name == mode }?.let { Localizer.localizeString(it.contentDescription) }
 
 private fun formatDay(date: String): String = try {
     val locale = Locale.getDefault()

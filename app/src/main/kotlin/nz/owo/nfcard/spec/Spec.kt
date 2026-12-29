@@ -3,6 +3,7 @@ package nz.owo.nfcard.spec
 import nz.owo.nfcard.NFCardApp
 import nz.owo.nfcard.R
 import nz.owo.nfcard.nfc.reader.transit.LogKind
+import kotlin.math.pow
 
 object Spec {
     enum class PAGE { DEFAULT, INFO, ABOUT }
@@ -23,11 +24,17 @@ object Spec {
         OLIMIT(R.string.prop_olimit),
         TRANSLOG(R.string.prop_translog),
         ACCESS(R.string.prop_access),
-        EXCEPTION(0);
+        EXCEPTION(0),
+        /** More rows for the card's page, as a list of [Detail]. */
+        DETAILS(0),
+        /** Set if the card must not be kept in the history. */
+        PRIVATE(0);
 
         override fun toString(): String =
             if (resId != 0) NFCardApp.getString(resId) else name
     }
+
+    data class Detail(val label: String, val value: String)
 
     enum class APP(private val resId: Int) {
         UNKNOWN(R.string.app_unknown),
@@ -77,7 +84,19 @@ object Spec {
         override fun toString(): String = NFCardApp.getString(resId)
     }
 
-    enum class CUR(private val symbol: String, val decimals: Int = 2) {
+    /** A currency. Its text is the symbol. */
+    interface Currency {
+        val decimals: Int
+
+        /** Converts from the smallest unit, such as cents. */
+        fun toMajor(amount: Long): Double = amount / 10.0.pow(decimals)
+    }
+
+    private data class OtherCurrency(private val symbol: String, override val decimals: Int) : Currency {
+        override fun toString(): String = symbol
+    }
+
+    enum class CUR(private val symbol: String, override val decimals: Int = 2) : Currency {
         UNKNOWN(""),
         USD("US$"),
         CNY("CN¥"),
@@ -88,15 +107,27 @@ object Spec {
         AUD("A$"),
         NZD("NZ$");
 
-        /** Converts from the smallest unit, such as cents. */
-        fun toMajor(amount: Long): Double = if (decimals == 0) amount.toDouble() else amount / 100.0
-
         override fun toString(): String = symbol
+    }
+
+    private val MORE_SYMBOLS = mapOf(
+        "AED" to "AED ", "BRL" to "R$", "CAD" to "CA$", "CHF" to "CHF ", "CLP" to "CLP$", "DKK" to "DKK ",
+        "EUR" to "€", "GBP" to "£", "GEL" to "₾", "IDR" to "Rp", "ILS" to "₪", "MYR" to "RM", "NOK" to "NOK ",
+        "RUB" to "₽", "SEK" to "SEK ", "TRY" to "₺", "TWD" to "NT$", "UAH" to "₴", "ZAR" to "R",
+        // No currency
+        "XXX" to "",
+    )
+
+    /** The currency with this ISO 4217 code, for amounts with this many decimals. */
+    fun currencyOf(code: String, decimals: Int): Currency {
+        val known = CUR.entries.firstOrNull { it.name == code }
+        if (known?.decimals == decimals) return known
+        return OtherCurrency(known?.toString() ?: MORE_SYMBOLS[code] ?: "$code ", decimals)
     }
 
     /** Formats a balance with as many decimals as its currency uses. */
     fun formatAmount(amount: Float, currency: Any?): String =
-        String.format("%.${(currency as? CUR)?.decimals ?: 2}f", amount)
+        String.format("%.${(currency as? Currency)?.decimals ?: 2}f", amount)
 
     /** Formats an amount with its currency, such as `JP¥1290` or `-HK$2.50`. */
     fun formatMoney(amount: Float, currency: Any?): String =

@@ -185,109 +185,21 @@ class TransitReadersTest {
     }
 
     @Test
-    fun snapperSharesTheTMoneyId() {
-        val card = KoreaTransit.read(
-            link(
-                "00A4040007D410000003000100" to tMoneyFci + "9000",
-                "904C000004" to "000004D29000",
-                "00B2012400" to "01".repeat(26) + "FF".repeat(20) + "9000",
+    fun snapperIsLeftToTheOtherReader() {
+        assertNull(
+            KoreaTransit.read(
+                link(
+                    "00A4040007D410000003000100" to tMoneyFci + "9000",
+                    "904C000004" to "000004D29000",
+                    "00B2012400" to "01".repeat(26) + "FF".repeat(20) + "9000",
+                )
             )
-        )!!
-        assertEquals(Spec.APP.SNAPPER, card.app)
-        assertEquals("12.34", "%.2f".format(java.util.Locale.ROOT, card.currency.toMajor(card.balance!!)))
-    }
-
-    @Test
-    fun cepas() {
-        val purse = "02010003810000001123456789123456" + "A1B2C3D4E5F60123" + "31F01566" + "00".repeat(12) +
-            "03200000000400".padEnd(46, '0') + "00".repeat(32)
-        val mrt = "30FFFF57" + "1C374A80" + "4246542D43474120"
-        val refund = "7600001E" + "1C389C00" + "4255533130362000"
-        val firstUse = "F0010000" + "1C35F900" + "0000000000000000"
-        val card = Cepas.read(
-            link(
-                "00A40000024000" to "9000",
-                "9032030000" to purse + "9000",
-                "90320300010030" to mrt + refund + firstUse + "9000",
-            )
-        )!!
-        assertEquals(Spec.APP.CEPAS, card.app)
-        assertEquals(897L, card.balance)
-        assertEquals("1123456789123456", card.serial)
-        assertEquals(LocalDate.of(2009, 12, 31), card.validFrom)
-        assertEquals(LocalDate.of(2030, 1, 1), card.validUntil)
-        assertEquals(listOf<Long?>(-169, 30, null), card.logs.map { it.change })
-        assertEquals(
-            listOf(LocalDate.of(2010, 1, 1), LocalDate.of(2010, 1, 2), LocalDate.of(2009, 12, 31)),
-            card.logs.map { it.time?.toLocalDate() },
         )
-        assertEquals(listOf("BFT → CGA", "BUS106", ""), card.logs.map { it.detail })
-    }
-
-    @Test
-    fun opal() {
-        val card = DesfireTransit.read(
-            link(
-                "905A00000331455300" to "9100",
-                "90BD0000070700000000000000" to "87D61200E004002A0014CC44A41339309100",
-            )
-        )!!
-        assertEquals("3085 2200 1234 5670", card.serial)
-        assertEquals(336L, card.balance)
-        assertEquals(LocalDateTime.of(2015, 10, 5, 9, 6), card.logs.single().time)
-    }
-
-    @Test
-    fun clipper() {
-        val trip = "000000040000027600000000DE580000DE58100000080027000000000000006F"
-        val temporary = trip.replace("DE581000", "00000000")
-        val card = DesfireTransit.read(
-            link(
-                "905A0000039011F200" to "9100",
-                "90BD0000070200000000000000" to "00".repeat(18) + "77779100",
-                "90BD0000070800000000000000" to "00222295339100",
-                "90BD0000070400000000000000" to
-                    "000002CFDE4400007812345600001388" + "00".repeat(16) + "9100",
-                // Longer files arrive in several frames
-                "90BD0000070E00000000000000" to trip + "91AF",
-                "90AF000000" to temporary + "9100",
-            )
-        )!!
-        assertEquals("572691763", card.serial)
-        assertEquals(30583L, card.balance)
-        assertEquals(listOf<Long?>(-630, 5000), card.logs.map { it.change })
-        // 1521320320 and 1520009600 in Unix time
-        assertEquals(LocalDateTime.of(2018, 3, 17, 13, 58, 40), card.logs[0].time)
-        assertEquals(LocalDateTime.of(2018, 3, 2, 8, 53, 20), card.logs[1].time)
-    }
-
-    @Test
-    fun orca() {
-        val records = listOf(
-            "00000025A4AADC6800076260000000042C", "000000F5A4AACC68000763600000000242",
-            "00000075A4AABC6FB00338D00000000166",
-        ).joinToString("") { it.padEnd(96, '0') }
-        val card = DesfireTransit.read(
-            link(
-                "905A0000033010F200" to "9100",
-                "90BB0000070200000000000000" to records + "9100",
-                "90BD0000070400000000000000" to "00".repeat(41) + "5B88" + "00".repeat(21) + "9100",
-                "905A000003FFFFFF00" to "9100",
-                "90BD0000070F00000000000000" to "0000000000B792A1009100",
-            )
-        )!!
-        assertEquals("12030625", card.serial)
-        assertEquals(23432L, card.balance)
-        assertEquals(listOf<Long?>(-534, -289, -179), card.logs.map { it.change })
-        // 1514843334 in Unix time
-        assertEquals(LocalDateTime.of(2018, 1, 1, 13, 48, 54), card.logs[1].time)
     }
 
     @Test
     fun otherCardsAreNotRecognised() {
         assertNull(KoreaTransit.read(link()))
-        assertNull(Cepas.read(link()))
-        assertNull(DesfireTransit.read(link()))
         assertNull(JapanIC.read(FakeFelica(emptyMap())))
         assertEquals(emptyList<TransitCard>(), JapanEMoney.read(FakeFelica(emptyMap())))
     }

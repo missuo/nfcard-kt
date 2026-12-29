@@ -1,14 +1,23 @@
 package nz.owo.nfcard
 
 import android.app.Application
+import nz.owo.nfcard.nfc.keys.CardKeyStore
+import nz.owo.nfcard.nfc.reader.metrodroid.TransitConverter
+import java.io.File
 import java.io.InputStream
+import kotlin.concurrent.thread
 
 class NFCardApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
         instance = this
+        // The list of all cards takes a moment to load, and the history needs it for the pictures
+        thread(isDaemon = true) { TransitConverter.find("") }
     }
+
+    /** Lives in the app's private files. */
+    val cardKeys by lazy { CardKeyStore(File(filesDir, "card_keys")) }
 
     companion object {
         private lateinit var instance: NFCardApp

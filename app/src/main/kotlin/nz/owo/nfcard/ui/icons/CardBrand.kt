@@ -31,7 +31,7 @@ enum class CardBrand(
     SHANGHAI("上海\n公交卡", Color(0xFF6A2C91), "shanghai card", "上海公交", logo = R.drawable.logo_shanghai),
     LINGNAN_PASS("岭南通", Color(0xFFE0561B), "lingnan", "岭南通", "嶺南通", logo = R.drawable.logo_lingnan),
     T_UNION("交通\n联合", Color(0xFF1B4F9C), "t-union", "交通联合", "交通聯合", logo = R.drawable.logo_tunion),
-    CITY_UNION("城市\n一卡通", Color(0xFF00857C), "city union", "城市一卡通"),
+    CITY_UNION("城市\n一卡通", Color(0xFF00857C), "city union", "城市一卡通", logo = R.drawable.card_city_union),
     UNIONPAY("银联", Color(0xFF00447C), "quickpass", "闪付", "閃付", logo = R.drawable.logo_unionpay),
 
     SUICA("Suica", Color(0xFF17A34A), "suica", logo = R.drawable.logo_suica),

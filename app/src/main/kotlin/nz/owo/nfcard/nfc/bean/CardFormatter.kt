@@ -23,6 +23,9 @@ object CardFormatter {
         appendProp(sb, Spec.PROP.VERSION, app)
         appendProp(sb, Spec.PROP.DATE, app)
         appendProp(sb, Spec.PROP.COUNT, app)
+        for (detail in app.details) {
+            sb.append(detail.label).append(": ").appendLine(detail.value)
+        }
 
         appendBalanceProp(sb, Spec.PROP.TLIMIT, app)
         appendBalanceProp(sb, Spec.PROP.DLIMIT, app)

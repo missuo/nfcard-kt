@@ -7,7 +7,9 @@ import android.content.IntentFilter
 import android.nfc.NfcAdapter
 import android.nfc.Tag
 import android.nfc.tech.IsoDep
+import android.nfc.tech.NfcA
 import android.nfc.tech.NfcF
+import android.nfc.tech.NfcV
 import android.os.Build
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.withTimeoutOrNull
@@ -88,10 +90,9 @@ class NfcManager(private val activity: Activity) {
     companion object {
         private const val FELICA_SEARCH_MILLIS = 3000L
 
-        private val TECHLISTS = arrayOf(
-            arrayOf(IsoDep::class.java.name),
-            arrayOf(NfcF::class.java.name)
-        )
+        // A tag needs one of these
+        private val TECHLISTS = listOf(IsoDep::class, NfcF::class, NfcA::class, NfcV::class)
+            .map { arrayOf(it.java.name) }.toTypedArray()
 
         private val TAGFILTERS = arrayOf(
             IntentFilter(NfcAdapter.ACTION_TECH_DISCOVERED, "*/*")

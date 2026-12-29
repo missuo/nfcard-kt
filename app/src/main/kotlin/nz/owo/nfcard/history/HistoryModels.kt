@@ -104,6 +104,7 @@ data class CardApplicationSnapshot(
                 addBalanceField(Spec.PROP.TLIMIT, app, currencyObj)
                 addBalanceField(Spec.PROP.DLIMIT, app, currencyObj)
                 addBalanceField(Spec.PROP.OLIMIT, app, currencyObj)
+                app.details.mapTo(this) { CardField(it.label, it.value) }
             }
 
             val logs = (app.getProperty(Spec.PROP.TRANSLOG) as? Array<*>)

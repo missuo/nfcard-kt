@@ -40,6 +40,15 @@ data class TransactionLine(
     val note: String?,
     val terminal: String? = null,
     val number: String? = null,
+    val endTime: String? = null,
+    /** Name of a [au.id.micolous.metrodroid.transit.Trip.Mode]. */
+    val mode: String? = null,
+    val lineName: String? = null,
+    val company: String? = null,
+    val vehicle: String? = null,
+    val passengers: String? = null,
+    /** Symbol of the currency, if it is not that of the card. */
+    val currency: String? = null,
 ) {
     val balanceBefore: String?
         get() {
@@ -50,7 +59,8 @@ data class TransactionLine(
 
     /** True if there is more to show than fits in a row. */
     val hasDetails: Boolean
-        get() = route?.from?.romanised != null || route?.to?.romanised != null || terminal != null || number != null
+        get() = route?.from?.romanised != null || route?.to?.romanised != null || terminal != null || number != null ||
+            endTime != null || company != null || vehicle != null || passengers != null
 
     companion object {
         private val PATTERN = Regex(
@@ -69,7 +79,7 @@ data class TransactionLine(
                 kind = kind.ifEmpty { null },
                 amount = amount.ifEmpty { null },
                 balanceAfter = balance.ifEmpty { null },
-                route = details.firstOrNull { ROUTE_ARROW in it }?.let {
+                route = details.firstOrNull { ROUTE_ARROW in it && TAGS.none(it::startsWith) }?.let {
                     Route(
                         StationName.parse(it.substringBefore(ROUTE_ARROW)),
                         StationName.parse(it.substringAfter(ROUTE_ARROW)),
@@ -80,10 +90,17 @@ data class TransactionLine(
                     ?.let { StationName.parse(it).localized },
                 terminal = details.tagged("t:"),
                 number = details.tagged("no:"),
+                endTime = details.tagged("e:"),
+                mode = details.tagged("m:"),
+                lineName = details.tagged("l:"),
+                company = details.tagged("c:"),
+                vehicle = details.tagged("v:"),
+                passengers = details.tagged("p:"),
+                currency = details.tagged("s:"),
             )
         }
 
-        private val TAGS = listOf("o:", "t:", "no:")
+        private val TAGS = listOf("o:", "t:", "no:", "e:", "m:", "l:", "c:", "v:", "p:", "s:")
 
         private fun List<String>.tagged(tag: String): String? =
             firstOrNull { it.startsWith(tag) }?.removePrefix(tag)

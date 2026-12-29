@@ -41,16 +41,20 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import au.id.micolous.metrodroid.multi.Localizer
+import au.id.micolous.metrodroid.transit.CardInfoRegistry
 import nz.owo.nfcard.R
 import nz.owo.nfcard.ui.components.GroupedCard
 import nz.owo.nfcard.ui.components.SectionCard
@@ -147,7 +151,7 @@ fun AboutScreen() {
                     icon = Icons.Rounded.Public,
                     title = stringResource(R.string.about_supported_intl_title),
                     summary = stringResource(R.string.about_supported_intl_summary),
-                    detail = stringResource(R.string.about_supported_intl_detail),
+                    detail = stringResource(R.string.about_supported_intl_detail) + "\n\n" + supportedCards(),
                 )
                 HorizontalDivider(
                     color = ext.divider,
@@ -169,6 +173,8 @@ fun AboutScreen() {
                 )
             }
         }
+
+        CardKeysSection()
 
         // Privacy & local storage
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -260,8 +266,22 @@ fun AboutScreen() {
     }
 }
 
+/** The cards of each region, in the language of the app. */
 @Composable
-private fun GroupSectionLabel(text: String) {
+private fun supportedCards(): String {
+    val needsKey = stringResource(R.string.about_supported_needs_key)
+    val configuration = LocalConfiguration.current
+    return remember(configuration, needsKey) {
+        Localizer.loadDefaultLocale()
+        CardInfoRegistry.allCardsByRegion.joinToString("\n\n") { (region, cards) ->
+            region.translatedName + "\n" + cards.distinctBy { it.name }
+                .joinToString(", ") { if (it.keysRequired) "${it.name} ($needsKey)" else it.name }
+        }
+    }
+}
+
+@Composable
+internal fun GroupSectionLabel(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.titleSmall,

@@ -1,5 +1,6 @@
 package nz.owo.nfcard.ui.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -13,6 +14,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -27,6 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import nz.owo.nfcard.ui.icons.CardBrand
+import nz.owo.nfcard.ui.icons.CardPictures
 import nz.owo.nfcard.ui.theme.NFCardThemeDefaults
 
 /** Every badge has the shape of a card, so that wide logos fit. */
@@ -39,21 +42,12 @@ private val BADGE_SHAPE = RoundedCornerShape(8.dp)
 fun CardBadge(cardName: String) {
     val brand = CardBrand.fromName(cardName)
     if (brand == null) {
-        IconBadge(Icons.Rounded.Contactless)
+        val picture = remember(cardName) { CardPictures.find(cardName) }
+        if (picture != null) LogoBadge(picture.resource, Color.White, picture.isWholeCard) else IconBadge(Icons.Rounded.Contactless)
         return
     }
     if (brand.logo != null) {
-        Image(
-            painter = painterResource(brand.logo),
-            contentDescription = null,
-            modifier = Modifier
-                .size(BADGE_WIDTH, BADGE_HEIGHT)
-                .clip(BADGE_SHAPE)
-                .background(brand.logoBackground)
-                .border(1.dp, NFCardThemeDefaults.extendedColors.cardBorder, BADGE_SHAPE)
-                .then(if (brand.logoFills) Modifier else Modifier.padding(horizontal = 5.dp, vertical = 4.dp)),
-            contentScale = if (brand.logoFills) ContentScale.Crop else ContentScale.Fit,
-        )
+        LogoBadge(brand.logo, brand.logoBackground, brand.logoFills)
         return
     }
 
@@ -83,6 +77,22 @@ fun CardBadge(cardName: String) {
             ),
         )
     }
+}
+
+/** [fills] is true for a picture of the whole card, and false for a logo that needs some space around it. */
+@Composable
+private fun LogoBadge(@DrawableRes logo: Int, background: Color, fills: Boolean) {
+    Image(
+        painter = painterResource(logo),
+        contentDescription = null,
+        modifier = Modifier
+            .size(BADGE_WIDTH, BADGE_HEIGHT)
+            .clip(BADGE_SHAPE)
+            .background(background)
+            .border(1.dp, NFCardThemeDefaults.extendedColors.cardBorder, BADGE_SHAPE)
+            .then(if (fills) Modifier else Modifier.padding(horizontal = 5.dp, vertical = 4.dp)),
+        contentScale = if (fills) ContentScale.Crop else ContentScale.Fit,
+    )
 }
 
 /** An icon in the same shape as the card badges. */

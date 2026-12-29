@@ -199,8 +199,9 @@
     <string name="about_supported_china_summary">北京、上海、深圳通、八达通、岭南通、交通联合等</string>
     <string name="about_supported_china_detail">已确认支持：北京市政交通卡、上海公交卡、深圳通（ISO 7816 与 FeliCa 版）、香港八达通、长安通、武汉城市一卡通、岭南通、交通联合卡（含电子现金）、城市一卡通互联互通卡。</string>
     <string name="about_supported_intl_title">海外交通与储值卡（实验性）</string>
-    <string name="about_supported_intl_summary">日本、韩国、新加坡、悉尼、惠灵顿、旧金山、西雅图</string>
-    <string name="about_supported_intl_detail">日本 Suica / PASMO / ICOCA、乐天 Edy、nanaco、WAON；韩国 T-money、Cashbee、MOIBA、EB Card、K-Cash、现代卡；新加坡 EZ-Link、NETS FlashPay、CEPAS；悉尼 Opal；惠灵顿 Snapper；旧金山湾区 Clipper；西雅图 ORCA。已通过测试数据校验，部分尚未用实体卡实测。</string>
+    <string name="about_supported_intl_summary">日本、韩国、新加坡、欧洲、美洲、澳大利亚等地的 100 多种卡</string>
+    <string name="about_supported_intl_detail">大多数只用测试数据验证过，还没有用实体卡测试。标有“需要密钥”的是 MIFARE Classic 卡，要先自行导入密钥才能读取。</string>
+    <string name="about_supported_needs_key">需要密钥</string>
     <string name="about_supported_bank_title">银行卡（银联闪付）</string>
     <string name="about_supported_bank_summary">中国银联借记卡、信用卡、准贷记卡脱机电子现金</string>
     <string name="about_supported_passport_title">电子护照（e-MRTD）</string>
@@ -220,4 +221,25 @@
     <string name="about_author_title">作者</string>
     <string name="about_source_title">源代码</string>
     <string name="about_license_title">许可协议</string>
+
+    <!-- Cards read by Metrodroid -->
+    <string name="card_ticket">车票</string>
+    <string name="card_note">说明</string>
+    <string name="card_locked_classic">读取这张卡需要密钥。如果你有密钥，可以在“关于”页导入。</string>
+    <string name="card_locked">这张卡用密钥锁住了，无法读取余额和行程。</string>
+    <string name="log_transfer">换乘</string>
+    <string name="log_rejected">被拒绝</string>
+    <string name="log_end_time">结束时间</string>
+    <string name="log_company">运营商</string>
+    <string name="log_vehicle">车辆</string>
+    <string name="log_passengers">乘客人数</string>
+    <string name="keys_section">MIFARE Classic 密钥</string>
+    <string name="keys_title">导入密钥文件</string>
+    <string name="keys_none">还没有导入密钥。只有部分卡需要。</string>
+    <string name="keys_count">%1$d 个密钥文件。只有部分卡需要。</string>
+    <string name="keys_imported">已导入 %1$d 个文件</string>
+    <string name="keys_failed">%1$d 个文件里没有可识别的密钥</string>
+    <string name="keys_clear">删除所有密钥</string>
+    <string name="keys_clear_confirm">删除所有已导入的密钥？</string>
+    <string name="keys_help">支持 Metrodroid 的 JSON 文件、原始密钥文件，以及每行一个密钥的文本文件。密钥只保存在这台手机上。</string>
 </resources>

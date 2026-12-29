@@ -1,5 +1,7 @@
 package nz.owo.nfcard.ui.icons
 
+import au.id.micolous.metrodroid.transit.CardInfoRegistry
+import nz.owo.nfcard.nfc.reader.metrodroid.TransitConverter
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -35,6 +37,23 @@ class CardBrandTest {
                 .associate { it.groupValues[1] to it.groupValues[2] } - "name"
             assertEquals(folder, expected, names.mapValues { CardBrand.fromName(it.value) })
         }
+    }
+
+    /** A keyword such as "opal" must not be part of the name of another card. */
+    @Test
+    fun cardsFromMetrodroid() {
+        val found = CardInfoRegistry.allCards.mapNotNull { card ->
+            CardBrand.fromName(TransitConverter.title(card.name))?.let { card.name to it.name }
+        }.toMap()
+        val sameName = setOf(
+            "Suica", "Hayakaken", "ICOCA", "Kitaca", "manaca", "nimoca", "PASMO", "PiTaPa", "SUGOCA", "TOICA", "Edy",
+            "ORCA", "Clipper", "Opal", "Octopus", "Shenzhen Tong", "Wuhan Tong", "City Union", "T-Union", "Snapper",
+            "T-Money", "EZ-Link",
+        ).associateWith { it.uppercase().replace(' ', '_').replace('-', '_') }
+        val others = mapOf(
+            "Beijing Municipal Administration & Communication Card" to "BEIJING", "NETS FlashPay" to "NETS",
+        )
+        assertEquals(sameName + others, found)
     }
 
     @Test
