@@ -215,7 +215,7 @@
     <string name="about_original_title">Original NFCard</string>
     <string name="about_original_subtitle">sinpolib/nfcard (rewritten in Kotlin and Jetpack Compose)</string>
     <string name="about_open_source_title">Open Source Acknowledgments</string>
-    <string name="about_open_source_body">International readers ported from CoreExtendedNFC (MIT) and Metrodroid (GPLv3+); passport support powered by JMRTD and hannob/passportcerts.</string>
+    <string name="about_open_source_body">• CoreExtendedNFC by @Lakr233: cards from Japan, South Korea, Singapore and Wellington\n• Metrodroid: Opal, Clipper, ORCA and Octopus\n• FareBot: test data for Japanese cards\n• AndroidPassportReader by jllarraz: passport reading\n• passportcerts by Hanno Böck, and ICAO: weak certificate data\n• JMRTD, SCUBA, Bouncy Castle, JJ2000, JNBIS: passport libraries\n• Jetpack Compose, CameraX, ML Kit: interface and camera scan</string>
     <string name="about_license_subtitle">GNU General Public License v3.0</string>
     <string name="about_author_title">Author</string>
     <string name="about_source_title">Source Code</string>

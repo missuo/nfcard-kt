@@ -169,11 +169,25 @@ GitHub Actions runs the tests and builds the APK on every push. Pushing a `v*` t
 
 ## Credits
 
-This project is a Kotlin rewrite of [NFCard](https://github.com/sinpolib/nfcard) originally created by [Sinpo Lib](https://github.com/sinpolib). The passport reading implementation references [AndroidPassportReader](https://github.com/jllarraz/AndroidPassportReader) by jllarraz.
+NFCard is a Kotlin rewrite of the original [NFCard](https://github.com/sinpolib/nfcard) by Sinpo Lib (GPL-3.0).
 
-The readers for cards outside China are ported from:
-- [CoreExtendedNFC](https://github.com/Lakr233/CoreExtendedNFC) by @Lakr233 (Japan, South Korea, Singapore, Wellington), under the [MIT License](licenses/CoreExtendedNFC-MIT.txt)
-- [Metrodroid](https://github.com/metrodroid/metrodroid) (Opal, Clipper, ORCA), under the GNU General Public License v3.0 or later
+Projects it is based on or refers to:
+
+- [CoreExtendedNFC](https://github.com/Lakr233/CoreExtendedNFC) by @Lakr233: readers for Japan, South Korea, Singapore and Wellington ([MIT](licenses/CoreExtendedNFC-MIT.txt))
+- [Metrodroid](https://github.com/metrodroid/metrodroid): readers for Opal, Clipper and ORCA, the current Octopus offset, and test data (GPL-3.0-or-later)
+- [FareBot](https://github.com/codebutler/farebot): Suica, PASMO and ICOCA test data (GPL-3.0)
+- [AndroidPassportReader](https://github.com/jllarraz/AndroidPassportReader) by jllarraz: reference for passport reading
+- [passportcerts](https://github.com/hannob/passportcerts) by Hanno Böck: research and data on weak passport certificates
+- [ICAO](https://pkddownload1.icao.int/CRLs/CHN.crl): list of revoked Chinese passport certificates
+
+Libraries:
+
+- [JMRTD](https://jmrtd.org) and [SCUBA](https://scuba.sourceforge.net): passport protocols (LGPL-3.0-or-later)
+- [Bouncy Castle](https://www.bouncycastle.org): cryptography (Bouncy Castle Licence)
+- JJ2000: JPEG 2000 photos (JJ2000 license)
+- [JNBIS](https://github.com/mhshams/jnbis): WSQ images (Apache-2.0)
+- [Jetpack Compose, CameraX](https://developer.android.com/jetpack) and [Material Icons](https://fonts.google.com/icons): interface and camera (Apache-2.0)
+- [ML Kit](https://developers.google.com/ml-kit): on-device text recognition (ML Kit Terms of Service)
 
 ## License
 
