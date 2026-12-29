@@ -3,6 +3,7 @@ package nz.owo.nfcard
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.Crossfade
@@ -81,6 +82,7 @@ class MainActivity : ComponentActivity() {
         historyEntries = historyManager.load()
 
         setContent {
+            BackHandler(enabled = canGoBack) { goBack() }
             NFCardTheme {
                 Scaffold(
                     bottomBar = {
@@ -220,29 +222,27 @@ class MainActivity : ComponentActivity() {
         handleIntent(intent)
     }
 
-    @Deprecated("Deprecated in Java")
-    override fun onBackPressed() {
+    private val canGoBack: Boolean
+        get() = when (currentPage) {
+            Page.CARD_INFO, Page.HISTORY_DETAIL -> true
+            Page.PASSPORT -> passportState != PassportState.INPUT
+            else -> false
+        }
+
+    private fun goBack() {
         when (currentPage) {
             Page.CARD_INFO -> currentPage = Page.SCAN
             Page.PASSPORT -> {
-                if (passportState != PassportState.INPUT) {
-                    passportState = PassportState.INPUT
-                    passportData = null
-                    passportError = null
-                    pendingPassportMrz = null
-                } else {
-                    @Suppress("DEPRECATION")
-                    super.onBackPressed()
-                }
+                passportState = PassportState.INPUT
+                passportData = null
+                passportError = null
+                pendingPassportMrz = null
             }
             Page.HISTORY_DETAIL -> {
                 selectedHistoryEntry = null
                 currentPage = Page.HISTORY
             }
-            else -> {
-                @Suppress("DEPRECATION")
-                super.onBackPressed()
-            }
+            else -> {}
         }
     }
 

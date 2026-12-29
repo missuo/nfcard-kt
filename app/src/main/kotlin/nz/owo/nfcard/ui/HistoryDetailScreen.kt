@@ -33,6 +33,7 @@ import nz.owo.nfcard.history.HistoryEntry
 @Composable
 fun HistoryDetailScreen(entry: HistoryEntry) {
     val context = LocalContext.current
+    val copiedMessage = stringResource(R.string.info_copied)
 
     Column(modifier = Modifier.fillMaxSize()) {
         Row(
@@ -51,7 +52,7 @@ fun HistoryDetailScreen(entry: HistoryEntry) {
             IconButton(onClick = {
                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 clipboard.setPrimaryClip(ClipData.newPlainText("NFCard", entry.plainText))
-                Toast.makeText(context, context.getString(R.string.info_copied), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, copiedMessage, Toast.LENGTH_SHORT).show()
             }) {
                 Icon(
                     Icons.Default.ContentCopy,

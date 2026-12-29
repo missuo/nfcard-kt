@@ -4,6 +4,6 @@
 # JMRTD / passport reading
 -keep class org.jmrtd.** { *; }
 -keep class net.sf.scuba.** { *; }
--keep class org.spongycastle.** { *; }
--dontwarn org.spongycastle.**
+-keep class org.bouncycastle.** { *; }
+-dontwarn org.bouncycastle.**
 -dontwarn org.ejbca.**

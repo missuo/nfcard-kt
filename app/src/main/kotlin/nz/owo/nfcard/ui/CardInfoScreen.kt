@@ -42,6 +42,7 @@ import nz.owo.nfcard.ui.theme.NFCardThemeDefaults
 @Composable
 fun CardInfoScreen(card: Card) {
     val context = LocalContext.current
+    val copiedMessage = stringResource(R.string.info_copied)
     val plainText = card.toPlainText()
     val ext = NFCardThemeDefaults.extendedColors
 
@@ -56,7 +57,7 @@ fun CardInfoScreen(card: Card) {
             IconButton(onClick = {
                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 clipboard.setPrimaryClip(ClipData.newPlainText("NFCard", plainText))
-                Toast.makeText(context, context.getString(R.string.info_copied), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, copiedMessage, Toast.LENGTH_SHORT).show()
             }) {
                 Icon(
                     Icons.Default.ContentCopy,
