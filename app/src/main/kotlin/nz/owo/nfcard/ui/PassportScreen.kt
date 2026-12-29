@@ -54,6 +54,8 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import nz.owo.nfcard.R
+import nz.owo.nfcard.passport.CertificateCheck
+import nz.owo.nfcard.passport.CertificateIssue
 import nz.owo.nfcard.passport.MrzAnalyzer
 import nz.owo.nfcard.passport.PassportData
 import nz.owo.nfcard.ui.theme.NFCardThemeDefaults
@@ -358,6 +360,11 @@ private fun PassportResult(data: PassportData, onReset: () -> Unit) {
                 )
             }
 
+            if (data.certificateCheck?.isAffected == true) {
+                Spacer(modifier = Modifier.height(16.dp))
+                CertificateWarning(data.certificateCheck)
+            }
+
             Spacer(modifier = Modifier.height(16.dp))
             HorizontalDivider(color = ext.splitter)
             Spacer(modifier = Modifier.height(12.dp))
@@ -410,6 +417,14 @@ private fun PassportResult(data: PassportData, onReset: () -> Unit) {
             // DG16 - Persons to notify
             InfoRow(stringResource(R.string.passport_field_emergency_contact), data.personsToNotify)
 
+            // EF.SOD - Document Signer certificate
+            Spacer(modifier = Modifier.height(12.dp))
+            HorizontalDivider(color = ext.splitter)
+            Spacer(modifier = Modifier.height(12.dp))
+            SectionLabel(stringResource(R.string.passport_section_certificate))
+            Spacer(modifier = Modifier.height(4.dp))
+            CertificateDetails(data.certificateCheck)
+
             // DG7 - Signature
             if (data.signature != null) {
                 Spacer(modifier = Modifier.height(12.dp))
@@ -436,6 +451,67 @@ private fun PassportResult(data: PassportData, onReset: () -> Unit) {
                 Text(stringResource(R.string.passport_scan_another))
             }
         }
+    }
+}
+
+@Composable
+private fun CertificateWarning(check: CertificateCheck) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.errorContainer,
+        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+        shape = RoundedCornerShape(8.dp),
+    ) {
+        Column(modifier = Modifier.padding(12.dp)) {
+            Text(
+                text = stringResource(R.string.passport_cert_warning_title),
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+            )
+            check.issues.forEach { issue ->
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = "• " + stringResource(
+                        when (issue) {
+                            CertificateIssue.REVOKED -> R.string.passport_cert_issue_revoked
+                            CertificateIssue.CLOSE_PRIMES -> R.string.passport_cert_issue_close_primes
+                            CertificateIssue.SHARED_PRIME -> R.string.passport_cert_issue_shared_prime
+                        }
+                    ),
+                    fontSize = 14.sp,
+                )
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = stringResource(R.string.passport_cert_warning_advice),
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+            )
+        }
+    }
+}
+
+@Composable
+private fun CertificateDetails(check: CertificateCheck?) {
+    Text(
+        text = stringResource(
+            when {
+                check == null -> R.string.passport_cert_unavailable
+                check.isAffected -> R.string.passport_cert_affected
+                else -> R.string.passport_cert_not_affected
+            }
+        ),
+        fontSize = 14.sp,
+        lineHeight = 20.sp,
+        color = if (check?.isAffected == true) {
+            MaterialTheme.colorScheme.error
+        } else {
+            MaterialTheme.colorScheme.onSurfaceVariant
+        },
+    )
+    if (check != null) {
+        InfoRow(stringResource(R.string.passport_field_cert_serial), check.serialNumber)
+        InfoRow(stringResource(R.string.passport_field_cert_subject), check.subject)
     }
 }
 

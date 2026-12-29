@@ -95,6 +95,17 @@
     <string name="passport_field_endorsements">備註</string>
     <string name="passport_field_optional_details">附加資訊</string>
     <string name="passport_field_emergency_contact">緊急聯絡人</string>
+    <string name="passport_section_certificate">簽發憑證</string>
+    <string name="passport_cert_warning_title">簽發憑證受影響</string>
+    <string name="passport_cert_issue_revoked">該憑證已被簽發國撤銷。</string>
+    <string name="passport_cert_issue_close_primes">RSA 金鑰的兩個質數過於接近，可被破解。</string>
+    <string name="passport_cert_issue_shared_prime">RSA 金鑰與其他金鑰共用質數，可被破解。</string>
+    <string name="passport_cert_warning_advice">這不代表您的護照是假的，也不代表個人資訊已外洩。問題在於簽發金鑰可被還原，他人可能藉此偽造護照資料；會查詢撤銷清單的系統也可能拒絕您的護照。請洽詢護照簽發機關。</string>
+    <string name="passport_cert_affected">存在已知弱金鑰問題或已被撤銷，詳見上方提醒。</string>
+    <string name="passport_cert_not_affected">未發現已知問題。此項僅比對內建名單並檢測已知的弱金鑰特徵，不能證明護照真偽。</string>
+    <string name="passport_cert_unavailable">未能讀取簽發憑證，因此沒有進行檢測。</string>
+    <string name="passport_field_cert_serial">憑證序號</string>
+    <string name="passport_field_cert_subject">憑證名稱</string>
     <string name="passport_section_signature">簽名</string>
     <string name="passport_gender_male">男</string>
     <string name="passport_gender_female">女</string>

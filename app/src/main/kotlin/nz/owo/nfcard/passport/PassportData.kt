@@ -39,4 +39,7 @@ data class PassportData(
 
     // DG16 - Persons to notify
     val personsToNotify: String = "",
+
+    // EF.SOD - Document Signer certificate check; null if it could not be read
+    val certificateCheck: CertificateCheck? = null,
 )

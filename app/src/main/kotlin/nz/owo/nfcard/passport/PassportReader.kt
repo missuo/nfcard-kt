@@ -14,6 +14,7 @@ import org.jmrtd.PassportService
 import org.jmrtd.lds.CardAccessFile
 import org.jmrtd.lds.LDSFileUtil
 import org.jmrtd.lds.PACEInfo
+import org.jmrtd.lds.SODFile
 import org.jmrtd.lds.icao.DG1File
 import org.jmrtd.lds.icao.DG2File
 import org.jmrtd.lds.icao.DG7File
@@ -90,6 +91,12 @@ object PassportReader {
                 val dg1File = LDSFileUtil.getLDSFile(PassportService.EF_DG1, dg1Stream) as DG1File
                 val mrzInfo = dg1File.mrzInfo
 
+                // Read EF.SOD - check the Document Signer certificate for known weak keys
+                val certificateCheck = readOptional(TAG, "SOD") {
+                    val stream = service.getInputStream(PassportService.EF_SOD, maxBlockSize)
+                    CertificateChecker.check(SODFile(stream).docSigningCertificates.orEmpty())
+                }
+
                 // Read DG7 - Displayed signature (optional)
                 val signature = readOptional(TAG, "DG7") {
                     val stream = service.getInputStream(PassportService.EF_DG7, maxBlockSize)
@@ -162,6 +169,7 @@ object PassportReader {
                     endorsements = (dg12File?.endorsementsAndObservations ?: "").trim(),
                     optionalDetails = dg13Data ?: "",
                     personsToNotify = dg16Data ?: "",
+                    certificateCheck = certificateCheck,
                 )
             } finally {
                 try { service.close() } catch (_: Exception) {}

@@ -95,6 +95,17 @@
     <string name="passport_field_endorsements">备注</string>
     <string name="passport_field_optional_details">附加信息</string>
     <string name="passport_field_emergency_contact">紧急联系人</string>
+    <string name="passport_section_certificate">签发证书</string>
+    <string name="passport_cert_warning_title">签发证书受影响</string>
+    <string name="passport_cert_issue_revoked">该证书已被签发国吊销。</string>
+    <string name="passport_cert_issue_close_primes">RSA 密钥的两个质数过于接近，可被破解。</string>
+    <string name="passport_cert_issue_shared_prime">RSA 密钥与其他密钥共用质数，可被破解。</string>
+    <string name="passport_cert_warning_advice">这不代表您的护照是假的，也不代表个人信息已泄露。问题在于签发密钥可被还原，他人可能借此伪造护照数据；会查询吊销列表的系统也可能拒绝您的护照。请咨询护照签发机关。</string>
+    <string name="passport_cert_affected">存在已知弱密钥问题或已被吊销，详见上方提醒。</string>
+    <string name="passport_cert_not_affected">未发现已知问题。此项仅比对内置名单并检测已知的弱密钥特征，不能证明护照真伪。</string>
+    <string name="passport_cert_unavailable">未能读取签发证书，因此没有进行检测。</string>
+    <string name="passport_field_cert_serial">证书序列号</string>
+    <string name="passport_field_cert_subject">证书名称</string>
     <string name="passport_section_signature">签名</string>
     <string name="passport_gender_male">男</string>
     <string name="passport_gender_female">女</string>
