@@ -204,7 +204,7 @@
     <string name="about_original_title">原版 NFCard</string>
     <string name="about_original_subtitle">sinpolib/nfcard（使用 Kotlin 與 Jetpack Compose 重寫）</string>
     <string name="about_open_source_title">開源專案致謝</string>
-    <string name="about_open_source_body">• CoreExtendedNFC（@Lakr233）：日本、韓國、新加坡與威靈頓卡片\n• Metrodroid：Opal、Clipper、ORCA 與八達通\n• FareBot：日本卡片測試資料\n• AndroidPassportReader（jllarraz）：護照讀取\n• passportcerts（Hanno Böck）與 ICAO：弱憑證資料\n• JMRTD、SCUBA、Bouncy Castle、JJ2000、JNBIS：護照相關函式庫\n• Jetpack Compose、CameraX、ML Kit：介面與相機掃描</string>
+    <string name="about_open_source_body">海外卡片解析移植自 CoreExtendedNFC（MIT）與 Metrodroid（GPLv3+）；護照讀取與弱憑證檢測基於 JMRTD 與 hannob/passportcerts。</string>
     <string name="about_license_subtitle">GNU 通用公眾授權條款第三版（GPLv3）</string>
     <string name="about_author_title">作者</string>
     <string name="about_source_title">原始碼</string>
