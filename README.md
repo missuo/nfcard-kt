@@ -16,16 +16,16 @@ I decided to rewrite it from scratch in Kotlin with modern Android SDK and Jetpa
 
 | Component | Version / Detail |
 |---|---|
-| Language | Kotlin 2.1.10 |
-| UI | Jetpack Compose (Material 3) with Compose BOM 2025.02.00 |
+| Language | Kotlin 2.5.0 |
+| UI | Jetpack Compose (Material 3) with Compose BOM 2026.12.00 |
 | Min SDK | 26 (Android 8.0) |
-| Target SDK | 35 (Android 15) |
-| Compile SDK | 35 |
-| Build System | Gradle 9.0 with Kotlin DSL |
-| AGP | 8.8.2 |
+| Target SDK | 37 (Android 17) |
+| Compile SDK | 37.2 |
+| Build System | Gradle 9.9.4 with Kotlin DSL |
+| AGP | 9.5.3 |
 | Architecture | Single Activity + Compose |
-| Passport Reading | JMRTD 0.7.42, scuba-sc-android 0.0.24, Spongy Castle 1.58 |
-| MRZ Scanning | CameraX 1.4.1 + Google ML Kit Text Recognition 16.0.1 |
+| Passport Reading | JMRTD 0.8.11, scuba-sc-android 0.1.2 |
+| MRZ Scanning | CameraX 1.7.0 + Google ML Kit Text Recognition 16.0.1 |
 
 ## Supported Cards
 
@@ -54,12 +54,13 @@ I decided to rewrite it from scratch in Kotlin with modern Android SDK and Jetpa
   - Personal info (name, nationality, date of birth, expiry)
   - Face photo (JPEG / JPEG2000)
   - MRZ camera scanning via ML Kit OCR
+  - Offline warning for passports signed with [weak or revoked certificates](https://github.com/hannob/passportcerts)
 
 ## What's Changed from the Original
 
 ### Complete Rewrite
 - **Java → Kotlin**: Entire codebase rewritten in idiomatic Kotlin
-- **SDK 22 → SDK 35**: From Android 5.1 era to Android 15, fixing all deprecated API usage
+- **SDK 22 → SDK 37**: From Android 5.1 era to Android 17, fixing all deprecated API usage
 - **XML Views → Jetpack Compose**: Modern declarative UI with Material 3 design
 - **AsyncTask → Coroutines**: Card reading uses Kotlin coroutines instead of the deprecated AsyncTask
 - **Gradle Groovy → Kotlin DSL**: Build scripts use type-safe Kotlin DSL with version catalogs
@@ -75,6 +76,7 @@ I decided to rewrite it from scratch in Kotlin with modern Android SDK and Jetpa
 - **Electronic Passport Reading**: Full e-passport support with BAC/PACE authentication, DG1 personal info, DG2 face photo decoding (JPEG + JPEG2000 via JJ2000)
 - **MRZ Camera Scanning**: Scan passport MRZ zone with camera using ML Kit OCR to auto-fill document number, date of birth, and expiry date
 - **Lingnan Pass Support**: Added dedicated reader for Lingnan Pass (岭南通) transit cards
+- **Passport Certificate Check**: Warns offline if the certificate that signed a passport has been revoked or uses a known weak RSA key. It does not prove that a passport is authentic
 - **Reading History**: Automatically saves card reading results (up to 50 entries) with card type, serial number, balance, and full details
 - **Light / Dark Mode**: Automatic theme switching following system preference
 - **Bottom Navigation**: Tab-based navigation (Scan / Passport / History / About)
@@ -82,9 +84,21 @@ I decided to rewrite it from scratch in Kotlin with modern Android SDK and Jetpa
 
 ## Building
 
-1. Open the project in Android Studio
-2. Sync Gradle
-3. Build → Build APK
+Open the project in Android Studio, or build from the command line with JDK 25 and Android SDK 37.2:
+
+```bash
+./gradlew :app:testDebugUnitTest :app:lintDebug  # tests and lint
+./gradlew :app:assembleDebug                     # installable debug APK
+./gradlew :app:assembleRelease                   # unsigned release APK
+```
+
+GitHub Actions runs the tests and builds the APK on every push. Pushing a `v*` tag that matches `versionName` publishes a release.
+
+The APKs on the [Releases](https://github.com/missuo/nfcard-kt/releases) page from v1.1.0 on are unsigned. Android will not install them until you sign them with your own key:
+
+```bash
+apksigner sign --ks your-key.jks NFCard-v1.1.0-unsigned.apk
+```
 
 ## Credits
 
