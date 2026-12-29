@@ -77,27 +77,59 @@ object Spec {
         override fun toString(): String = NFCardApp.getString(resId)
     }
 
-    enum class CUR(private val resId: Int, val decimals: Int = 2) {
-        UNKNOWN(0),
-        USD(R.string.cur_usd),
-        CNY(R.string.cur_cny),
-        HKD(R.string.cur_hkd),
-        JPY(R.string.cur_jpy, 0),
-        KRW(R.string.cur_krw, 0),
-        SGD(R.string.cur_sgd),
-        AUD(R.string.cur_aud),
-        NZD(R.string.cur_nzd);
+    enum class CUR(private val symbol: String, val decimals: Int = 2) {
+        UNKNOWN(""),
+        USD("US$"),
+        CNY("CN¥"),
+        HKD("HK$"),
+        JPY("JP¥", 0),
+        KRW("₩", 0),
+        SGD("S$"),
+        AUD("A$"),
+        NZD("NZ$");
 
         /** Converts from the smallest unit, such as cents. */
         fun toMajor(amount: Long): Double = if (decimals == 0) amount.toDouble() else amount / 100.0
 
-        override fun toString(): String =
-            if (resId != 0) NFCardApp.getString(resId) else ""
+        override fun toString(): String = symbol
     }
 
     /** Formats a balance with as many decimals as its currency uses. */
     fun formatAmount(amount: Float, currency: Any?): String =
         String.format("%.${(currency as? CUR)?.decimals ?: 2}f", amount)
+
+    /** Formats an amount with its currency, such as `JP¥1290` or `-HK$2.50`. */
+    fun formatMoney(amount: Float, currency: Any?): String =
+        withSymbol(formatAmount(amount, currency), currency?.toString().orEmpty())
+
+    /** Puts the symbol between the sign and the digits. */
+    fun withSymbol(amount: String, symbol: String): String {
+        val sign = amount.takeWhile { it == '+' || it == '-' }
+        return sign + symbol + amount.drop(sign.length)
+    }
+
+    /** Names that the history saved after the amount before version 1.2.1, in every language of the app. */
+    private val OLD_CURRENCY_NAMES = mapOf(
+        CUR.USD to listOf("USD", "美元"),
+        CUR.CNY to listOf("CNY", "元", "人民幣"),
+        CUR.HKD to listOf("HKD", "港币", "港幣"),
+        CUR.JPY to listOf("JPY", "日元", "日圓"),
+        CUR.KRW to listOf("KRW", "韩元", "韓元"),
+        CUR.SGD to listOf("SGD", "新加坡元"),
+        CUR.AUD to listOf("AUD", "澳元"),
+        CUR.NZD to listOf("NZD", "新西兰元", "紐西蘭元"),
+    ).flatMap { (currency, names) -> names.map { it to currency.toString() } }.toMap()
+
+    private val OLD_MONEY = Regex("""(-?\d+(?:[.,]\d+)?) (\S+)""")
+
+    /** Returns the symbol for a currency name from an old history entry. */
+    fun currencySymbol(name: String): String = OLD_CURRENCY_NAMES[name] ?: name
+
+    /** Rewrites an amount from an old history entry, such as `1290 JPY`. Leaves other text alone. */
+    fun modernizeMoney(text: String): String {
+        val (amount, name) = OLD_MONEY.matchEntire(text)?.destructured ?: return text
+        return withSymbol(amount, OLD_CURRENCY_NAMES[name] ?: return text)
+    }
 
     fun logKindName(kind: LogKind): String = NFCardApp.getString(
         when (kind) {

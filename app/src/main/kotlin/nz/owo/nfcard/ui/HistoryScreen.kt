@@ -49,12 +49,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import nz.owo.nfcard.R
+import nz.owo.nfcard.spec.Spec
 import nz.owo.nfcard.history.CertificateStatus
 import nz.owo.nfcard.history.HistoryEntry
 import nz.owo.nfcard.history.HistoryKind
 import nz.owo.nfcard.ui.components.TonalIconBox
-import nz.owo.nfcard.ui.icons.AppIcons
 import nz.owo.nfcard.ui.icons.cardCategoryIcon
+import nz.owo.nfcard.ui.icons.AppIcons
 import nz.owo.nfcard.ui.theme.NFCardThemeDefaults
 
 private enum class HistoryFilter { ALL, CARDS, PASSPORTS }
@@ -256,7 +257,6 @@ private fun HistoryItemCard(
         isAffectedPassport -> ext.danger
         else -> MaterialTheme.colorScheme.primary
     }
-    val leadingIcon = if (isPassport) AppIcons.PassportFilled else cardCategoryIcon(entry.title)
 
     Surface(
         modifier = Modifier
@@ -277,7 +277,7 @@ private fun HistoryItemCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             TonalIconBox(
-                icon = leadingIcon,
+                icon = if (isPassport) AppIcons.PassportFilled else cardCategoryIcon(entry.title),
                 containerColor = iconBg,
                 iconTint = iconTint,
                 size = 44.dp,
@@ -361,7 +361,7 @@ private fun HistoryItemCard(
                 }
             } else if (entry.badge.isNotEmpty()) {
                 Text(
-                    text = entry.badge,
+                    text = Spec.modernizeMoney(entry.badge),
                     style = MaterialTheme.typography.titleSmall.copy(
                         fontWeight = FontWeight.SemiBold,
                         fontFeatureSettings = "tnum",

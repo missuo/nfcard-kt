@@ -16,14 +16,6 @@
     <string name="prop_translog">交易紀錄：</string>
     <string name="prop_access">訪問受限</string>
 
-    <string name="cur_usd">美元</string>
-    <string name="cur_cny">人民幣</string>
-    <string name="cur_hkd">港幣</string>
-    <string name="cur_jpy">日圓</string>
-    <string name="cur_krw">韓元</string>
-    <string name="cur_sgd">新加坡元</string>
-    <string name="cur_aud">澳元</string>
-    <string name="cur_nzd">紐西蘭元</string>
 
     <string name="log_trip">乘車</string>
     <string name="log_purchase">消費</string>

@@ -101,9 +101,9 @@ data class CardApplicationSnapshot(
                 addTextField(Spec.PROP.VERSION, app)
                 addTextField(Spec.PROP.DATE, app)
                 addTextField(Spec.PROP.COUNT, app)
-                addBalanceField(Spec.PROP.TLIMIT, app, currencyObj, currency)
-                addBalanceField(Spec.PROP.DLIMIT, app, currencyObj, currency)
-                addBalanceField(Spec.PROP.OLIMIT, app, currencyObj, currency)
+                addBalanceField(Spec.PROP.TLIMIT, app, currencyObj)
+                addBalanceField(Spec.PROP.DLIMIT, app, currencyObj)
+                addBalanceField(Spec.PROP.OLIMIT, app, currencyObj)
             }
 
             val logs = (app.getProperty(Spec.PROP.TRANSLOG) as? Array<*>)
@@ -156,13 +156,10 @@ data class CardApplicationSnapshot(
             prop: Spec.PROP,
             app: Application,
             currencyObj: Any?,
-            currency: String,
         ) {
             val amount = app.getProperty(prop) as? Float
             if (amount != null && !amount.isNaN()) {
-                val formatted = Spec.formatAmount(amount, currencyObj)
-                val value = if (currency.isNotEmpty()) "$formatted $currency" else formatted
-                add(CardField(label = cleanLabel(prop), value = value))
+                add(CardField(label = cleanLabel(prop), value = Spec.formatMoney(amount, currencyObj)))
             }
         }
     }

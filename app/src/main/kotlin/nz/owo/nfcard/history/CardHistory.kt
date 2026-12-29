@@ -165,13 +165,11 @@ class CardHistoryManager(context: Context) {
         val balance = run {
             val b = app.getProperty(Spec.PROP.BALANCE) as? Float
             if (b != null && !b.isNaN()) {
-                val cur = app.getProperty(Spec.PROP.CURRENCY)?.toString().orEmpty()
-                "${Spec.formatAmount(b, app.getProperty(Spec.PROP.CURRENCY))} $cur".trim()
+                Spec.formatMoney(b, app.getProperty(Spec.PROP.CURRENCY))
             } else {
                 val ec = app.getProperty(Spec.PROP.ECASH) as? Float
                 if (ec != null && !ec.isNaN()) {
-                    val cur = app.getProperty(Spec.PROP.CURRENCY)?.toString().orEmpty()
-                    "${Spec.formatAmount(ec, app.getProperty(Spec.PROP.CURRENCY))} $cur".trim()
+                    Spec.formatMoney(ec, app.getProperty(Spec.PROP.CURRENCY))
                 } else ""
             }
         }

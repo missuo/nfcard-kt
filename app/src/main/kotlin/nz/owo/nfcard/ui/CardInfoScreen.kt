@@ -40,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import nz.owo.nfcard.R
+import nz.owo.nfcard.spec.Spec
 import nz.owo.nfcard.history.CardApplicationSnapshot
 import nz.owo.nfcard.history.CardBalance
 import nz.owo.nfcard.nfc.bean.Card
@@ -179,7 +180,7 @@ private fun CardApplicationSection(app: CardApplicationSnapshot) {
             app.metadata.forEachIndexed { index, field ->
                 KeyValueRow(
                     label = field.label,
-                    value = field.value,
+                    value = Spec.modernizeMoney(field.value),
                     monospaceValue = index == 0,
                     showDivider = index < app.metadata.lastIndex,
                 )
@@ -212,7 +213,10 @@ private fun CardApplicationSection(app: CardApplicationSnapshot) {
             Spacer(modifier = Modifier.height(10.dp))
             HorizontalDivider(color = ext.divider)
 
-            TransactionList(app.logs)
+            TransactionList(
+                logs = app.logs,
+                currency = app.primaryBalances.firstOrNull { !it.accessDenied }?.currency.orEmpty(),
+            )
         }
     }
 }
@@ -244,6 +248,15 @@ private fun BalanceHeroRow(balance: CardBalance) {
             }
         } else {
             Row(verticalAlignment = Alignment.Bottom) {
+                if (balance.currency.isNotEmpty()) {
+                    Text(
+                        text = Spec.currencySymbol(balance.currency),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = ext.balance,
+                        modifier = Modifier.padding(bottom = 2.dp),
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                }
                 Text(
                     text = balance.amount,
                     style = MaterialTheme.typography.headlineLarge.copy(
@@ -254,15 +267,6 @@ private fun BalanceHeroRow(balance: CardBalance) {
                     ),
                     color = ext.balance,
                 )
-                if (balance.currency.isNotEmpty()) {
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = balance.currency,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(bottom = 3.dp),
-                    )
-                }
             }
         }
     }

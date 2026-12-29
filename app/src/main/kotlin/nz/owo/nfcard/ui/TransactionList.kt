@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import nz.owo.nfcard.R
 import nz.owo.nfcard.nfc.reader.transit.ROUTE_ARROW
+import nz.owo.nfcard.spec.Spec
 import nz.owo.nfcard.ui.components.KeyValueRow
 import nz.owo.nfcard.ui.components.TonalIconBox
 import nz.owo.nfcard.ui.theme.NFCardThemeDefaults
@@ -48,9 +49,10 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-/** Transactions under a heading for each day. */
+/** Transactions under a heading for each day. [currency] is that of the card, as a symbol or an old name. */
 @Composable
-fun TransactionList(logs: List<String>) {
+fun TransactionList(logs: List<String>, currency: String) {
+    val symbol = Spec.currencySymbol(currency)
     val ext = NFCardThemeDefaults.extendedColors
     val lines = remember(logs) { logs.map { it to TransactionLine.parse(it) } }
     val anyDetails = lines.any { it.second?.hasDetails == true }
@@ -77,14 +79,14 @@ fun TransactionList(logs: List<String>) {
                 HorizontalDivider(color = ext.divider, modifier = Modifier.padding(start = 48.dp))
             }
             if (line != null) {
-                TransactionRow(line, showNoDate = line.date == null && !headings[index], reserveArrow = anyDetails)
+                TransactionRow(line, symbol, showNoDate = line.date == null && !headings[index], reserveArrow = anyDetails)
             } else UnknownRow(text)
         }
     }
 }
 
 @Composable
-private fun TransactionRow(line: TransactionLine, showNoDate: Boolean, reserveArrow: Boolean) {
+private fun TransactionRow(line: TransactionLine, symbol: String, showNoDate: Boolean, reserveArrow: Boolean) {
     var expanded by rememberSaveable(line) { mutableStateOf(false) }
     val ext = NFCardThemeDefaults.extendedColors
     val trip = stringResource(R.string.log_trip)
@@ -135,7 +137,7 @@ private fun TransactionRow(line: TransactionLine, showNoDate: Boolean, reserveAr
                 line.time ?: if (showNoDate) stringResource(R.string.log_no_date) else null,
                 kind.takeIf { line.route != null },
                 line.note,
-                line.overdraft?.let { stringResource(R.string.log_overdraft, it) },
+                line.overdraft?.let { stringResource(R.string.log_overdraft, Spec.withSymbol(it, symbol)) },
             )
             if (details.isNotEmpty()) {
                 Text(
@@ -149,7 +151,7 @@ private fun TransactionRow(line: TransactionLine, showNoDate: Boolean, reserveAr
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
             line.amount?.let {
                 Text(
-                    text = it.replace('-', '−'),
+                    text = Spec.withSymbol(it, symbol).replace('-', '−'),
                     style = MaterialTheme.typography.bodyLarge.copy(
                         fontWeight = FontWeight.SemiBold,
                         fontFeatureSettings = "tnum",
@@ -160,7 +162,7 @@ private fun TransactionRow(line: TransactionLine, showNoDate: Boolean, reserveAr
             }
             line.balanceAfter?.let {
                 Text(
-                    text = stringResource(R.string.log_balance_after, it),
+                    text = stringResource(R.string.log_balance_after, Spec.withSymbol(it, symbol)),
                     style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -179,12 +181,12 @@ private fun TransactionRow(line: TransactionLine, showNoDate: Boolean, reserveAr
         }
     }
     AnimatedVisibility(visible = expanded) {
-        TransactionDetails(line)
+        TransactionDetails(line, symbol)
     }
 }
 
 @Composable
-private fun TransactionDetails(line: TransactionLine) {
+private fun TransactionDetails(line: TransactionLine, symbol: String) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceVariant,
         shape = RoundedCornerShape(12.dp),
@@ -201,8 +203,8 @@ private fun TransactionDetails(line: TransactionLine) {
                 )
             } else if (before != null && line.balanceAfter != null) {
                 FromTo(
-                    stringResource(R.string.log_balance_start), before, null,
-                    stringResource(R.string.log_balance_end), line.balanceAfter, null,
+                    stringResource(R.string.log_balance_start), Spec.withSymbol(before, symbol), null,
+                    stringResource(R.string.log_balance_end), Spec.withSymbol(line.balanceAfter, symbol), null,
                 )
             }
             val fields = listOfNotNull(

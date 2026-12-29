@@ -18,15 +18,7 @@
     <string name="prop_access">Access denied</string>
 
     <!-- Currency -->
-    <string name="cur_usd">USD</string>
-    <string name="cur_cny">CNY</string>
-    <string name="cur_hkd">HKD</string>
 
-    <string name="cur_jpy">JPY</string>
-    <string name="cur_krw">KRW</string>
-    <string name="cur_sgd">SGD</string>
-    <string name="cur_aud">AUD</string>
-    <string name="cur_nzd">NZD</string>
 
     <!-- Transaction types -->
     <string name="log_trip">Trip</string>
