@@ -1,6 +1,9 @@
 /*
  * Japanese FeliCa cards. Service codes and block layouts are ported from CoreExtendedNFC,
  * Copyright (c) 2026 @Lakr233, MIT License (licenses/CoreExtendedNFC-MIT.txt).
+ *
+ * Telling the issuers apart and reading the gate times are ported from Metrodroid,
+ * GNU General Public License version 3 or later.
  */
 package nz.owo.nfcard.nfc.reader.transit
 
@@ -15,6 +18,10 @@ interface FelicaLink {
     /** Returns the 16-byte block, or null if it does not exist or needs a key. */
     @Throws(IOException::class)
     fun readBlock(service: Int, block: Int): ByteArray?
+
+    /** Returns which of the services exist, including those that need a key. */
+    @Throws(IOException::class)
+    fun existingServices(services: List<Int>): Set<Int>
 }
 
 private fun FelicaLink.readBlocks(service: Int, count: Int): List<ByteArray> =
@@ -26,31 +33,95 @@ object JapanIC {
     private const val BALANCE = 0x008B
     private const val HISTORY = 0x090F
     private const val HISTORY_BLOCKS = 20
+    private const val GATE_LOG = 0x108F
+    private const val GATE_LOG_BLOCKS = 3
+
+    /** Services that only the cards of one issuer have. */
+    private val ISSUER_SERVICES = mapOf(
+        Spec.APP.SUICA to listOf(0x1808, 0x180A, 0x18C8, 0x18CA),
+        Spec.APP.PASMO to listOf(0x1CC8, 0x1CCA, 0x1D08),
+        Spec.APP.ICOCA to listOf(0x1A48, 0x1A88, 0x9608),
+        Spec.APP.KITACA to listOf(0x2088, 0x20C8, 0x2108),
+        Spec.APP.TOICA to listOf(0x1E08, 0x1E48, 0x1E88),
+        Spec.APP.MANACA to listOf(0x9888, 0x98CC, 0x9908),
+        Spec.APP.PITAPA to listOf(0x1B88, 0x1B8A, 0x9748),
+        Spec.APP.SUGOCA to listOf(0x21C8, 0x2208, 0x2248),
+        Spec.APP.NIMOCA to listOf(0x1F48, 0x1FC8, 0x2008),
+        Spec.APP.HAYAKAKEN to listOf(0x2448, 0x2488, 0x24C8),
+    )
+
+    private const val CONSOLE_GATE = 0x16
 
     private const val CONSOLE_BUS = 0x05
     private const val PROCESS_CHARGE = 0x02
-    private val PRODUCT_SALE_CONSOLES = setOf(0xC7, 0xC8)
+    private const val PROCESS_SALE = 0x46
+    private val PRODUCT_SALE_CONSOLES = setOf(0xC7, 0xC8, 0xCA)
     private val TICKET_MACHINE_CONSOLES = setOf(0x03, 0x07, 0x08, 0x12, 0x13, 0x14, 0x15)
     private val TOPUP_PROCESSES = setOf(0x02, 0x07, 0x14, 0x15, 0x17, 0x1F, 0x48, 0x49)
     private val PURCHASE_PROCESSES = setOf(0x46, 0x4A, 0x4B)
 
+    /** [stationName] looks up an area, line and station code joined into 18 bits. */
     @Throws(IOException::class)
-    fun read(link: FelicaLink): TransitCard? {
+    fun read(link: FelicaLink, stationName: (Int) -> String? = { null }): TransitCard? {
         val balance = link.readBlock(BALANCE, 0)?.uintLE(0x0B, 2) ?: return null
 
         // Unused slots have a zero date field but are not always blank
         val records = link.readBlocks(HISTORY, HISTORY_BLOCKS).filter { it.uintBE(4, 2) != 0L }
         val logs = records.mapIndexed { i, record ->
             // Records hold only the balance, so the amount is the difference to the older record
-            parse(record, records.getOrNull(i + 1)?.uintLE(0x0A, 2))
+            parse(record, records.getOrNull(i + 1)?.uintLE(0x0A, 2), stationName)
         }
-        return TransitCard(Spec.APP.JAPANIC, Spec.CUR.JPY, link.idm, balance, logs = logs)
+        val timed = addGateTimes(records, logs, link.readBlocks(GATE_LOG, GATE_LOG_BLOCKS))
+        return TransitCard(findIssuer(link), Spec.CUR.JPY, link.idm, balance, logs = timed)
     }
 
-    private fun parse(record: ByteArray, balanceBefore: Long?): TransitLog {
+    private fun findIssuer(link: FelicaLink): Spec.APP {
+        val existing = try {
+            link.existingServices(ISSUER_SERVICES.values.flatten())
+        } catch (_: IOException) {
+            emptySet()
+        }
+        return ISSUER_SERVICES.filterValues { codes -> codes.any { it in existing } }.keys.singleOrNull()
+            ?: Spec.APP.JAPANIC
+    }
+
+    /** The card keeps the time only for the last few gates. Uses the exit time, or else the entry time. */
+    private fun addGateTimes(
+        records: List<ByteArray>,
+        logs: List<TransitLog>,
+        gates: List<ByteArray>,
+    ): List<TransitLog> {
+        val unused = gates.filterNot { it.isBlank() }.toMutableList()
+
+        fun takeTime(isEntry: Boolean, record: ByteArray, stationOffset: Int, fare: Long?): Pair<Int, Int>? {
+            val gate = unused.firstOrNull {
+                (it.u8(0) and 0x80 != 0) == isEntry &&
+                    it.uintBE(2, 2) == record.uintBE(stationOffset, 2) &&
+                    it.uintBE(6, 2) == record.uintBE(4, 2) &&
+                    (fare == null || it.uintLE(10, 2) == fare)
+            } ?: return null
+            unused.remove(gate)
+            val hour = gate.hex(8, 1).toIntOrNull() ?: return null
+            val minute = gate.hex(9, 1).toIntOrNull() ?: return null
+            return hour to minute
+        }
+
+        return logs.mapIndexed { i, log ->
+            val record = records[i]
+            if (record.u8(0) != CONSOLE_GATE || log.time == null) return@mapIndexed log
+            val exit = log.change?.let { takeTime(false, record, 8, -it) }
+            val entry = takeTime(true, record, 6, null)
+            val (hour, minute) = exit ?: entry ?: return@mapIndexed log
+            val date = log.time
+            val time = dateTimeOrNull(date.year, date.monthValue, date.dayOfMonth, hour, minute)
+            if (time == null) log else log.copy(time = time, hasTime = true)
+        }
+    }
+
+    private fun parse(record: ByteArray, balanceBefore: Long?, stationName: (Int) -> String?): TransitLog {
         val console = record.u8(0)
         val process = record.u8(1) and 0x7F
-        val isProductSale = console in PRODUCT_SALE_CONSOLES
+        val isProductSale = console in PRODUCT_SALE_CONSOLES || process == PROCESS_SALE
         val kind = when {
             process in TOPUP_PROCESSES -> LogKind.TOPUP
             isProductSale || process in PURCHASE_PROCESSES -> LogKind.PURCHASE
@@ -69,14 +140,25 @@ object JapanIC {
             change = balanceBefore?.let { balance - it },
             balanceAfter = balance,
             detail = when {
-                isProductSale || process == PROCESS_CHARGE -> ""
-                console == CONSOLE_BUS -> "BUS ${record.hex(6, 2)}"
-                console in TICKET_MACHINE_CONSOLES -> if (record.uintBE(6, 2) == 0L) "" else record.hex(6, 2)
-                else -> "${record.hex(6, 2)}-${record.hex(8, 2)}"
+                isProductSale -> ""
+                console == CONSOLE_BUS -> "BUS"
+                // Phones and some machines store other data here, so show a top-up station only if it is known
+                process == PROCESS_CHARGE -> stationName(record.stationCode(6, 6)).orEmpty()
+                else -> listOf(6 to 6, 8 to 4)
+                    .take(if (console in TICKET_MACHINE_CONSOLES) 1 else 2)
+                    .filter { (offset, _) -> record.uintBE(offset, 2) != 0L }
+                    .map { (offset, shift) ->
+                        stationName(record.stationCode(offset, shift)) ?: record.hex(offset, 2)
+                    }
+                    .joinToString(ROUTE_ARROW)
             },
             hasTime = isProductSale,
         )
     }
+
+    /** Joins the area, stored as two bits of the last byte, with the line and station codes. */
+    private fun ByteArray.stationCode(offset: Int, areaShift: Int): Int =
+        (((u8(15) shr areaShift) and 3) shl 16) or uintBE(offset, 2).toInt()
 }
 
 /** Prepaid cards in the FeliCa common area (system 0xFE00). One card can hold several of them. */

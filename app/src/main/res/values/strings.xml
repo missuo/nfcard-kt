@@ -33,6 +33,15 @@
     <string name="log_purchase">Purchase</string>
     <string name="log_topup">Top-up</string>
     <string name="log_other">Other</string>
+    <string name="log_overdraft">Overdraft %1$s</string>
+    <string name="log_balance_after">Balance %1$s</string>
+    <string name="log_no_date">Date not recorded</string>
+    <string name="log_from">From</string>
+    <string name="log_to">To</string>
+    <string name="log_balance_start">Before</string>
+    <string name="log_balance_end">After</string>
+    <string name="log_terminal">Terminal</string>
+    <string name="log_number">Transaction no.</string>
 
     <!-- Application names -->
     <string name="app_unknown">Unknown Application</string>
@@ -51,6 +60,16 @@
     <string name="app_cityunion">City Union ( %1$s )</string>
     <string name="app_lingnanpass">Lingnan Pass</string>
     <string name="app_japanic">Japan IC (Suica / PASMO / ICOCA)</string>
+    <string name="app_suica">Suica (Japan)</string>
+    <string name="app_pasmo">PASMO (Japan)</string>
+    <string name="app_icoca">ICOCA (Japan)</string>
+    <string name="app_kitaca">Kitaca (Japan)</string>
+    <string name="app_toica">TOICA (Japan)</string>
+    <string name="app_manaca">manaca (Japan)</string>
+    <string name="app_pitapa">PiTaPa (Japan)</string>
+    <string name="app_sugoca">SUGOCA (Japan)</string>
+    <string name="app_nimoca">nimoca (Japan)</string>
+    <string name="app_hayakaken">Hayakaken (Japan)</string>
     <string name="app_edy">Rakuten Edy (Japan)</string>
     <string name="app_nanaco">nanaco (Japan)</string>
     <string name="app_waon">WAON (Japan)</string>

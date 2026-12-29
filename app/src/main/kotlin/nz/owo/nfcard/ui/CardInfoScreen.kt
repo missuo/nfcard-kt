@@ -5,7 +5,6 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.widget.Toast
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,10 +20,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ReceiptLong
-import androidx.compose.material.icons.rounded.AddCircleOutline
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.RemoveCircleOutline
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -215,12 +212,7 @@ private fun CardApplicationSection(app: CardApplicationSnapshot) {
             Spacer(modifier = Modifier.height(10.dp))
             HorizontalDivider(color = ext.divider)
 
-            app.logs.forEachIndexed { index, log ->
-                TransactionLogRow(
-                    line = log,
-                    showDivider = index < app.logs.lastIndex,
-                )
-            }
+            TransactionList(app.logs)
         }
     }
 }
@@ -272,51 +264,6 @@ private fun BalanceHeroRow(balance: CardBalance) {
                     )
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun TransactionLogRow(
-    line: String,
-    showDivider: Boolean,
-) {
-    val ext = NFCardThemeDefaults.extendedColors
-    val isTopUp = line.contains(" +")
-    val isSpend = line.contains(" -")
-
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 9.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (isTopUp || isSpend) {
-                Icon(
-                    imageVector = if (isTopUp) Icons.Rounded.AddCircleOutline else Icons.Rounded.RemoveCircleOutline,
-                    contentDescription = null,
-                    tint = if (isTopUp) ext.verified else MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(16.dp),
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-            }
-            Text(
-                text = line,
-                style = MaterialTheme.typography.bodySmall.copy(
-                    fontFamily = FontFamily.Monospace,
-                    fontSize = 13.sp,
-                    lineHeight = 18.sp,
-                    fontFeatureSettings = "tnum",
-                ),
-                color = if (isTopUp) ext.verified else MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier
-                    .weight(1f)
-                    .horizontalScroll(rememberScrollState()),
-            )
-        }
-        if (showDivider) {
-            HorizontalDivider(color = ext.divider, thickness = 1.dp)
         }
     }
 }

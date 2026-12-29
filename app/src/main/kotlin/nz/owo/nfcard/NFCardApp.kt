@@ -15,6 +15,8 @@ class NFCardApp : Application() {
 
         fun getString(resId: Int): String = instance.getString(resId)
 
+        fun openAsset(name: String): InputStream = instance.assets.open(name)
+
         fun loadRawResource(resId: Int): ByteArray? {
             var inputStream: InputStream? = null
             return try {

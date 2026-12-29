@@ -3,7 +3,9 @@ package nz.owo.nfcard.nfc.reader.transit
 import nz.owo.nfcard.spec.Spec
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 import java.time.LocalDate
 import java.time.LocalDateTime
 
@@ -18,11 +20,15 @@ class TransitReadersTest {
     private class FakeFelica(private val services: Map<Int, List<ByteArray>>) : FelicaLink {
         override val idm = "0101010101010101"
         override fun readBlock(service: Int, block: Int) = services[service]?.getOrNull(block)
+        override fun existingServices(services: List<Int>) = services.filterTo(HashSet()) { it in this.services }
     }
 
-    private fun japanIC(balance: String, history: List<String>) = JapanIC.read(
-        FakeFelica(mapOf(0x008B to listOf(hexBytes(balance)), 0x090F to history.map(::hexBytes)))
-    )!!
+    private val stations = JapanStations.load(File("src/main/assets/japan_stations.tsv").inputStream())
+
+    private fun japanIC(balance: String, history: List<String>, extra: Map<Int, List<ByteArray>> = emptyMap()) =
+        JapanIC.read(
+            FakeFelica(mapOf(0x008B to listOf(hexBytes(balance)), 0x090F to history.map(::hexBytes)) + extra),
+        ) { stations[it]?.first }!!
 
     @Test
     fun suica() {
@@ -37,8 +43,8 @@ class TransitReadersTest {
         val vending = card.logs[10]
         assertEquals(LogKind.PURCHASE, vending.kind)
         assertEquals(LocalDateTime.of(2011, 3, 4, 15, 28), vending.time) // 06:28 UTC
-        assertEquals("E33B-E621", card.logs[0].detail)
-        assertEquals("2011.03.12 Trip -160 → 10 [E33B-E621]", card.formatLog(card.logs[0], "Trip"))
+        assertEquals(Spec.APP.JAPANIC, card.app)
+        assertTrue(card.logs.none { Regex("[0-9A-F]{4}") in it.detail })
     }
 
     @Test
@@ -60,7 +66,30 @@ class TransitReadersTest {
                 1000, -260, -958, 2000, -734, null),
             card.logs.map { it.change },
         )
-        assertEquals("BUS 0E51", card.logs[4].detail)
+        assertEquals("BUS", card.logs[4].detail)
+        // FareBot names these Tofukuji - Demachiyanagi and Kyoto - Nijojomae
+        assertEquals("京都 → 二条城前", card.logs[13].detail)
+        assertEquals("東福寺 → 出町柳", card.logs[15].detail)
+    }
+
+    @Test
+    fun issuerAndGateTimes() {
+        val card = japanIC(
+            "00000000000000003000000A00000002",
+            listOf("1601000239010103010B0A0000000200", "16010002390101010103780000000100"),
+            mapOf(
+                0x1A48 to emptyList(),
+                0x108F to listOf(
+                    // Exit from 010B at 08:55 for 110, entry to 0103 at 08:31
+                    hexBytes("2000010B000039010855 6E00 00000000"),
+                    hexBytes("A0000103000039010831 0000 00000000"),
+                ),
+            ),
+        )
+        assertEquals(Spec.APP.ICOCA, card.app)
+        assertEquals("新橋 → 蒲田", card.logs[0].detail)
+        assertEquals("2028.08.01 08:55 Trip -110 → 10 [新橋 → 蒲田]", card.formatLog(card.logs[0], "Trip"))
+        assertEquals(false, card.logs[1].hasTime)
     }
 
     @Test
@@ -133,12 +162,26 @@ class TransitReadersTest {
         assertEquals("2016.07.27 - 2021.07.26", card.validity())
         assertEquals(
             listOf(
-                TransitLog(LocalDateTime.of(2016, 12, 11, 11, 26), LogKind.TRIP, -13500, 17650),
-                TransitLog(LocalDateTime.of(2016, 12, 9, 18, 33), LogKind.TRIP, -100, 31150),
-                TransitLog(null, LogKind.TOPUP, 46000, 46000),
+                TransitLog(LocalDateTime.of(2016, 12, 11, 11, 26), LogKind.TRIP, -13500, 17650, terminal = "0720090020019137", number = 8),
+                TransitLog(LocalDateTime.of(2016, 12, 9, 18, 33), LogKind.TRIP, -100, 31150, terminal = "0720090020006928", number = 7),
+                TransitLog(null, LogKind.TOPUP, 46000, 46000, terminal = "0720090030018805", number = 4),
             ),
             card.logs,
         )
+    }
+
+    @Test
+    fun tMoneyBehindTheGenericApplication() {
+        // Some T-money cards also answer to A0000004520001, but refuse to give a balance there
+        val card = KoreaTransit.read(
+            link(
+                "00A4040007A000000452000100" to "9000",
+                "00A4040007D410000003000100" to tMoneyFci + "9000",
+                "904C000004" to "000044F29000",
+            )
+        )!!
+        assertEquals(Spec.APP.TMONEY, card.app)
+        assertEquals(17650L, card.balance)
     }
 
     @Test
@@ -178,7 +221,7 @@ class TransitReadersTest {
             listOf(LocalDate.of(2010, 1, 1), LocalDate.of(2010, 1, 2), LocalDate.of(2009, 12, 31)),
             card.logs.map { it.time?.toLocalDate() },
         )
-        assertEquals(listOf("BFT-CGA", "BUS106", ""), card.logs.map { it.detail })
+        assertEquals(listOf("BFT → CGA", "BUS106", ""), card.logs.map { it.detail })
     }
 
     @Test

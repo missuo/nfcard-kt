@@ -7,6 +7,7 @@ import nz.owo.nfcard.nfc.bean.Card
 import nz.owo.nfcard.nfc.reader.transit.FelicaLink
 import nz.owo.nfcard.nfc.reader.transit.JapanEMoney
 import nz.owo.nfcard.nfc.reader.transit.JapanIC
+import nz.owo.nfcard.nfc.reader.transit.JapanStations
 import nz.owo.nfcard.nfc.tech.FeliCa
 import nz.owo.nfcard.spec.Spec
 import java.io.IOException
@@ -22,6 +23,9 @@ object FelicaReader {
     // Octopus raised it from 350 to 500 in October 2017.
     private const val OFFSET_SZT = 350
     private const val OFFSET_OCTOPUS = 500
+
+    /** A card accepts at most this many services in one request. */
+    private const val MAX_SERVICES = 32
 
     @Throws(IOException::class)
     fun readCard(tech: NfcF, card: Card) {
@@ -50,22 +54,22 @@ object FelicaReader {
     }
 
     private fun readJapaneseCards(tag: FeliCa.Tag, card: Card) {
+        // Empty if the card does not support the command, as with some cards in phones
         val systems = try {
             tag.getSystemCodeList().map { it.toInt() }
         } catch (_: IOException) {
             emptyList()
-        } + tag.getSystemCode()
+        }
 
         for (system in listOf(JapanIC.SYSTEM, JapanEMoney.SYSTEM)) {
-            if (system !in systems) continue
+            if (systems.isNotEmpty() && system !in systems) continue
             try {
                 if (tag.polling(system).size() == 0) continue
                 val link = TagLink(tag)
-                val found = if (system == JapanIC.SYSTEM) listOfNotNull(JapanIC.read(link)) else JapanEMoney.read(link)
+                val found = if (system == JapanIC.SYSTEM) listOfNotNull(JapanIC.read(link, JapanStations::name)) else JapanEMoney.read(link)
                 found.forEach { card.addApplication(it.toApplication()) }
-            } catch (e: IOException) {
-                // Keep what was already read
-                if (card.isUnknownCard) throw e
+            } catch (_: IOException) {
+                // The card did not answer for this system; keep what was already read
             }
         }
     }
@@ -76,6 +80,9 @@ object FelicaReader {
         override fun readBlock(service: Int, block: Int): ByteArray? =
             tag.readWithoutEncryption(FeliCa.ServiceCode(service), block.toByte())
                 .takeIf { it.isOkey() && it.blockData.size >= 16 }?.blockData?.copyOf(16)
+
+        override fun existingServices(services: List<Int>): Set<Int> =
+            services.chunked(MAX_SERVICES).flatMapTo(HashSet()) { tag.requestServices(it) }
     }
 
     internal fun parseBalance(system: Int, block: ByteArray): Float {

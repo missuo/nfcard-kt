@@ -69,7 +69,10 @@ object Cepas {
             time = EPOCH.plusSeconds(record.uintBE(4, 4)),
             kind = kind,
             change = if (kind == LogKind.OTHER) null else record.intBE(1, 3),
-            detail = if (isText) String(text, Charsets.US_ASCII).trim { it <= ' ' } else "",
+            detail = if (isText) {
+                val detail = String(text, Charsets.US_ASCII).trim { it <= ' ' }
+                if (type == 0x30) detail.replace("-", ROUTE_ARROW) else detail
+            } else "",
         )
     }
 }
@@ -149,6 +152,8 @@ object KoreaTransit {
                 else -> null
             },
             balanceAfter = record.uintBE(2, 4),
+            terminal = record.hex(14, 8).takeIf { it.any { digit -> digit != '0' } },
+            number = record.uintBE(6, 4),
         )
     }
 

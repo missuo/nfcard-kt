@@ -222,6 +222,19 @@ open class FeliCa {
             }
         }
 
+        /** Returns the services that exist on the card, whether or not they need a key. */
+        @Throws(IOException::class)
+        fun requestServices(services: List<Int>): List<Int> {
+            val codes = services.flatMap { ServiceCode(it).getBytes().toList() }.toByteArray()
+            val cmd = Command(CMD_REQUEST_SERVICE, idm, services.size.toByte(), *codes)
+            val r = transceive(cmd.getBytes())
+            // Header (length, code, IDm), count, then a two-byte key version per service; FFFF means none
+            if (r.size < 11 + services.size * 2 || r[1] != (CMD_REQUEST_SERVICE + 1).toByte()) return emptyList()
+            return services.filterIndexed { i, _ ->
+                r[11 + i * 2] != 0xFF.toByte() || r[12 + i * 2] != 0xFF.toByte()
+            }
+        }
+
         @Throws(IOException::class)
         fun readWithoutEncryption(addr: Byte, vararg service: Byte): ReadResponse {
             val cmd = Command(

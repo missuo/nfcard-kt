@@ -15,6 +15,12 @@ fun interface CardLink {
     fun transceive(command: ByteArray): ByteArray
 }
 
+/** Separates the entry and exit stations in [TransitLog.detail]. */
+const val ROUTE_ARROW = " → "
+
+/** Separates the original and romanised name of a station. */
+const val NAME_SEPARATOR = " / "
+
 enum class LogKind { TRIP, PURCHASE, TOPUP, OTHER }
 
 /** One transaction. Amounts are in the smallest currency unit; [change] is negative for a payment. */
@@ -26,6 +32,10 @@ data class TransitLog(
     val detail: String = "",
     /** False if the card stores only the date. */
     val hasTime: Boolean = true,
+    /** Number of the gate, bus reader or machine. */
+    val terminal: String? = null,
+    /** Counts the transactions of the card. */
+    val number: Long? = null,
 )
 
 /** What a transit card reader found. [balance] is in the smallest currency unit, null if unreadable. */
@@ -60,6 +70,8 @@ data class TransitCard(
         log.change?.let { add((if (it > 0) "+" else "") + format(it)) }
         log.balanceAfter?.let { add("→ ${format(it)}") }
         if (log.detail.isNotEmpty()) add("[${log.detail}]")
+        log.number?.let { add("[no:$it]") }
+        log.terminal?.let { add("[t:$it]") }
     }.joinToString(" ")
 
     private fun format(amount: Long) =
