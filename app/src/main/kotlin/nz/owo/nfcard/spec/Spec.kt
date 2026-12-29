@@ -2,6 +2,7 @@ package nz.owo.nfcard.spec
 
 import nz.owo.nfcard.NFCardApp
 import nz.owo.nfcard.R
+import nz.owo.nfcard.nfc.reader.transit.LogKind
 
 object Spec {
     enum class PAGE { DEFAULT, INFO, ABOUT }
@@ -44,20 +45,58 @@ object Spec {
         TUNIONEC(R.string.app_tunion_ec),
         TUNIONEP(R.string.app_tunion_ep),
         CITYUNION(R.string.app_cityunion),
-        LINGNANPASS(R.string.app_lingnanpass);
+        LINGNANPASS(R.string.app_lingnanpass),
+        JAPANIC(R.string.app_japanic),
+        EDY(R.string.app_edy),
+        NANACO(R.string.app_nanaco),
+        WAON(R.string.app_waon),
+        EZLINK(R.string.app_ezlink),
+        NETSFLASHPAY(R.string.app_netsflashpay),
+        CEPAS(R.string.app_cepas),
+        TMONEY(R.string.app_tmoney),
+        CASHBEE(R.string.app_cashbee),
+        MOIBA(R.string.app_moiba),
+        EBCARD(R.string.app_ebcard),
+        KCASH(R.string.app_kcash),
+        HYUNDAICARD(R.string.app_hyundaicard),
+        SNAPPER(R.string.app_snapper),
+        OPAL(R.string.app_opal),
+        CLIPPER(R.string.app_clipper),
+        ORCA(R.string.app_orca);
 
         override fun toString(): String = NFCardApp.getString(resId)
     }
 
-    enum class CUR(private val resId: Int) {
+    enum class CUR(private val resId: Int, val decimals: Int = 2) {
         UNKNOWN(0),
         USD(R.string.cur_usd),
         CNY(R.string.cur_cny),
-        HKD(R.string.cur_hkd);
+        HKD(R.string.cur_hkd),
+        JPY(R.string.cur_jpy, 0),
+        KRW(R.string.cur_krw, 0),
+        SGD(R.string.cur_sgd),
+        AUD(R.string.cur_aud),
+        NZD(R.string.cur_nzd);
+
+        /** Converts from the smallest unit, such as cents. */
+        fun toMajor(amount: Long): Double = if (decimals == 0) amount.toDouble() else amount / 100.0
 
         override fun toString(): String =
             if (resId != 0) NFCardApp.getString(resId) else ""
     }
+
+    /** Formats a balance with as many decimals as its currency uses. */
+    fun formatAmount(amount: Float, currency: Any?): String =
+        String.format("%.${(currency as? CUR)?.decimals ?: 2}f", amount)
+
+    fun logKindName(kind: LogKind): String = NFCardApp.getString(
+        when (kind) {
+            LogKind.TRIP -> R.string.log_trip
+            LogKind.PURCHASE -> R.string.log_purchase
+            LogKind.TOPUP -> R.string.log_topup
+            LogKind.OTHER -> R.string.log_other
+        }
+    )
 
     private var zip2CityName: ByteArray? = null
 

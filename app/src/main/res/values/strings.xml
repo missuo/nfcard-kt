@@ -38,6 +38,32 @@
     <string name="app_tunion_ec">T-Union (Expanded)</string>
     <string name="app_cityunion">City Union ( %1$s )</string>
     <string name="app_lingnanpass">Lingnan Pass</string>
+    <string name="cur_jpy">JPY</string>
+    <string name="cur_krw">KRW</string>
+    <string name="cur_sgd">SGD</string>
+    <string name="cur_aud">AUD</string>
+    <string name="cur_nzd">NZD</string>
+    <string name="log_trip">Trip</string>
+    <string name="log_purchase">Purchase</string>
+    <string name="log_topup">Top-up</string>
+    <string name="log_other">Other</string>
+    <string name="app_japanic">Japan IC (Suica / PASMO / ICOCA)</string>
+    <string name="app_edy">Rakuten Edy (Japan)</string>
+    <string name="app_nanaco">nanaco (Japan)</string>
+    <string name="app_waon">WAON (Japan)</string>
+    <string name="app_ezlink">EZ-Link (Singapore)</string>
+    <string name="app_netsflashpay">NETS FlashPay (Singapore)</string>
+    <string name="app_cepas">CEPAS Card (Singapore)</string>
+    <string name="app_tmoney">T-money (South Korea)</string>
+    <string name="app_cashbee">Cashbee (South Korea)</string>
+    <string name="app_moiba">MOIBA (South Korea)</string>
+    <string name="app_ebcard">EB Card (South Korea)</string>
+    <string name="app_kcash">K-Cash (South Korea)</string>
+    <string name="app_hyundaicard">Hyundai Card (South Korea)</string>
+    <string name="app_snapper">Snapper (Wellington)</string>
+    <string name="app_opal">Opal (Sydney)</string>
+    <string name="app_clipper">Clipper (San Francisco Bay Area)</string>
+    <string name="app_orca">ORCA (Seattle)</string>
     <string name="zip_unknown">Unknown city</string>
 
     <!-- NFC status messages -->

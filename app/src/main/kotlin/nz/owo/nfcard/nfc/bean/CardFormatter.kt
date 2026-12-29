@@ -53,7 +53,7 @@ object CardFormatter {
         val balance = app.getProperty(prop) as? Float
         if (balance != null && !balance.isNaN()) {
             val cur = app.getProperty(Spec.PROP.CURRENCY)?.toString() ?: ""
-            sb.append(prop.toString()).appendLine(String.format("%.2f %s", balance, cur))
+            sb.append(prop.toString()).appendLine("${Spec.formatAmount(balance, app.getProperty(Spec.PROP.CURRENCY))} $cur")
         }
     }
 
@@ -64,7 +64,7 @@ object CardFormatter {
             sb.appendLine(Spec.PROP.ACCESS.toString())
         } else {
             val cur = app.getProperty(Spec.PROP.CURRENCY)?.toString() ?: ""
-            sb.appendLine(String.format("%.2f %s", balance, cur))
+            sb.appendLine("${Spec.formatAmount(balance, app.getProperty(Spec.PROP.CURRENCY))} $cur")
         }
     }
 }

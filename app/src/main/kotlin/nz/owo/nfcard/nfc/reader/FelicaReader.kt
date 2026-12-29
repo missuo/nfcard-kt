@@ -4,22 +4,38 @@ import android.nfc.tech.NfcF
 import nz.owo.nfcard.nfc.Util
 import nz.owo.nfcard.nfc.bean.Application
 import nz.owo.nfcard.nfc.bean.Card
+import nz.owo.nfcard.nfc.reader.transit.FelicaLink
+import nz.owo.nfcard.nfc.reader.transit.JapanEMoney
+import nz.owo.nfcard.nfc.reader.transit.JapanIC
 import nz.owo.nfcard.nfc.tech.FeliCa
 import nz.owo.nfcard.spec.Spec
 import java.io.IOException
 
 object FelicaReader {
 
-    private const val SYS_SZT = 0x8005
-    private const val SYS_OCTOPUS = 0x8008
+    internal const val SYS_SZT = 0x8005
+    internal const val SYS_OCTOPUS = 0x8008
     private const val SRV_SZT = 0x0118
     private const val SRV_OCTOPUS = 0x0117
+
+    // Cards store the balance plus this offset, in units of 0.1.
+    // Octopus raised it from 350 to 500 in October 2017.
+    private const val OFFSET_SZT = 350
+    private const val OFFSET_OCTOPUS = 500
 
     @Throws(IOException::class)
     fun readCard(tech: NfcF, card: Card) {
         val tag = FeliCa.Tag(tech)
         tag.connect()
         try {
+            if (tag.getSystemCode() !in setOf(SYS_OCTOPUS, SYS_SZT)) {
+                readJapaneseCards(tag, card)
+                if (!card.isUnknownCard) return
+                // A command the card did not answer may have ended the connection
+                tag.close()
+                tag.connect()
+            }
+
             // better old card compatibility
             card.addApplication(readApplication(tag, SYS_OCTOPUS))
 
@@ -31,6 +47,40 @@ object FelicaReader {
         } finally {
             try { tag.close() } catch (_: Exception) {}
         }
+    }
+
+    private fun readJapaneseCards(tag: FeliCa.Tag, card: Card) {
+        val systems = try {
+            tag.getSystemCodeList().map { it.toInt() }
+        } catch (_: IOException) {
+            emptyList()
+        } + tag.getSystemCode()
+
+        for (system in listOf(JapanIC.SYSTEM, JapanEMoney.SYSTEM)) {
+            if (system !in systems) continue
+            try {
+                if (tag.polling(system).size() == 0) continue
+                val link = TagLink(tag)
+                val found = if (system == JapanIC.SYSTEM) listOfNotNull(JapanIC.read(link)) else JapanEMoney.read(link)
+                found.forEach { card.addApplication(it.toApplication()) }
+            } catch (e: IOException) {
+                // Keep what was already read
+                if (card.isUnknownCard) throw e
+            }
+        }
+    }
+
+    private class TagLink(private val tag: FeliCa.Tag) : FelicaLink {
+        override val idm: String get() = tag.idm.toString()
+
+        override fun readBlock(service: Int, block: Int): ByteArray? =
+            tag.readWithoutEncryption(FeliCa.ServiceCode(service), block.toByte())
+                .takeIf { it.isOkey() && it.blockData.size >= 16 }?.blockData?.copyOf(16)
+    }
+
+    internal fun parseBalance(system: Int, block: ByteArray): Float {
+        val offset = if (system == SYS_OCTOPUS) OFFSET_OCTOPUS else OFFSET_SZT
+        return (Util.toInt(block, 0, 4) - offset) / 10.0f
     }
 
     @Throws(IOException::class)
@@ -61,7 +111,7 @@ object FelicaReader {
         while (p < data.size) {
             val r = tag.readWithoutEncryption(scode, i)
             if (!r.isOkey()) break
-            data[p++] = (Util.toInt(r.blockData, 0, 4) - 350) / 10.0f
+            data[p++] = parseBalance(system, r.blockData)
             i++
         }
 
