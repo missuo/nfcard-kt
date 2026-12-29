@@ -34,7 +34,8 @@ If you have a 🧪 card, please [open an issue](https://github.com/missuo/nfcard
 
 | Card | Type | What is read | Status |
 |---|---|---|---|
-| Suica, PASMO, ICOCA | FeliCa | Balance, last 20 records | 🧪 |
+| Suica, ICOCA | FeliCa | Balance, last 20 records with station names | ✅ |
+| PASMO | FeliCa | Balance, last 20 records with station names | 🧪 |
 | Kitaca, TOICA, manaca, PiTaPa, SUGOCA, nimoca, Hayakaken | FeliCa | Balance, last 20 records (same format as Suica) | 🧪 |
 | Rakuten Edy | FeliCa | Balance, last 6 records | 🧪 |
 | nanaco | FeliCa | Balance, last 5 records | 🧪 |
@@ -44,7 +45,7 @@ If you have a 🧪 card, please [open an issue](https://github.com/missuo/nfcard
 
 | Card | Type | What is read | Status |
 |---|---|---|---|
-| T-money | ISO 7816 | Balance, validity, records | 🧪 |
+| T-money | ISO 7816 | Balance, validity, records | ✅ |
 | Cashbee | ISO 7816 | Balance, validity, records | 🧪 |
 | MOIBA | ISO 7816 | Balance, validity, records | 🧪 |
 | EB Card | ISO 7816 | Balance, validity, records | 🧪 |
@@ -93,7 +94,8 @@ Passports that follow ICAO Doc 9303, unlocked with BAC or PACE. NFCard needs the
 ### Limits
 
 - Cards that need a secret key, such as most MIFARE Classic cards, are not supported.
-- Station codes are shown as stored on the card, without station names.
+- Japanese station names come from a table that lacks some newer stations. Those are shown as the code stored on the card.
+- To read a card in a phone, open it in the wallet app first and hold the phones together for a few seconds.
 - The card's own balance is shown. It can differ from an account kept online.
 
 ## Features
@@ -174,7 +176,7 @@ NFCard is a Kotlin rewrite of the original [NFCard](https://github.com/sinpolib/
 Projects it is based on or refers to:
 
 - [CoreExtendedNFC](https://github.com/Lakr233/CoreExtendedNFC) by @Lakr233: readers for Japan, South Korea, Singapore and Wellington ([MIT](licenses/CoreExtendedNFC-MIT.txt))
-- [Metrodroid](https://github.com/metrodroid/metrodroid): readers for Opal, Clipper and ORCA, the current Octopus offset, and test data (GPL-3.0-or-later)
+- [Metrodroid](https://github.com/metrodroid/metrodroid): readers for Opal, Clipper and ORCA, Japanese station names and card issuers, the current Octopus offset, and test data (GPL-3.0-or-later)
 - [FareBot](https://github.com/codebutler/farebot): Suica, PASMO and ICOCA test data (GPL-3.0)
 - [AndroidPassportReader](https://github.com/jllarraz/AndroidPassportReader) by jllarraz: reference for passport reading
 - [passportcerts](https://github.com/hannob/passportcerts) by Hanno Böck: research and data on weak passport certificates
