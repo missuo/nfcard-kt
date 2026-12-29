@@ -56,18 +56,39 @@ If you have a 🧪 card, please [open an issue](https://github.com/missuo/nfcard
 
 | Card | Type | What is read | Status |
 |---|---|---|---|
-| EZ-Link | CEPAS | Balance, validity, records | 🧪 |
-| NETS FlashPay | CEPAS | Balance, validity, records | 🧪 |
-| Other CEPAS 2 cards | CEPAS | Balance, validity, records | 🧪 |
+| EZ-Link, NETS FlashPay, other CEPAS cards | CEPAS | Balance, validity, records with station names | 🧪 |
 
-### Australia, New Zealand and United States
+### Rest of the World
 
-| Card | Type | What is read | Status |
-|---|---|---|---|
-| Opal, Sydney | DESFire | Balance, last use | 🧪 |
-| Snapper, Wellington | ISO 7816 | Balance, validity | 🧪 |
-| Clipper, San Francisco Bay Area | DESFire | Balance, trips, top-ups | 🧪 |
-| ORCA, Seattle | DESFire | Balance, trips, top-ups | 🧪 |
+These cards are read with code from [Metrodroid](https://github.com/metrodroid/metrodroid). All of them are 🧪.
+
+What is read depends on the card: usually the balance, tickets and recent trips, with station names where Metrodroid has them. 🔑 marks MIFARE Classic cards that [need a key](#mifare-classic-keys). *Number only* means that everything else on the card is locked.
+
+| Country or region | Cards |
+|---|---|
+| Australia | Opal (Sydney), Manly Fast Ferry (Sydney) 🔑, Go card (Brisbane) 🔑, metroCARD (Adelaide, no balance), MyWay (Canberra) 🔑, SmartRider (Western Australia) 🔑, Myki (Victoria, *number only*) |
+| New Zealand | Snapper (Wellington), BUSIT (Waikato), SmartRide (Rotorua), GoCard (Otago) 🔑, Metrocard (Christchurch, before 2016) 🔑, AT HOP (Auckland, *number only*) |
+| United States | Clipper (San Francisco), ORCA (Seattle), Ventra single-ride tickets (Chicago), CharlieCard (Boston) 🔑, Go-To card (Minneapolis) 🔑, Metro Q (Houston) 🔑, Transit Access Pass (Los Angeles) 🔑, HOLO (Oʻahu, *number only*), Hop Fastpass (Portland, *number only*), SunRail SunCard (Orlando, *number only*) |
+| Canada | Compass single-ride tickets (Vancouver), Opus (Québec), PRESTO (Ontario, *number only*) |
+| Brazil, Chile | Bilhete Único (São Paulo) 🔑, bip! (Santiago) 🔑 |
+| United Kingdom, Ireland | Oyster, first generation only (London) 🔑. Leap (Ireland) is recognised but not read, because its keys must be fetched from a server |
+| France | Navigo (Paris), Envibus (Sophia Antipolis), KorriGo (Brittany), OùRA (Grenoble), Pass Pass (Hauts-de-France), Pastel (Toulouse), TaM (Montpellier), TransGironde, Selecta vending machines |
+| Belgium, Netherlands | Mobib (Brussels), OV-chipkaart 🔑, OV-chipkaart single-use |
+| Germany, Switzerland | Intercard, MagnaCarta, TPF card (Fribourg, *number only*) |
+| Italy, Spain, Portugal | Venezia Unica (Venice), Carta Mobile (Pisa), RicaricaMi (Milan) 🔑, Bonobús (Cádiz) 🔑, Lisboa Viva (Lisbon) |
+| Denmark, Sweden | Rejsekort 🔑, SLaccess (Stockholm) 🔑, Västtrafikkortet (Gothenburg) 🔑 |
+| Finland, Estonia | HSL (Helsinki), Tampere Travelcard, Waltti, Tartu Bus (*number only*) |
+| Poland, Ukraine | Warszawska Karta Miejska (Warsaw, *number only*) 🔑, Kyiv Metro (before 2016, trips only) 🔑, Kyiv digital (*number only*) |
+| Russia | Troika 🔑 and its paper tickets, Strelka (Moscow, *number only*) 🔑, Podorozhnik (Saint Petersburg) 🔑, Zolotaya Korona 🔑. Cards from Barnaul, Izhevsk, Kazan, Kirov, Krasnodar, Nizhny Novgorod, Omsk, Orenburg, Penza, Samara, Vladimir, Yaroslavl, Yekaterinburg and Yoshkar-Ola 🔑 |
+| Crimea | Trolleybus card 🔑, Parus school card 🔑 |
+| Georgia | Metromoney (Tbilisi) 🔑 |
+| Türkiye, Israel | IstanbulKart (*number only*), Rav-Kav |
+| United Arab Emirates | Hafilat (Abu Dhabi, no balance), Nol (Dubai, *number only*) |
+| South Africa | Gautrain (Gauteng) 🔑 |
+| Indonesia | Kartu Multi Trip, newer FeliCa cards (Jakarta), Jelajah MRT card (Jakarta) |
+| Malaysia | Touch 'n Go 🔑, KomuterLink 🔑 |
+| Taiwan | EasyCard (悠遊卡) 🔑 |
+| Not transit | NDEF tags, Amiibo, Cifial hotel keys |
 
 ### Bank Cards
 
@@ -76,6 +97,7 @@ If you have a 🧪 card, please [open an issue](https://github.com/missuo/nfcard
 | UnionPay QuickPass debit (银联闪付借记卡) | PBOC | E-cash balance and transactions | ✅ |
 | UnionPay QuickPass credit (银联闪付信用卡) | PBOC | E-cash balance and transactions | ✅ |
 | UnionPay QuickPass quasi-credit (银联闪付准贷记卡) | PBOC | E-cash balance and transactions | ✅ |
+| Other contactless cards, such as Visa and Mastercard | EMV | Last 4 digits, expiry date, stored transactions | 🧪 |
 
 ### Electronic Passports
 
@@ -91,9 +113,19 @@ Passports that follow ICAO Doc 9303, unlocked with BAC or PACE. NFCard needs the
 | Extra details from the issuing country, emergency contact | DG13 and DG16, if present |
 | Signing certificate | EF.SOD |
 
+### MIFARE Classic Keys
+
+Cards marked 🔑 can be read only with their secret keys. NFCard does not include or find keys. If you have the keys of your card, import them under **About → MIFARE Classic Keys**:
+
+- Metrodroid JSON files, for one card or for all cards
+- Raw key files (`.farebotkeys`)
+- Text files with one key of 12 hexadecimal digits in each line, as in MIFARE Classic Tool
+
+The keys stay in the app's private storage. Your phone also needs an NFC chip that supports MIFARE Classic, which many phones lack.
+
 ### Limits
 
-- Cards that need a secret key, such as most MIFARE Classic cards, are not supported.
+- Cards that are fully locked, such as current Oyster cards, cannot be read by any app without the operator's keys.
 - Japanese station names come from a table that lacks some newer stations. Those are shown as the code stored on the card.
 - To read a card in a phone, open it in the wallet app first and hold the phones together for a few seconds.
 - The card's own balance is shown. It can differ from an account kept online.
@@ -101,7 +133,7 @@ Passports that follow ICAO Doc 9303, unlocked with BAC or PACE. NFCard needs the
 ## Features
 
 - **Passport certificate check**: warns offline if the certificate that signed a passport has been revoked or uses a [known weak RSA key](https://github.com/hannob/passportcerts). It does not prove that a passport is authentic
-- **Encrypted history**: keeps the last 50 transit card and passport readings on the phone, encrypted with a key in the Android Keystore. Passport entries include the personal details and photo. Bank cards are never saved. You can delete one entry or all of them
+- **Encrypted history**: keeps the last 50 transit card and passport readings on the phone, encrypted with a key in the Android Keystore. Passport entries include the personal details and photo. Bank cards, locked cards and NDEF tags are never saved. You can delete one entry or all of them
 - **MRZ camera scan**: fills in the passport details with on-device text recognition
 - **Light and dark mode**, and a themed icon on Android 13 and later
 - **Languages**: English, Simplified Chinese (简体中文) and Traditional Chinese (繁體中文)
@@ -123,7 +155,7 @@ I first discovered the original NFCard project about six or seven years ago when
 
 Years later, I noticed it had been removed from the Google Play Store. When I checked the GitHub repository, I found the codebase was over a decade old and had not been maintained for years. It was still targeting SDK 22 (Android 5.1), and many of its APIs had long been deprecated. Worse, Google Play Store now requires a minimum target SDK far above 22, making it impossible to publish the original app anymore.
 
-I decided to rewrite it from scratch in Kotlin with modern Android SDK and Jetpack Compose, so that this useful little tool can live on. It now also reads transit cards from Japan, South Korea, Singapore, Australia, New Zealand and the United States.
+I decided to rewrite it from scratch in Kotlin with modern Android SDK and Jetpack Compose, so that this useful little tool can live on. It now also reads transit cards from more than 30 countries.
 
 ## What's Changed from the Original
 
@@ -147,10 +179,12 @@ I decided to rewrite it from scratch in Kotlin with modern Android SDK and Jetpa
 Open the project in Android Studio, or build from the command line with JDK 25 and Android SDK 37.2:
 
 ```bash
-./gradlew :app:testDebugUnitTest :app:lintDebug  # tests and lint
-./gradlew :app:assembleDebug                     # installable debug APK
-./gradlew :app:assembleRelease                   # unsigned release APK
+./gradlew :metrodroid:jvmTest :app:testDebugUnitTest :app:lintDebug  # tests and lint
+./gradlew :app:assembleDebug                                         # installable debug APK
+./gradlew :app:assembleRelease                                       # unsigned release APK
 ```
+
+The `metrodroid` module holds the card readers and station tables from Metrodroid, with small changes so that it builds without Android. Its strings are in `metrodroid/strings`; run `metrodroid/tools/generate_strings.py` after changing them.
 
 GitHub Actions runs the tests and builds the APK on every push. Pushing a `v*` tag that matches `versionName` publishes a release.
 
@@ -175,8 +209,8 @@ NFCard is a Kotlin rewrite of the original [NFCard](https://github.com/sinpolib/
 
 Projects it is based on or refers to:
 
-- [CoreExtendedNFC](https://github.com/Lakr233/CoreExtendedNFC) by @Lakr233: readers for Japan, South Korea, Singapore and Wellington ([MIT](licenses/CoreExtendedNFC-MIT.txt))
-- [Metrodroid](https://github.com/metrodroid/metrodroid): readers for Opal, Clipper and ORCA, Japanese station names and card issuers, the current Octopus offset, and test data (GPL-3.0-or-later)
+- [CoreExtendedNFC](https://github.com/Lakr233/CoreExtendedNFC) by @Lakr233: readers for Japan and South Korea ([MIT](licenses/CoreExtendedNFC-MIT.txt))
+- [Metrodroid](https://github.com/metrodroid/metrodroid): the `metrodroid` module, which reads most cards outside of China, Japan and South Korea, with its station tables, card pictures and tests; also Japanese station names and card issuers, and the current Octopus offset ([GPL-3.0-or-later](metrodroid/COPYING), [sources of the station data](metrodroid/STATION_DATA_NOTICES.txt))
 - [FareBot](https://github.com/codebutler/farebot): Suica, PASMO and ICOCA test data (GPL-3.0)
 - [Wikimedia Commons](https://commons.wikimedia.org/) and Wikipedia: most of the card logos. The others come from the issuers' own sites and apps
 - [AndroidPassportReader](https://github.com/jllarraz/AndroidPassportReader) by jllarraz: reference for passport reading
@@ -186,6 +220,7 @@ Projects it is based on or refers to:
 Libraries:
 
 - [JMRTD](https://jmrtd.org) and [SCUBA](https://scuba.sourceforge.net): passport protocols (LGPL-3.0-or-later)
+- [kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization) and [kotlinx-datetime](https://github.com/Kotlin/kotlinx-datetime): card data and dates (Apache-2.0)
 - [Bouncy Castle](https://www.bouncycastle.org): cryptography (Bouncy Castle Licence)
 - JJ2000: JPEG 2000 photos (JJ2000 license)
 - [JNBIS](https://github.com/mhshams/jnbis): WSQ images (Apache-2.0)
@@ -198,4 +233,4 @@ This project is licensed under the GNU General Public License v3.0 - see the [LI
 
 ## Trademarks
 
-The card names and logos belong to their owners and are used only to identify the cards. They are not covered by this project's license, and NFCard is not affiliated with or endorsed by the owners. If you own one and want it removed, please open an issue.
+The card names, logos and pictures belong to their owners and are used only to identify the cards. They are not covered by this project's license, and NFCard is not affiliated with or endorsed by the owners. If you own one and want it removed, please open an issue.
