@@ -9,6 +9,8 @@ import android.nfc.Tag
 import android.nfc.tech.IsoDep
 import android.nfc.tech.NfcF
 import android.os.Build
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.withTimeoutOrNull
 
 class NfcManager(private val activity: Activity) {
 
@@ -29,6 +31,32 @@ class NfcManager(private val activity: Activity) {
     fun onResume() {
         nfcAdapter?.enableForegroundDispatch(activity, pendingIntent, TAGFILTERS, TECHLISTS)
     }
+
+    /**
+     * Looks for a FeliCa card for a few seconds, ignoring every other technology.
+     *
+     * A phone with Suica in its wallet answers as an ordinary ISO 14443 card too, and Android
+     * picks that side first. Call [stopFelicaSearch] when done with the tag.
+     */
+    suspend fun findFelica(): Tag? {
+        val adapter = nfcAdapter ?: return null
+        val found = CompletableDeferred<Tag>()
+        adapter.enableReaderMode(
+            activity,
+            { found.complete(it) },
+            NfcAdapter.FLAG_READER_NFC_F or NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK,
+            null,
+        )
+        return withTimeoutOrNull(FELICA_SEARCH_MILLIS) { found.await() }
+    }
+
+    fun stopFelicaSearch() {
+        nfcAdapter?.disableReaderMode(activity)
+    }
+
+    /** Phones use a random 4-byte ID, which starts with 08, and speak ISO-DEP. */
+    fun mayBePhone(tag: Tag): Boolean =
+        tag.id.size == 4 && tag.id[0] == 0x08.toByte() && IsoDep::class.java.name in tag.techList
 
     fun updateStatus(): Boolean {
         val sta = getStatus()
@@ -58,6 +86,8 @@ class NfcManager(private val activity: Activity) {
     }
 
     companion object {
+        private const val FELICA_SEARCH_MILLIS = 3000L
+
         private val TECHLISTS = arrayOf(
             arrayOf(IsoDep::class.java.name),
             arrayOf(NfcF::class.java.name)

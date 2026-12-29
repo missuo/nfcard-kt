@@ -2,6 +2,7 @@ package nz.owo.nfcard
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -347,6 +348,8 @@ class MainActivity : ComponentActivity() {
         nfcEnabled = nfcManager.isEnabled
     }
 
+    private var lastFelicaSearch = -2000L
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         handleIntent(intent)
@@ -420,7 +423,23 @@ class MainActivity : ComponentActivity() {
         // Normal card reading
         isReading = true
         lifecycleScope.launch {
-            val result = CardReader.readCard(tag)
+            var result = CardReader.readCard(tag)
+            if (result.isUnknownCard && nfcManager.mayBePhone(tag)) {
+                // After a search, Android finds the same phone again if it is still there
+                val justSearched = SystemClock.elapsedRealtime() - lastFelicaSearch < 2000
+                if (!justSearched) {
+                    try {
+                        nfcManager.findFelica()?.let { result = CardReader.readCard(it) }
+                    } finally {
+                        nfcManager.stopFelicaSearch()
+                    }
+                }
+                lastFelicaSearch = SystemClock.elapsedRealtime()
+                if (justSearched) {
+                    isReading = false
+                    return@launch
+                }
+            }
             isReading = false
 
             if (result.hasReadingException || result.isUnknownCard) {

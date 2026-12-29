@@ -78,12 +78,13 @@ object Cepas {
 object KoreaTransit {
     private val T_MONEY = hexBytes("D4100000030001")
     private val AIDS = listOf(
-        Spec.APP.HYUNDAICARD to hexBytes("A0000004520001"),
         Spec.APP.TMONEY to T_MONEY,
         Spec.APP.CASHBEE to hexBytes("D4100000140001"),
         Spec.APP.MOIBA to hexBytes("D4100000300001"),
         Spec.APP.EBCARD to hexBytes("D410000029000001"),
         Spec.APP.KCASH to hexBytes("D4106509900020"),
+        // Last: other cards also have this application, but keep their purse in one of the above
+        Spec.APP.HYUNDAICARD to hexBytes("A0000004520001"),
     )
     private val GET_BALANCE = hexBytes("904C000004")
     private const val MAX_RECORDS = 32
@@ -95,7 +96,7 @@ object KoreaTransit {
             if (!fci.isOk) continue
 
             val balance = link.apdu(GET_BALANCE)
-            if (!balance.isOk || balance.data.size < 4) return null
+            if (!balance.isOk || balance.data.size < 4) continue
             val records = readRecords(link)
             val isSnapper = app == Spec.APP.TMONEY && isSnapper(records)
             val purse = findTag(fci.data, 0xB0)?.takeIf { it.size >= 25 }
