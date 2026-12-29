@@ -35,7 +35,9 @@ object PassportReader {
         documentNumber: String,
         dateOfBirth: String,   // YYMMDD
         dateOfExpiry: String,  // YYMMDD
+        onProgress: (PassportProgress) -> Unit = {},
     ): PassportData = withContext(Dispatchers.IO) {
+        onProgress(PassportProgress(PassportStep.CONNECTING, 0f))
         val isoDep = IsoDep.get(tag)
             ?: throw IllegalArgumentException("Not an ISO-DEP tag. This may not be an electronic passport.")
         isoDep.timeout = 30000
@@ -87,17 +89,22 @@ object PassportReader {
                 }
 
                 // Read DG1 - personal info
+                onProgress(PassportProgress(PassportStep.DETAILS, 0.1f))
                 val dg1Stream = service.getInputStream(PassportService.EF_DG1, maxBlockSize)
                 val dg1File = LDSFileUtil.getLDSFile(PassportService.EF_DG1, dg1Stream) as DG1File
                 val mrzInfo = dg1File.mrzInfo
 
                 // Read EF.SOD - check the Document Signer certificate for known weak keys
                 val certificateCheck = readOptional(TAG, "SOD") {
-                    val stream = service.getInputStream(PassportService.EF_SOD, maxBlockSize)
+                    val file = service.getInputStream(PassportService.EF_SOD, maxBlockSize)
+                    val stream = file.readWithProgress(file.length) {
+                        onProgress(PassportProgress(PassportStep.CERTIFICATE, 0.12f + 0.08f * it))
+                    }
                     CertificateChecker.check(SODFile(stream).docSigningCertificates.orEmpty())
                 }
 
                 // Read DG7 - Displayed signature (optional)
+                onProgress(PassportProgress(PassportStep.DETAILS, 0.2f))
                 val signature = readOptional(TAG, "DG7") {
                     val stream = service.getInputStream(PassportService.EF_DG7, maxBlockSize)
                     val dg7File = LDSFileUtil.getLDSFile(PassportService.EF_DG7, stream) as DG7File
@@ -132,7 +139,11 @@ object PassportReader {
 
                 // Read DG2 - photo (large file, keep passport steady)
                 val photo = readOptional(TAG, "DG2") {
-                    val dg2Stream = service.getInputStream(PassportService.EF_DG2, maxBlockSize)
+                    val file = service.getInputStream(PassportService.EF_DG2, maxBlockSize)
+                    // The photo takes most of the time, so it gets most of the bar
+                    val dg2Stream = file.readWithProgress(file.length) {
+                        onProgress(PassportProgress(PassportStep.PHOTO, 0.25f + 0.75f * it))
+                    }
                     val dg2File = LDSFileUtil.getLDSFile(PassportService.EF_DG2, dg2Stream) as DG2File
                     decodeFacePhoto(dg2File)
                 }
@@ -174,6 +185,12 @@ object PassportReader {
             } finally {
                 try { service.close() } catch (_: Exception) {}
             }
+        } catch (e: Exception) {
+            if (e.isConnectionLost() || !isoDep.isConnected) {
+                Log.w(TAG, "Connection lost: ${e.message}")
+                throw PassportConnectionLostException(e)
+            }
+            throw e
         } finally {
             try { cardService.close() } catch (_: Exception) {}
         }
@@ -343,6 +360,8 @@ object PassportReader {
             if (result != null) Log.d(tag, "$name read successfully")
             result
         } catch (e: Exception) {
+            // Only a file that is missing or unreadable is optional; a lost connection is an error.
+            if (e.isConnectionLost()) throw e
             Log.d(tag, "$name not available: ${e.message}")
             null
         }

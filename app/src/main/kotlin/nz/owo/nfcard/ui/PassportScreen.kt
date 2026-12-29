@@ -9,9 +9,11 @@ import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -27,11 +29,13 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -58,6 +62,8 @@ import nz.owo.nfcard.passport.CertificateCheck
 import nz.owo.nfcard.passport.CertificateIssue
 import nz.owo.nfcard.passport.MrzAnalyzer
 import nz.owo.nfcard.passport.PassportData
+import nz.owo.nfcard.passport.PassportProgress
+import nz.owo.nfcard.passport.PassportStep
 import nz.owo.nfcard.ui.theme.NFCardThemeDefaults
 import java.util.concurrent.Executors
 
@@ -72,17 +78,19 @@ fun PassportScreen(
     state: PassportState,
     passportData: PassportData?,
     error: String?,
+    progress: PassportProgress?,
     onStartScan: (documentNumber: String, dateOfBirth: String, dateOfExpiry: String) -> Unit,
+    onRetry: () -> Unit,
     onReset: () -> Unit,
 ) {
     when (state) {
         PassportState.INPUT -> PassportInputForm(onStartScan = onStartScan)
-        PassportState.READY -> PassportWaiting()
+        PassportState.READY -> if (progress == null) PassportWaiting() else PassportReading(progress)
         PassportState.RESULT -> {
             if (passportData != null) {
                 PassportResult(data = passportData, onReset = onReset)
             } else {
-                PassportError(error = error, onReset = onReset)
+                PassportError(error = error, onRetry = onRetry)
             }
         }
     }
@@ -295,6 +303,44 @@ private fun PassportWaiting() {
 }
 
 @Composable
+private fun PassportReading(progress: PassportProgress) {
+    val fraction by animateFloatAsState(progress.fraction, label = "passportProgress")
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Spacer(modifier = Modifier.weight(1f))
+        Text(
+            text = stringResource(
+                when (progress.step) {
+                    PassportStep.CONNECTING -> R.string.passport_reading_connecting
+                    PassportStep.DETAILS -> R.string.passport_reading_details
+                    PassportStep.CERTIFICATE -> R.string.passport_reading_certificate
+                    PassportStep.PHOTO -> R.string.passport_reading_photo
+                }
+            ),
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground,
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        LinearProgressIndicator(
+            progress = { fraction },
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = stringResource(R.string.passport_reading_hint, (progress.fraction * 100).toInt()),
+            fontSize = 14.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(modifier = Modifier.weight(1f))
+    }
+}
+
+@Composable
 private fun PassportResult(data: PassportData, onReset: () -> Unit) {
     val ext = NFCardThemeDefaults.extendedColors
 
@@ -493,30 +539,46 @@ private fun CertificateWarning(check: CertificateCheck) {
 
 @Composable
 private fun CertificateDetails(check: CertificateCheck?) {
+    val affected = check?.isAffected == true
     Text(
         text = stringResource(
             when {
                 check == null -> R.string.passport_cert_unavailable
-                check.isAffected -> R.string.passport_cert_affected
+                affected -> R.string.passport_cert_affected
                 else -> R.string.passport_cert_not_affected
             }
         ),
-        fontSize = 14.sp,
-        lineHeight = 20.sp,
-        color = if (check?.isAffected == true) {
-            MaterialTheme.colorScheme.error
-        } else {
-            MaterialTheme.colorScheme.onSurfaceVariant
-        },
+        fontSize = 15.sp,
+        color = if (affected) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
     )
-    if (check != null) {
+    if (check == null) return
+
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    TextButton(
+        onClick = { expanded = !expanded },
+        contentPadding = PaddingValues(0.dp),
+    ) {
+        Text(
+            stringResource(
+                if (expanded) R.string.passport_cert_hide_details else R.string.passport_cert_show_details
+            )
+        )
+    }
+    if (expanded) {
         InfoRow(stringResource(R.string.passport_field_cert_serial), check.serialNumber)
         InfoRow(stringResource(R.string.passport_field_cert_subject), check.subject)
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = stringResource(R.string.passport_cert_scope),
+            fontSize = 13.sp,
+            lineHeight = 18.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
 @Composable
-private fun PassportError(error: String?, onReset: () -> Unit) {
+private fun PassportError(error: String?, onRetry: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -539,7 +601,7 @@ private fun PassportError(error: String?, onReset: () -> Unit) {
             )
         }
         Spacer(modifier = Modifier.height(24.dp))
-        Button(onClick = onReset) {
+        Button(onClick = onRetry) {
             Text(stringResource(R.string.passport_retry))
         }
         Spacer(modifier = Modifier.weight(1f))

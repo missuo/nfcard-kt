@@ -97,7 +97,7 @@ GitHub Actions runs the tests and builds the APK on every push. Pushing a `v*` t
 On the [Releases](https://github.com/missuo/nfcard-kt/releases) page, files ending in `-debug.apk` can be installed directly. Files ending in `-unsigned.apk` are smaller, but Android will not install them until you sign them with your own key:
 
 ```bash
-apksigner sign --ks your-key.jks NFCard-v1.1.0-unsigned.apk
+apksigner sign --ks your-key.jks NFCard-v1.1.1-unsigned.apk
 ```
 
 ## Credits

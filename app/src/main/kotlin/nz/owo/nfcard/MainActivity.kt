@@ -38,7 +38,9 @@ import nz.owo.nfcard.history.HistoryEntry
 import nz.owo.nfcard.nfc.CardReader
 import nz.owo.nfcard.nfc.NfcManager
 import nz.owo.nfcard.nfc.bean.Card
+import nz.owo.nfcard.passport.PassportConnectionLostException
 import nz.owo.nfcard.passport.PassportData
+import nz.owo.nfcard.passport.PassportProgress
 import nz.owo.nfcard.passport.PassportReader
 import nz.owo.nfcard.ui.AboutScreen
 import nz.owo.nfcard.ui.CardInfoScreen
@@ -66,6 +68,8 @@ class MainActivity : ComponentActivity() {
     private var passportState by mutableStateOf(PassportState.INPUT)
     private var passportData by mutableStateOf<PassportData?>(null)
     private var passportError by mutableStateOf<String?>(null)
+    private var passportProgress by mutableStateOf<PassportProgress?>(null)
+    private var canRetryPassport = false
     private var pendingPassportMrz: Triple<String, String, String>? = null
 
     private enum class Page { SCAN, CARD_INFO, PASSPORT, HISTORY, HISTORY_DETAIL, ABOUT }
@@ -155,10 +159,20 @@ class MainActivity : ComponentActivity() {
                                     state = passportState,
                                     passportData = passportData,
                                     error = passportError,
+                                    progress = passportProgress,
                                     onStartScan = { docNum, dob, expiry ->
                                         pendingPassportMrz = Triple(docNum, dob, expiry)
                                         passportState = PassportState.READY
                                         passportData = null
+                                        passportError = null
+                                    },
+                                    onRetry = {
+                                        // After a lost connection, scan again without retyping the MRZ
+                                        passportState = if (canRetryPassport && pendingPassportMrz != null) {
+                                            PassportState.READY
+                                        } else {
+                                            PassportState.INPUT
+                                        }
                                         passportError = null
                                     },
                                     onReset = {
@@ -186,7 +200,8 @@ class MainActivity : ComponentActivity() {
                             }
                         }
 
-                        if (isReading) {
+                        // The passport screen shows its own progress
+                        if (isReading && passportProgress == null) {
                             Dialog(
                                 onDismissRequest = {},
                                 properties = DialogProperties(
@@ -266,15 +281,17 @@ class MainActivity : ComponentActivity() {
             isReading = true
             lifecycleScope.launch {
                 try {
-                    val result = PassportReader.read(tag, mrz.first, mrz.second, mrz.third)
+                    val result = PassportReader.read(tag, mrz.first, mrz.second, mrz.third) { passportProgress = it }
                     passportData = result
                     passportError = null
                     passportState = PassportState.RESULT
                 } catch (e: Exception) {
                     passportData = null
                     passportError = friendlyPassportError(e)
+                    canRetryPassport = e is PassportConnectionLostException
                     passportState = PassportState.RESULT
                 }
+                passportProgress = null
                 isReading = false
             }
             return
@@ -306,6 +323,7 @@ class MainActivity : ComponentActivity() {
     private fun friendlyPassportError(e: Exception): String {
         val msg = e.message?.lowercase() ?: ""
         return when {
+            e is PassportConnectionLostException -> getString(R.string.passport_error_tag_lost)
             e is IllegalArgumentException -> getString(R.string.passport_error_not_passport)
             "bac" in msg || "authentication" in msg || "6982" in msg || "security" in msg ->
                 getString(R.string.passport_error_auth)

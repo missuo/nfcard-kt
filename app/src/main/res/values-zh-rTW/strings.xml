@@ -83,6 +83,11 @@
     <string name="passport_field_expiry">有效期</string>
     <string name="passport_field_issuer">簽發國</string>
     <string name="passport_field_personal_number">個人編號</string>
+    <string name="passport_reading_connecting">正在連線…</string>
+    <string name="passport_reading_details">正在讀取資料…</string>
+    <string name="passport_reading_certificate">正在檢查簽發憑證…</string>
+    <string name="passport_reading_photo">正在讀取照片…</string>
+    <string name="passport_reading_hint">%1$d%% · 請保持護照不動</string>
     <string name="passport_section_personal">附加個人資訊</string>
     <string name="passport_field_full_name">全名</string>
     <string name="passport_field_place_of_birth">出生地</string>
@@ -101,8 +106,11 @@
     <string name="passport_cert_issue_close_primes">RSA 金鑰的兩個質數過於接近，可被破解。</string>
     <string name="passport_cert_issue_shared_prime">RSA 金鑰與其他金鑰共用質數，可被破解。</string>
     <string name="passport_cert_warning_advice">這不代表您的護照是假的，也不代表個人資訊已外洩。問題在於簽發金鑰可被還原，他人可能藉此偽造護照資料；會查詢撤銷清單的系統也可能拒絕您的護照。請洽詢護照簽發機關。</string>
-    <string name="passport_cert_affected">存在已知弱金鑰問題或已被撤銷，詳見上方提醒。</string>
-    <string name="passport_cert_not_affected">未發現已知問題。此項僅比對內建名單並檢測已知的弱金鑰特徵，不能證明護照真偽。</string>
+    <string name="passport_cert_affected">受影響，詳見上方提醒</string>
+    <string name="passport_cert_not_affected">未發現已知問題</string>
+    <string name="passport_cert_show_details">顯示詳情</string>
+    <string name="passport_cert_hide_details">收合詳情</string>
+    <string name="passport_cert_scope">此項僅比對內建名單並檢測已知的弱金鑰特徵，不能證明護照真偽。</string>
     <string name="passport_cert_unavailable">未能讀取簽發憑證，因此沒有進行檢測。</string>
     <string name="passport_field_cert_serial">憑證序號</string>
     <string name="passport_field_cert_subject">憑證名稱</string>

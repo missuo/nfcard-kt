@@ -89,6 +89,11 @@
     <string name="passport_field_expiry">Expiry</string>
     <string name="passport_field_issuer">Issuer</string>
     <string name="passport_field_personal_number">Personal No.</string>
+    <string name="passport_reading_connecting">Connecting…</string>
+    <string name="passport_reading_details">Reading details…</string>
+    <string name="passport_reading_certificate">Checking signing certificate…</string>
+    <string name="passport_reading_photo">Reading photo…</string>
+    <string name="passport_reading_hint">%1$d%% · Keep the passport still</string>
     <string name="passport_section_personal">Additional Personal Details</string>
     <string name="passport_field_full_name">Full Name</string>
     <string name="passport_field_place_of_birth">Place of Birth</string>
@@ -107,8 +112,11 @@
     <string name="passport_cert_issue_close_primes">Its RSA key can be broken because its two primes are too close together.</string>
     <string name="passport_cert_issue_shared_prime">Its RSA key can be broken because it shares a prime with other keys.</string>
     <string name="passport_cert_warning_advice">This does not mean your passport is fake or your data has leaked. The signing key can be recovered, so others could forge passport data with it, and checks that use the revocation list may reject your passport. Contact the issuing authority for advice.</string>
-    <string name="passport_cert_affected">Affected by a known weak-key problem or revoked. See the warning above.</string>
-    <string name="passport_cert_not_affected">No known problem found. This checks a built-in list and known weak-key patterns; it does not prove the passport is authentic.</string>
+    <string name="passport_cert_affected">Affected. See the warning above.</string>
+    <string name="passport_cert_not_affected">No known problem found</string>
+    <string name="passport_cert_show_details">Show details</string>
+    <string name="passport_cert_hide_details">Hide details</string>
+    <string name="passport_cert_scope">This checks a built-in list and known weak-key patterns. It does not prove the passport is authentic.</string>
     <string name="passport_cert_unavailable">The signing certificate could not be read, so it was not checked.</string>
     <string name="passport_field_cert_serial">Serial No.</string>
     <string name="passport_field_cert_subject">Subject</string>
