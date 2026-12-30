@@ -248,7 +248,7 @@ Get the latest version from [Releases](https://github.com/missuo/nfcard-kt/relea
 - `-unsigned.apk` is smaller, but Android will not install it until you sign it with your own key:
 
 ```bash
-apksigner sign --ks your-key.jks NFCard-v1.2.3-unsigned.apk
+apksigner sign --ks your-key.jks NFCard-v1.2.4-unsigned.apk
 ```
 
 ## Motivation

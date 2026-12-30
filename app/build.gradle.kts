@@ -15,8 +15,8 @@ android {
         applicationId = "nz.owo.nfcard"
         minSdk = 26
         targetSdk = 37
-        versionCode = 7
-        versionName = "1.2.3"
+        versionCode = 8
+        versionName = "1.2.4"
     }
 
     buildTypes {
