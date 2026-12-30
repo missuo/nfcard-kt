@@ -15,7 +15,7 @@ NFCard reads transit cards, prepaid cards, bank cards and electronic passports w
 
 If you have a 🧪 card, please [open an issue](https://github.com/missuo/nfcard-kt/issues) and say whether it works.
 
-Cards that need keys from the operator or the user are not supported and not listed.
+Cards that need secret keys are not supported. They are [listed separately](#cards-that-need-keys).
 
 ### Card Types
 
@@ -167,6 +167,61 @@ What is read depends on the card: usually the balance, tickets and recent trips,
 | Issuing authority and date of issue | DG12, if present |
 | Extra details from the issuing country, emergency contact | DG13 and DG16, if present |
 | Signing certificate | EF.SOD |
+
+### Cards That Need Keys
+
+NFCard **does not support** these cards. Their data is locked with secret keys, which NFCard does not include and cannot ask for. Readers for them exist in [Metrodroid](https://github.com/metrodroid/metrodroid), but are not part of NFCard. All of them are MIFARE Classic, except Leap.
+
+| Country or region | Card | Notes |
+|---|---|---|
+| Australia | Go card, Brisbane | |
+| | Manly Fast Ferry, Sydney | |
+| | MyWay, Canberra | |
+| | SmartRider, Western Australia | |
+| New Zealand | GoCard, Otago | |
+| | Metrocard, Christchurch | Only cards from before 2016 |
+| United States | CharlieCard, Boston | |
+| | Go-To card, Minneapolis | |
+| | Metro Q, Houston | |
+| | Transit Access Pass (TAP), Los Angeles | |
+| Brazil | Bilhete Único, São Paulo | |
+| Chile | bip!, Santiago | |
+| United Kingdom | Oyster, London | Only the first generation |
+| Ireland | Leap | MIFARE DESFire. Its keys come from a server |
+| Netherlands | OV-chipkaart | Single-use tickets need no key |
+| Italy | RicaricaMi, Milan | |
+| Spain | Bonobús, Cádiz | |
+| Denmark | Rejsekort | |
+| Sweden | SLaccess, Stockholm | |
+| | Västtrafikkortet, Gothenburg | |
+| Poland | Warszawska Karta Miejska, Warsaw | Number only |
+| Ukraine | Kyiv Metro | Only cards from before 2016, trips only |
+| Georgia | Metromoney, Tbilisi | |
+| Russia | Troika, Moscow | Paper tickets need no key |
+| | Strelka, Moscow | Number only |
+| | Podorozhnik, Saint Petersburg | |
+| | Zolotaya Korona | |
+| | Krasnodar ETK | |
+| | Orenburg EKG | |
+| | Samara ETK | |
+| | Yaroslavl ETK | |
+| | YarGorTrans, Yaroslavl | |
+| | Kazan transport card | |
+| | Yoshkar-Ola transport card | |
+| | Strizh, Izhevsk | |
+| | Electronic Barnaul | |
+| | SitiCard, Nizhny Novgorod | |
+| | SitiCard, Vladimir | |
+| | Kirov transport card | |
+| | OMKA, Omsk | |
+| | Penza transport card | |
+| | Ekarta, Yekaterinburg | |
+| Crimea | Trolleybus card | |
+| | Parus school card | |
+| South Africa | Gautrain, Gauteng | |
+| Malaysia | Touch 'n Go | |
+| | KomuterLink | |
+| Taiwan | EasyCard (悠遊卡) | |
 
 ### Limits
 
