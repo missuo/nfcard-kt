@@ -13,6 +13,7 @@ abstract class StandardPboc {
     companion object {
         private val readers: Array<Array<() -> StandardPboc>> = arrayOf(
             arrayOf(
+                { MacauPass() },
                 { BeijingMunicipal() },
                 { WuhanTong() },
                 { CityUnion() },
@@ -26,8 +27,10 @@ abstract class StandardPboc {
         )
 
         @Throws(IOException::class)
-        fun readCard(tech: IsoDep, card: Card) {
-            val tag = Iso7816.StdTag(tech)
+        fun readCard(tech: IsoDep, card: Card) = readCard(Iso7816.StdTag(tech), card)
+
+        @Throws(IOException::class)
+        internal fun readCard(tag: Iso7816.StdTag, card: Card) {
             tag.connect()
             try {
                 for (group in readers) {
@@ -74,6 +77,9 @@ abstract class StandardPboc {
 
     protected open fun getCurrency(): Spec.CUR = Spec.CUR.CNY
 
+    /** How many of the card's units make one of the currency. */
+    protected open val unitsPerMajor: Float get() = 100f
+
     @Throws(IOException::class)
     protected open fun resetTag(tag: Iso7816.StdTag): Boolean =
         tag.selectByID(*DFI_MF).isOkey() || tag.selectByName(*DFN_PSE).isOkey()
@@ -106,7 +112,7 @@ abstract class StandardPboc {
         if (!data.isOkey() || data.size() < 4) return 0f
         var n = Util.toInt(data.getBytes(), 0, 4)
         if (n > 1000000 || n < -1000000) n -= Int.MIN_VALUE // 0x80000000
-        return n / 100.0f
+        return n / unitsPerMajor
     }
 
     protected open fun parseBalance(app: Application, vararg data: Iso7816.Response) {
@@ -180,13 +186,13 @@ abstract class StandardPboc {
                         String.format(
                             "%02X%02X.%02X.%02X %02X:%02X %c%.2f [o:%.2f] [%02X%02X%02X%02X%02X%02X]",
                             v[16], v[17], v[18], v[19], v[20], v[21], s,
-                            money / 100.0f, over / 100.0f,
+                            money / unitsPerMajor, over / unitsPerMajor,
                             v[10], v[11], v[12], v[13], v[14], v[15]
                         )
                     } else {
                         String.format(
                             "%02X%02X.%02X.%02X %02X:%02X %C%.2f [%02X%02X%02X%02X%02X%02X]",
-                            v[16], v[17], v[18], v[19], v[20], v[21], s, money / 100.0f,
+                            v[16], v[17], v[18], v[19], v[20], v[21], s, money / unitsPerMajor,
                             v[10], v[11], v[12], v[13], v[14], v[15]
                         )
                     }

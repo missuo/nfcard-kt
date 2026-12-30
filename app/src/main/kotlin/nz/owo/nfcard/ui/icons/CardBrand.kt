@@ -25,6 +25,7 @@ enum class CardBrand(
 
     SHENZHEN_TONG("深圳通", Color(0xFF009A44), "shenzhen tong", "深圳通", logo = R.drawable.logo_shenzhentong),
     OCTOPUS("八達通", Color(0xFFF07800), "octopus", "八达通", "八達通", logo = R.drawable.logo_octopus, logoFills = true),
+    MACAU_PASS("澳門通", Color(0xFF00806B), "macau pass", "澳门通", "澳門通"),
     CHANGAN_TONG("长安通", Color(0xFFB5272D), "changan tong", "长安通", "長安通"),
     WUHAN_TONG("武汉通", Color(0xFF0072BC), "wuhan", "武汉", "武漢", logo = R.drawable.logo_wuhantong),
     BEIJING("北京\n一卡通", Color(0xFFC8232C), "beijing municipal", "北京市政", logo = R.drawable.logo_beijing),

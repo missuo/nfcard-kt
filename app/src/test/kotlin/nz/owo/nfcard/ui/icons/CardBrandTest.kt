@@ -11,6 +11,7 @@ class CardBrandTest {
 
     private val expected = mapOf(
         "shenzhentong" to CardBrand.SHENZHEN_TONG, "octopus_hk" to CardBrand.OCTOPUS,
+        "macaupass" to CardBrand.MACAU_PASS,
         "changantong" to CardBrand.CHANGAN_TONG, "wuhantong" to CardBrand.WUHAN_TONG,
         "beijing" to CardBrand.BEIJING, "shanghai" to CardBrand.SHANGHAI,
         "lingnanpass" to CardBrand.LINGNAN_PASS, "cityunion" to CardBrand.CITY_UNION,

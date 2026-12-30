@@ -359,9 +359,12 @@ open class Iso7816 {
         }
     }
 
-    class StdTag(tag: IsoDep) {
-        private val nfcTag: IsoDep = tag
-        val id: ID = ID(*tag.tag.id)
+    class StdTag internal constructor(
+        private val open: () -> Unit,
+        private val shut: () -> Unit,
+        private val exchange: (ByteArray) -> ByteArray?,
+    ) {
+        constructor(tag: IsoDep) : this(tag::connect, tag::close, tag::transceive)
 
         fun getBalance(p1: Int, isEP: Boolean): Response {
             val cmd = byteArrayOf(
@@ -444,12 +447,12 @@ open class Iso7816 {
 
         @Throws(IOException::class)
         fun connect() {
-            nfcTag.connect()
+            open()
         }
 
         @Throws(IOException::class)
         fun close() {
-            nfcTag.close()
+            shut()
         }
 
         fun transceive(cmd: ByteArray): ByteArray {
@@ -457,7 +460,7 @@ open class Iso7816 {
                 var rsp: ByteArray? = null
                 var c = cmd
                 while (true) {
-                    val r = nfcTag.transceive(c) ?: break
+                    val r = exchange(c) ?: break
                     val n = r.size - 2
                     if (n < 0) {
                         rsp = r

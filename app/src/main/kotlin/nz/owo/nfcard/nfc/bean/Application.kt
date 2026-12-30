@@ -1,13 +1,12 @@
 package nz.owo.nfcard.nfc.bean
 
-import android.util.SparseArray
 import nz.owo.nfcard.spec.Spec
 
 open class Application {
-    private val properties = SparseArray<Any>()
+    private val properties = HashMap<Int, Any>()
 
     fun setProperty(prop: Spec.PROP, value: Any) {
-        properties.put(prop.ordinal, value)
+        properties[prop.ordinal] = value
     }
 
     fun getProperty(prop: Spec.PROP): Any? = properties.get(prop.ordinal)

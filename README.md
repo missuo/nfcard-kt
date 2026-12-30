@@ -29,11 +29,12 @@ Cards that need keys from the operator or the user are not supported and not lis
 | MIFARE Ultralight | NFC-A | Single-use tickets, Amiibo |
 | NFC-V | ISO 15693 | NDEF tags |
 
-### Mainland China and Hong Kong
+### Mainland China, Hong Kong and Macau
 
 | Card | Type | What is read | Status |
 |---|---|---|---|
 | Octopus (八达通), Hong Kong | FeliCa | Balance | ✅ |
+| Macau Pass (澳门通) | ISO 7816 | Balance, validity, transactions | 🧪 |
 | Shenzhen Tong (深圳通) | ISO 7816 | Balance, validity, transactions | ✅ |
 | Shenzhen Tong (深圳通), older version | FeliCa | Balance | ✅ |
 | Shanghai Card (上海公交卡) | ISO 7816 | Balance, validity, transactions | ✅ |
@@ -253,6 +254,7 @@ Projects it is based on or refers to:
 
 - [CoreExtendedNFC](https://github.com/Lakr233/CoreExtendedNFC) by @Lakr233: readers for Japan and South Korea ([MIT](licenses/CoreExtendedNFC-MIT.txt))
 - [Metrodroid](https://github.com/metrodroid/metrodroid): the `metrodroid` module, which reads most cards outside of China, Japan and South Korea, with its station tables, card pictures and tests; also Japanese station names and card issuers, and the current Octopus offset ([GPL-3.0-or-later](metrodroid/COPYING), [sources of the station data](metrodroid/STATION_DATA_NOTICES.txt))
+- [TU-Reader](https://github.com/HaoTian22/TU-Reader) by @HaoTian22: card format of Macau Pass (MIT)
 - [FareBot](https://github.com/codebutler/farebot): Suica, PASMO and ICOCA test data (GPL-3.0)
 - [Wikimedia Commons](https://commons.wikimedia.org/) and Wikipedia: most of the card logos. The others come from the issuers' own sites and apps
 - [AndroidPassportReader](https://github.com/jllarraz/AndroidPassportReader) by jllarraz: reference for passport reading
