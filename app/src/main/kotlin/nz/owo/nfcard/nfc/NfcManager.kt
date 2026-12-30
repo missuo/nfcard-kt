@@ -26,6 +26,9 @@ class NfcManager(private val activity: Activity) {
 
     private var status: Int = getStatus()
 
+    private val searchLock = Any()
+    private var isSearching = false
+
     fun onPause() {
         nfcAdapter?.disableForegroundDispatch(activity)
     }
@@ -39,21 +42,42 @@ class NfcManager(private val activity: Activity) {
      *
      * A phone with Suica in its wallet answers as an ordinary ISO 14443 card too, and Android
      * picks that side first. Call [stopFelicaSearch] when done with the tag.
+     *
+     * @param current the tag found so far. Android does not change what it looks for while it
+     * is connected to a tag, so this one is let go first.
      */
-    suspend fun findFelica(): Tag? {
+    suspend fun findFelica(current: Tag): Tag? {
         val adapter = nfcAdapter ?: return null
         val found = CompletableDeferred<Tag>()
-        adapter.enableReaderMode(
-            activity,
-            { found.complete(it) },
-            NfcAdapter.FLAG_READER_NFC_F or NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK,
-            null,
-        )
+        lateinit var callback: NfcAdapter.ReaderCallback
+        // The callback runs on another thread, and must not start again after the search has ended
+        fun search(ignored: Tag) = synchronized(searchLock) {
+            if (!isSearching) return@synchronized
+            adapter.ignore(ignored, IGNORE_MILLIS, null, null)
+            adapter.enableReaderMode(
+                activity,
+                callback,
+                NfcAdapter.FLAG_READER_NFC_F or NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK,
+                null,
+            )
+        }
+        callback = NfcAdapter.ReaderCallback { tag ->
+            if (NfcF::class.java.name in tag.techList) {
+                found.complete(tag)
+            } else {
+                // Android found the other side again before it changed what it looks for
+                search(tag)
+            }
+        }
+        synchronized(searchLock) { isSearching = true }
+        search(current)
         return withTimeoutOrNull(FELICA_SEARCH_MILLIS) { found.await() }
     }
 
-    fun stopFelicaSearch() {
+    fun stopFelicaSearch() = synchronized(searchLock) {
+        isSearching = false
         nfcAdapter?.disableReaderMode(activity)
+        Unit
     }
 
     /** Phones use a random 4-byte ID, which starts with 08, and speak ISO-DEP. */
@@ -89,6 +113,7 @@ class NfcManager(private val activity: Activity) {
 
     companion object {
         private const val FELICA_SEARCH_MILLIS = 3000L
+        private const val IGNORE_MILLIS = 500
 
         // A tag needs one of these
         private val TECHLISTS = listOf(IsoDep::class, NfcF::class, NfcA::class, NfcV::class)

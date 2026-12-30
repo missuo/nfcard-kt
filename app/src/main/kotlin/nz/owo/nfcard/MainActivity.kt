@@ -445,7 +445,7 @@ class MainActivity : ComponentActivity() {
                 val justSearched = SystemClock.elapsedRealtime() - lastFelicaSearch < 2000
                 if (!justSearched) {
                     try {
-                        nfcManager.findFelica()?.let { found ->
+                        nfcManager.findFelica(tag)?.let { found ->
                             val felica = CardReader.readCard(found)
                             if (!felica.isUnknownCard || result.isUnknownCard) result = felica
                         }
