@@ -1,8 +1,9 @@
 package nz.owo.nfcard
 
 import android.content.Intent
+import android.nfc.Tag
+import android.nfc.TagLostException
 import android.os.Bundle
-import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -46,7 +47,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.withResumed
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import nz.owo.nfcard.history.CardHistoryManager
@@ -361,7 +364,7 @@ class MainActivity : ComponentActivity() {
         nfcEnabled = nfcManager.isEnabled
     }
 
-    private var lastFelicaSearch = -2000L
+    private var removalJob: Job? = null
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
@@ -402,10 +405,13 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleIntent(intent: Intent) {
-        val tag = nfcManager.getTag(intent) ?: return
+        nfcManager.getTag(intent)?.let(::handleTag)
+    }
 
+    private fun handleTag(tag: Tag) {
         // Prevent re-entrant reads
         if (isReading) return
+        removalJob?.cancel()
 
         // If waiting for passport scan, handle passport reading
         if (currentPage == Page.PASSPORT && passportState == PassportState.READY) {
@@ -429,6 +435,7 @@ class MainActivity : ComponentActivity() {
                 }
                 passportProgress = null
                 isReading = false
+                nfcManager.stopSearch()
             }
             return
         }
@@ -436,30 +443,13 @@ class MainActivity : ComponentActivity() {
         // Normal card reading
         isReading = true
         lifecycleScope.launch {
-            var result = CardReader.readCard(tag) { cardProgress = it }
-            cardProgress = null
-            // A phone may show a bank card first, although a transit card is also in its wallet
-            val isBankCard = result.getApplications().any { it.hasProperty(Spec.PROP.PRIVATE) }
-            if ((result.isUnknownCard || isBankCard) && nfcManager.mayBePhone(tag)) {
-                // After a search, Android finds the same phone again if it is still there
-                val justSearched = SystemClock.elapsedRealtime() - lastFelicaSearch < 2000
-                if (!justSearched) {
-                    try {
-                        nfcManager.findFelica(tag)?.let { found ->
-                            val felica = CardReader.readCard(found)
-                            if (!felica.isUnknownCard || result.isUnknownCard) result = felica
-                        }
-                    } finally {
-                        nfcManager.stopFelicaSearch()
-                    }
-                }
-                lastFelicaSearch = SystemClock.elapsedRealtime()
-                if (justSearched) {
-                    isReading = false
-                    return@launch
-                }
+            val (result, present) = if (nfcManager.mayBePhone(tag)) {
+                readPhone(tag)
+            } else {
+                readCard(tag) to tag
             }
             isReading = false
+            if (nfcManager.isSearching) removalJob = launch { awaitRemoval(present) }
 
             if (result.hasReadingException || result.isUnknownCard) {
                 card = null
@@ -480,6 +470,57 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /** Leaves reader mode once the card is gone, so that a phone that is still there is not read again. */
+    private suspend fun awaitRemoval(tag: Tag?) {
+        var present = tag
+        while (present != null) {
+            val next = nfcManager.awaitRemoval(present)
+                ?: nfcManager.findTag(felicaOnly = false, REAPPEAR_MILLIS)
+            // The connection can break for a moment although the phone has not moved
+            val isSame = next != null && (nfcManager.mayBePhone(next) || next.id.contentEquals(present.id))
+            if (next != null && !isSame) {
+                removalJob = null
+                handleTag(next)
+                return
+            }
+            present = next
+        }
+        nfcManager.stopSearch()
+    }
+
+    private suspend fun readCard(tag: Tag): Card =
+        CardReader.readCard(tag) { cardProgress = it }.also { cardProgress = null }
+
+    /**
+     * Reads a card in a phone. Looks for FeliCa first: Android has only found the ISO 14443 side,
+     * and trying all cards there takes longer than many people hold the phone.
+     *
+     * @return the card, and the tag that is still connected, if any
+     */
+    private suspend fun readPhone(tag: Tag): Pair<Card, Tag?> {
+        // Reader mode has no effect while the intent with the tag is being delivered
+        lifecycle.withResumed { }
+
+        val felica = nfcManager.findTag(felicaOnly = true, FELICA_FIRST_MILLIS, release = tag)
+        if (felica != null) {
+            val card = readCard(felica)
+            if (!card.isUnknownCard) return card to felica
+        }
+
+        val other = nfcManager.findTag(felicaOnly = false, RETURN_MILLIS, release = felica)
+            ?: return Card().apply { setProperty(Spec.PROP.EXCEPTION, TagLostException()) } to null
+        val card = readCard(other)
+        // A phone may show a bank card first, although a transit card is also in its wallet
+        val isBankCard = card.getApplications().any { it.hasProperty(Spec.PROP.PRIVATE) }
+        if (!(card.isUnknownCard || isBankCard) || !nfcManager.mayBePhone(other)) return card to other
+
+        nfcManager.findTag(felicaOnly = true, FELICA_AGAIN_MILLIS, release = other)?.let { found ->
+            val second = readCard(found)
+            return (if (second.isUnknownCard) card else second) to found
+        }
+        return card to nfcManager.findTag(felicaOnly = false, STILL_THERE_MILLIS)
+    }
+
     private fun friendlyPassportError(e: Exception): String {
         val msg = e.message?.lowercase() ?: ""
         return when {
@@ -491,5 +532,17 @@ class MainActivity : ComponentActivity() {
                 getString(R.string.passport_error_tag_lost)
             else -> getString(R.string.passport_error_generic)
         }
+    }
+
+    private companion object {
+        const val FELICA_FIRST_MILLIS = 800L
+
+        /** Time to put the phone back, if it was taken away too early. */
+        const val RETURN_MILLIS = 2000L
+        const val FELICA_AGAIN_MILLIS = 2000L
+        const val STILL_THERE_MILLIS = 500L
+
+        /** Shorter than anyone takes to lift the phone and put it back. */
+        const val REAPPEAR_MILLIS = 300L
     }
 }
