@@ -3,6 +3,7 @@ package nz.owo.nfcard.nfc
 import android.nfc.Tag
 import android.nfc.tech.IsoDep
 import android.nfc.tech.NfcF
+import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import nz.owo.nfcard.NFCardApp
@@ -18,6 +19,8 @@ import java.io.IOException
 
 object CardReader {
 
+    private const val TAG = "CardReader"
+
     /** Systems of the FeliCa cards in Jakarta: Kartu Multi Trip and Jelajah. The reader for Octopus would claim them. */
     private val JAKARTA_SYSTEMS = setOf(0x90B7, 0x9373)
 
@@ -32,10 +35,17 @@ object CardReader {
         try {
             val isodep = IsoDep.get(tag)
             if (isodep != null) {
-                StandardPboc.readCard(isodep, card)
+                try {
+                    StandardPboc.readCard(isodep, card)
+                } catch (e: Exception) {
+                    // One card can hold several purses: keep those already read
+                    Log.w(TAG, "Could not read all PBOC applications", e)
+                    if (card.isUnknownCard) card.setProperty(Spec.PROP.EXCEPTION, e)
+                }
                 if (card.isUnknownCard) IsoDepTransit.readCard(isodep, card)
             }
         } catch (e: Exception) {
+            Log.w(TAG, "Could not read the ISO-DEP card", e)
             card.setProperty(Spec.PROP.EXCEPTION, e)
         }
 
@@ -44,6 +54,7 @@ object CardReader {
             val nfcf = NfcF.get(tag)
             if (nfcf != null && Util.toInt(*nfcf.systemCode) !in JAKARTA_SYSTEMS) FelicaReader.readCard(nfcf, card)
         } catch (e: Exception) {
+            Log.w(TAG, "Could not read the FeliCa card", e)
             // Only set exception if no application was found from IsoDep either
             if (card.isUnknownCard) {
                 card.setProperty(Spec.PROP.EXCEPTION, e)
@@ -56,12 +67,14 @@ object CardReader {
                 val found = MetrodroidReader(AppTransitTexts, onProgress).read(tag)
                 if (found != null) {
                     card.addApplication(found)
-                    card.removeProperty(Spec.PROP.EXCEPTION)
                 }
             } catch (e: IOException) {
                 card.setProperty(Spec.PROP.EXCEPTION, e)
             }
         }
+
+        // Another reader may have failed before the right one was found
+        if (!card.isUnknownCard) card.removeProperty(Spec.PROP.EXCEPTION)
 
         card
     }

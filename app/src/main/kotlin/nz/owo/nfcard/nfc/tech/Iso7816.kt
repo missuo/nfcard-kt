@@ -242,6 +242,14 @@ open class Iso7816 {
                 return tlv
             }
 
+            /** Returns null if there is no valid TLV at [start], as in files that hold plain data. */
+            fun readOrNull(bytes: ByteArray, start: Int): BerTLV? = try {
+                val length = BerL.calc(bytes, start + BerT.test(bytes, start))
+                if (length in 0..bytes.size) read(bytes, start) else null
+            } catch (_: IndexOutOfBoundsException) {
+                null
+            }
+
             fun extractChildren(out: ArrayList<BerTLV>, obj: Iso7816) =
                 extractChildren(out, obj.getBytes())
 
@@ -249,7 +257,7 @@ open class Iso7816 {
                 var start = 0
                 val end = data.size - 3
                 while (start <= end) {
-                    val tlv = read(data, start)
+                    val tlv = readOrNull(data, start) ?: return
                     out.add(tlv)
                     start += tlv.size()
                 }
@@ -268,7 +276,7 @@ open class Iso7816 {
                 var start = 0
                 val end = data.size - 3
                 while (start <= end) {
-                    val tlv = read(data, start)
+                    val tlv = readOrNull(data, start) ?: return
                     if (tlv.t.hasChild())
                         extractPrimitives(out, tlv.v!!.getBytes())
                     else

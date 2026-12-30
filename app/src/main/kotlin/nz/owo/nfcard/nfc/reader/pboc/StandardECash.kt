@@ -93,7 +93,7 @@ class StandardECash : StandardPboc() {
     private fun collectTLVFromGlobalTags(tag: Iso7816.StdTag, tlvs: Iso7816.BerHouse) {
         for (t in TAG_GLOBAL) {
             val r = tag.getData(t)
-            if (r.isOkey()) tlvs.add(Iso7816.BerTLV.read(r))
+            if (r.isOkey()) Iso7816.BerTLV.readOrNull(r.getBytes(), 0)?.let { tlvs.add(it) }
         }
     }
 
