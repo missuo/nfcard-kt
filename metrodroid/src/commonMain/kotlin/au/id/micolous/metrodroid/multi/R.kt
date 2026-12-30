@@ -1273,24 +1273,15 @@ object Rdrawable {
     val adelaide: DrawableResource by Rmap.drawables
     val amiibo: DrawableResource by Rmap.drawables
     val athopcard: DrawableResource by Rmap.drawables
-    val barnaul: DrawableResource by Rmap.drawables
     val beijing: DrawableResource by Rmap.drawables
-    val bilheteunicosp_card: DrawableResource by Rmap.drawables
     val busitcard: DrawableResource by Rmap.drawables
-    val cadizcard: DrawableResource by Rmap.drawables
     val cartamobile: DrawableResource by Rmap.drawables
-    val charlie_card: DrawableResource by Rmap.drawables
-    val chc_metrocard: DrawableResource by Rmap.drawables
-    val chilebip: DrawableResource by Rmap.drawables
     val city_union: DrawableResource by Rmap.drawables
     val clipper_card: DrawableResource by Rmap.drawables
-    val crimea_trolley: DrawableResource by Rmap.drawables
     val edy_card: DrawableResource by Rmap.drawables
-    val ekarta: DrawableResource by Rmap.drawables
     val envibus: DrawableResource by Rmap.drawables
     val envibus_alpha: DrawableResource by Rmap.drawables
     val ezlink_card: DrawableResource by Rmap.drawables
-    val gautrain: DrawableResource by Rmap.drawables
     val hafilat: DrawableResource by Rmap.drawables
     val holo_card: DrawableResource by Rmap.drawables
     val hsl_card: DrawableResource by Rmap.drawables
@@ -1298,64 +1289,34 @@ object Rdrawable {
     val icoca_card: DrawableResource by Rmap.drawables
     val iso7810_id1_alpha: DrawableResource by Rmap.drawables
     val istanbulkart_card: DrawableResource by Rmap.drawables
-    val kazan: DrawableResource by Rmap.drawables
-    val kiev: DrawableResource by Rmap.drawables
     val kiev_digital: DrawableResource by Rmap.drawables
-    val kirov: DrawableResource by Rmap.drawables
     val kmt_card: DrawableResource by Rmap.drawables
-    val komuterlink: DrawableResource by Rmap.drawables
     val korrigo: DrawableResource by Rmap.drawables
-    val krasnodar_etk: DrawableResource by Rmap.drawables
-    val laxtap_card: DrawableResource by Rmap.drawables
-    val leap_card: DrawableResource by Rmap.drawables
     val lisboaviva: DrawableResource by Rmap.drawables
     val logo_intercard: DrawableResource by Rmap.drawables
-    val manly_fast_ferry_card: DrawableResource by Rmap.drawables
-    val metromoney: DrawableResource by Rmap.drawables
-    val metroq: DrawableResource by Rmap.drawables
     val mobib_card: DrawableResource by Rmap.drawables
     val mrtj_card: DrawableResource by Rmap.drawables
-    val msp_goto_card: DrawableResource by Rmap.drawables
     val myki_card: DrawableResource by Rmap.drawables
-    val myway_card: DrawableResource by Rmap.drawables
     val navigo: DrawableResource by Rmap.drawables
     val nets_card: DrawableResource by Rmap.drawables
     val nmark: DrawableResource by Rmap.drawables
     val nol: DrawableResource by Rmap.drawables
     val octopus_card: DrawableResource by Rmap.drawables
     val octopus_card_alpha: DrawableResource by Rmap.drawables
-    val omka: DrawableResource by Rmap.drawables
     val opal_card: DrawableResource by Rmap.drawables
     val opus_card: DrawableResource by Rmap.drawables
     val orca_card: DrawableResource by Rmap.drawables
-    val orenburg_ekg: DrawableResource by Rmap.drawables
-    val otago_gocard: DrawableResource by Rmap.drawables
     val oura: DrawableResource by Rmap.drawables
-    val ovchip_card: DrawableResource by Rmap.drawables
     val ovchip_single_card: DrawableResource by Rmap.drawables
-    val oyster_card: DrawableResource by Rmap.drawables
-    val parus_school: DrawableResource by Rmap.drawables
     val pasmo_card: DrawableResource by Rmap.drawables
     val passpass: DrawableResource by Rmap.drawables
     val pastel: DrawableResource by Rmap.drawables
-    val penza: DrawableResource by Rmap.drawables
-    val podorozhnik_card: DrawableResource by Rmap.drawables
     val presto_card: DrawableResource by Rmap.drawables
     val ravkav_card: DrawableResource by Rmap.drawables
-    val rejsekort: DrawableResource by Rmap.drawables
-    val ricaricami: DrawableResource by Rmap.drawables
     val rotorua: DrawableResource by Rmap.drawables
-    val samara_etk: DrawableResource by Rmap.drawables
     val selecta: DrawableResource by Rmap.drawables
-    val seqgo_card: DrawableResource by Rmap.drawables
     val shanghai: DrawableResource by Rmap.drawables
-    val siticard: DrawableResource by Rmap.drawables
-    val siticard_vladimir: DrawableResource by Rmap.drawables
-    val slaccess: DrawableResource by Rmap.drawables
-    val smartrider_card: DrawableResource by Rmap.drawables
     val snapperplus: DrawableResource by Rmap.drawables
-    val strelka_card: DrawableResource by Rmap.drawables
-    val strizh: DrawableResource by Rmap.drawables
     val suica_card: DrawableResource by Rmap.drawables
     val suncard: DrawableResource by Rmap.drawables
     val szt_card: DrawableResource by Rmap.drawables
@@ -1363,23 +1324,15 @@ object Rdrawable {
     val tampere: DrawableResource by Rmap.drawables
     val tartu: DrawableResource by Rmap.drawables
     val tmoney_card: DrawableResource by Rmap.drawables
-    val touchngo: DrawableResource by Rmap.drawables
-    val tpe_easy_card: DrawableResource by Rmap.drawables
     val tpf_card: DrawableResource by Rmap.drawables
     val transgironde: DrawableResource by Rmap.drawables
     val trimethop_card: DrawableResource by Rmap.drawables
     val troika_card: DrawableResource by Rmap.drawables
     val tunion: DrawableResource by Rmap.drawables
-    val vasttrafik: DrawableResource by Rmap.drawables
     val veneziaunica: DrawableResource by Rmap.drawables
     val ventra: DrawableResource by Rmap.drawables
     val waltti_logo: DrawableResource by Rmap.drawables
-    val warsaw_card: DrawableResource by Rmap.drawables
     val wuhantong: DrawableResource by Rmap.drawables
     val ximedes: DrawableResource by Rmap.drawables
-    val yargor: DrawableResource by Rmap.drawables
-    val yaroslavl_etk: DrawableResource by Rmap.drawables
-    val yoshkar_ola: DrawableResource by Rmap.drawables
     val yvr_compass_card: DrawableResource by Rmap.drawables
-    val zolotayakorona: DrawableResource by Rmap.drawables
 }

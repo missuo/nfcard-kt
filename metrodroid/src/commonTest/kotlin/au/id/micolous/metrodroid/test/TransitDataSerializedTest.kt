@@ -12,8 +12,6 @@ import au.id.micolous.metrodroid.key.ClassicSectorKey
 import au.id.micolous.metrodroid.serializers.JsonKotlinFormat
 import au.id.micolous.metrodroid.serializers.classic.MfcCardImporter
 import au.id.micolous.metrodroid.transit.*
-import au.id.micolous.metrodroid.transit.bilhete_unico.BilheteUnicoSPTransitData
-import au.id.micolous.metrodroid.transit.easycard.EasyCardTransitData
 import au.id.micolous.metrodroid.transit.ezlinkcompat.EZLinkCompatTransitData
 import au.id.micolous.metrodroid.transit.hsl.HSLTransitData
 import au.id.micolous.metrodroid.transit.hsl.HSLUltralightTransitData
@@ -24,12 +22,9 @@ import au.id.micolous.metrodroid.transit.ndef.NdefData
 import au.id.micolous.metrodroid.transit.ndef.NdefFelicaTransitFactory
 import au.id.micolous.metrodroid.transit.ndef.NdefUltralightTransitFactory
 import au.id.micolous.metrodroid.transit.opal.OpalTransitData
-import au.id.micolous.metrodroid.transit.rkf.RkfLookup
-import au.id.micolous.metrodroid.transit.rkf.RkfTransitData
 import au.id.micolous.metrodroid.transit.selecta.SelectaFranceTransitData
 import au.id.micolous.metrodroid.transit.serialonly.HoloTransitData
 import au.id.micolous.metrodroid.transit.tmoney.TMoneyTransitData
-import au.id.micolous.metrodroid.transit.troika.TroikaTransitData
 import au.id.micolous.metrodroid.transit.troika.TroikaUltralightTransitData
 import au.id.micolous.metrodroid.ui.ListItemInterface
 import au.id.micolous.metrodroid.util.Preferences
@@ -214,22 +209,6 @@ class TransitDataSerializedTest : BaseInstrumentedTest() {
             }
         }
         private val testcases = listOf(
-            TestCase("7eb2258a.mfd", "parsed/7eb2258a.json", BilheteUnicoSPTransitData::class, CardType.MifareClassic, BilheteUnicoSPTransitData.FACTORY, BilheteUnicoSPTransitData.CARD_INFO, InputType.MFC, manufFile = "parsed/7eb2258a_manuf.json"),
-            TestCase("7eb2258a/201111242210.dump", "parsed/7eb2258a/201111242210.json", BilheteUnicoSPTransitData::class, CardType.MifareClassic, BilheteUnicoSPTransitData.FACTORY, BilheteUnicoSPTransitData.CARD_INFO, InputType.MFC),
-            TestCase("7eb2258a/201111272000.dump", "parsed/7eb2258a/201111272000.json", BilheteUnicoSPTransitData::class, CardType.MifareClassic, BilheteUnicoSPTransitData.FACTORY, BilheteUnicoSPTransitData.CARD_INFO, InputType.MFC),
-            TestCase("7eb2258a/201111282115.dump", "parsed/7eb2258a/201111282115.json", BilheteUnicoSPTransitData::class, CardType.MifareClassic, BilheteUnicoSPTransitData.FACTORY, BilheteUnicoSPTransitData.CARD_INFO, InputType.MFC),
-            TestCase("9e4937b0.mfd", "parsed/9e4937b0.json", BilheteUnicoSPTransitData::class, CardType.MifareClassic, BilheteUnicoSPTransitData.FACTORY, BilheteUnicoSPTransitData.CARD_INFO, InputType.MFC, manufFile = "parsed/9e4937b0_manuf.json"),
-            TestCase("9e4937b0/201111241013.dump", "parsed/9e4937b0/201111241013.json", BilheteUnicoSPTransitData::class, CardType.MifareClassic, BilheteUnicoSPTransitData.FACTORY, BilheteUnicoSPTransitData.CARD_INFO, InputType.MFC),
-            TestCase("9e4937b0/201111281500.dump", "parsed/9e4937b0/201111281500.json", BilheteUnicoSPTransitData::class, CardType.MifareClassic, BilheteUnicoSPTransitData.FACTORY, BilheteUnicoSPTransitData.CARD_INFO, InputType.MFC),
-            TestCase("9e4937b0/201111281515.dump", "parsed/9e4937b0/201111281515.json", BilheteUnicoSPTransitData::class, CardType.MifareClassic, BilheteUnicoSPTransitData.FACTORY, BilheteUnicoSPTransitData.CARD_INFO, InputType.MFC),
-            TestCase("9e4937b0/201112011015.dump", "parsed/9e4937b0/201112011015.json", BilheteUnicoSPTransitData::class, CardType.MifareClassic, BilheteUnicoSPTransitData.FACTORY, BilheteUnicoSPTransitData.CARD_INFO, InputType.MFC),
-            TestCase("9e4937b0/201112151145.dump", "parsed/9e4937b0/201112151145.json", BilheteUnicoSPTransitData::class, CardType.MifareClassic, BilheteUnicoSPTransitData.FACTORY, BilheteUnicoSPTransitData.CARD_INFO, InputType.MFC),
-            TestCase("9e4937b0/201112191024.dump", "parsed/9e4937b0/201112191024.json", BilheteUnicoSPTransitData::class, CardType.MifareClassic, BilheteUnicoSPTransitData.FACTORY, BilheteUnicoSPTransitData.CARD_INFO, InputType.MFC),
-            TestCase("9e4937b0/201112191036.dump", "parsed/9e4937b0/201112191036.json", BilheteUnicoSPTransitData::class, CardType.MifareClassic, BilheteUnicoSPTransitData.FACTORY, BilheteUnicoSPTransitData.CARD_INFO, InputType.MFC),
-            TestCase("fcd4cf1f.mfd", "parsed/fcd4cf1f.json", BilheteUnicoSPTransitData::class, CardType.MifareClassic, BilheteUnicoSPTransitData.FACTORY, BilheteUnicoSPTransitData.CARD_INFO, InputType.MFC),
-            TestCase("fcd4cf1f/201111241013.dump", "parsed/fcd4cf1f/201111241013.json", BilheteUnicoSPTransitData::class, CardType.MifareClassic, BilheteUnicoSPTransitData.FACTORY, BilheteUnicoSPTransitData.CARD_INFO, InputType.MFC),
-            TestCase("fcd4cf1f/201112011030.dump", "parsed/fcd4cf1f/201112011030.json", BilheteUnicoSPTransitData::class, CardType.MifareClassic, BilheteUnicoSPTransitData.FACTORY, BilheteUnicoSPTransitData.CARD_INFO, InputType.MFC),
-            TestCase("easycard/deadbeef.mfc", "parsed/deadbeef.json", EasyCardTransitData::class, CardType.MifareClassic, EasyCardTransitData.FACTORY, EasyCardTransitData.CARD_INFO, InputType.MFC),
             TestCase(
                 inputFile = "opal/opal-transit-litter.json",
                 parsedFile = "parsed/opal-transit-litter.json",
@@ -274,16 +253,6 @@ class TransitDataSerializedTest : BaseInstrumentedTest() {
             ),
 
             TestCase("hsl/hslv2.json", "parsed/hslv2.json", HSLTransitData::class, CardType.MifareDesfire, HSLTransitData.FACTORY, HSLTransitData.HSL_CARD_INFO, manufFile = "hsl/hslv2-manuf.json", rawFile = "hsl/hslv2-raw.json"),
-            /*
-             * Per https://github.com/mchro/RejsekortReader/blob/master/dumps/anonymt_dump-20120814.txt
-             *
-             * A brand new card with card number 308430 000 027 859 5
-             * Purchased 2012-07-27 13:28
-             * Balance is at least 80 DKK (I paid 150 DKK where the card cost 70 DKK).
-             * The card has never been used.
-             */
-            TestCase("anonymt_dump-20120814.mfd", "parsed/anonymt_dump-20120814.json",
-                RkfTransitData::class, CardType.MifareClassic, RkfTransitData.FACTORY, RkfTransitData.issuerMap[RkfLookup.REJSEKORT], InputType.MFC),
             TestCase("ndef/felicandef.json", "parsed/ndefuri.json",
                 NdefData::class, CardType.FeliCa, NdefFelicaTransitFactory, NdefData.CARD_INFO),
             TestCase("ndef/felicalitendef.json", "parsed/ndefuri.json",
@@ -317,7 +286,7 @@ class TransitDataSerializedTest : BaseInstrumentedTest() {
             ),
             TestCase("troika/troikaul.json", "parsed/troikaul.json",
                 TroikaUltralightTransitData::class, CardType.MifareUltralight,
-                TroikaUltralightTransitData.FACTORY, TroikaTransitData.CARD_INFO),
+                TroikaUltralightTransitData.FACTORY, TroikaUltralightTransitData.CARD_INFO),
             TestCase("tmoney/oldtmoney.json", "parsed/oldtmoney.json",
                 TMoneyTransitData::class, CardType.ISO7816, TMoneyTransitData.FACTORY,
                 TMoneyTransitData.CARD_INFO),

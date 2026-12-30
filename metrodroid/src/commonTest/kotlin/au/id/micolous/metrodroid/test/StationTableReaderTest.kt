@@ -5,9 +5,7 @@ import au.id.micolous.metrodroid.transit.*
 
 import au.id.micolous.metrodroid.transit.adelaide.AdelaideTransaction
 import au.id.micolous.metrodroid.transit.amiibo.AmiiboTransitData.Companion.AMIIBO_STR
-import au.id.micolous.metrodroid.transit.easycard.EasyCardTransaction
 import au.id.micolous.metrodroid.transit.en1545.En1545Parsed
-import au.id.micolous.metrodroid.transit.seq_go.SeqGoData
 import au.id.micolous.metrodroid.transit.suica.SuicaDBUtil
 import au.id.micolous.metrodroid.util.Preferences
 import au.id.micolous.metrodroid.util.StationTableReader
@@ -18,34 +16,34 @@ import au.id.micolous.metrodroid.util.ProtoStation
 import kotlin.test.*
 
 /**
- * Tests StationTableReader (MdST). This uses the SEQ Go stop database.
+ * Tests StationTableReader (MdST).
  */
 class StationTableReaderTest : BaseInstrumentedTest() {
     @Test
-    fun testSeqGoDatabase() {
+    fun testAmiiboDatabase() {
         setLocale("en-US")
         Preferences.showRawStationIds = false
 
-        var s = StationTableReader.getStation(SeqGoData.SEQ_GO_STR, SeqGoData.DOMESTIC_AIRPORT)
-        assertEquals("Domestic Airport", s.getStationName(false).unformatted)
+        var s = StationTableReader.getStation(AMIIBO_STR, 2)
+        assertEquals("Peach", s.getStationName(false).unformatted)
 
         // Try when Raw Station IDs are enabled.
         Preferences.showRawStationIds = true
-        s = StationTableReader.getStation(SeqGoData.SEQ_GO_STR, SeqGoData.DOMESTIC_AIRPORT)
-        assertEquals("Domestic Airport [0x9]", s.getStationName(false).unformatted)
+        s = StationTableReader.getStation(AMIIBO_STR, 2)
+        assertEquals("Peach [0x2]", s.getStationName(false).unformatted)
         assertEquals(
-            "Domestic Airport [0x9]",
+            "Peach [0x2]",
             StationTableReader.getStationNoFallback(
-                reader = SeqGoData.SEQ_GO_STR,
-                id = SeqGoData.DOMESTIC_AIRPORT
+                reader = AMIIBO_STR,
+                id = 2
             )?.getStationName(false)?.unformatted
         )
         assertEquals(
-            "Domestic Airport [ID 9]",
+            "Peach [ID 2]",
             StationTableReader.getStationNoFallback(
-                reader = SeqGoData.SEQ_GO_STR,
-                id = SeqGoData.DOMESTIC_AIRPORT,
-                humanReadableId = "ID 9"
+                reader = AMIIBO_STR,
+                id = 2,
+                humanReadableId = "ID 2"
             )?.getStationName(false)?.unformatted
         )
         // Reset back to default
@@ -90,14 +88,14 @@ class StationTableReaderTest : BaseInstrumentedTest() {
 
     @Test
     fun testLicenseNotice() {
-        val notice = StationTableReader.getNotice(SeqGoData.SEQ_GO_STR)
-        assertTrue(notice!!.contains("Translink"))
+        val notice = StationTableReader.getNotice("clipper")
+        assertTrue(notice!!.contains("BART"))
     }
 
     @Test
     fun testNotices() {
-        assertEquals(14, StationTableReader.allNotices.size)
-        assertTrue(StationTableReader.allNotices.any { it.contains("Translink") })
+        assertEquals(10, StationTableReader.allNotices.size)
+        assertTrue(StationTableReader.allNotices.any { it.contains("BART") })
     }
 
     @Test
@@ -149,51 +147,6 @@ class StationTableReaderTest : BaseInstrumentedTest() {
         s = SuicaDBUtil.getRailStation(SHINJUKU_REGION_CODE, SHINJUKU_LINE_CODE, SHINJUKU_STATION_CODE)
         assertNotNull(s)
         assertEquals("新宿 (Shinjuku)", s.getStationName(false).unformatted)
-    }
-
-    private fun createEasyCardTrip(startStation: Int, endStation: Int): Trip {
-        val start = EasyCardTransaction(
-                0x1234L,
-                0,
-                startStation,
-                false,
-                0x6789L
-        )
-
-        val end = EasyCardTransaction(
-                0x2345L,
-                10,
-                endStation,
-                true,
-                0xabcd
-        )
-
-        val trips = TransactionTrip.merge(listOf(start, end))
-        assertEquals(1, trips.size)
-        return trips[0]
-    }
-
-    @Test
-    fun testEasyCardLineSelection() {
-        setLocale("en-US")
-        Preferences.showRawStationIds = false
-        Preferences.showBothLocalAndEnglish = false
-
-        var trip: Trip = createEasyCardTrip(EASYCARD_BR02, EASYCARD_BR19)
-
-        assertEquals("Brown", trip.routeName?.unformatted)
-
-        trip = createEasyCardTrip(EASYCARD_BR02, EASYCARD_BL23_BR24)
-        assertEquals("Brown", trip.routeName?.unformatted)
-
-        trip = createEasyCardTrip(EASYCARD_BL23_BR24, EASYCARD_BR19)
-        assertEquals("Brown", trip.routeName?.unformatted)
-
-        trip = createEasyCardTrip(EASYCARD_BL23_BR24, EASYCARD_BL12_R10)
-        assertEquals("Blue", trip.routeName?.unformatted)
-
-        trip = createEasyCardTrip(EASYCARD_BR02, EASYCARD_BL12_R10)
-        assertEquals("Brown", trip.routeName?.unformatted)
     }
 
     @Parcelize
@@ -340,10 +293,5 @@ class StationTableReaderTest : BaseInstrumentedTest() {
         private const val SHINJUKU_REGION_CODE = 0
         private const val SHINJUKU_LINE_CODE = 37
         private const val SHINJUKU_STATION_CODE = 10
-
-        private const val EASYCARD_BR02 = 0x12
-        private const val EASYCARD_BR19 = 0x1a
-        private const val EASYCARD_BL23_BR24 = 0x1f
-        private const val EASYCARD_BL12_R10 = 0x33
     }
 }

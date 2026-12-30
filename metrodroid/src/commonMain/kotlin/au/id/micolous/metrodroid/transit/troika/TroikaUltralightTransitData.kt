@@ -18,14 +18,17 @@
  */
 package au.id.micolous.metrodroid.transit.troika
 
+import au.id.micolous.metrodroid.card.CardType
 import au.id.micolous.metrodroid.card.ultralight.UltralightCard
 import au.id.micolous.metrodroid.card.ultralight.UltralightCardTransitFactory
 import au.id.micolous.metrodroid.multi.Parcelize
+import au.id.micolous.metrodroid.multi.R
 import au.id.micolous.metrodroid.transit.CardInfo
 import au.id.micolous.metrodroid.transit.Subscription
 import au.id.micolous.metrodroid.transit.TransitBalance
 import au.id.micolous.metrodroid.transit.TransitData
 import au.id.micolous.metrodroid.transit.TransitIdentity
+import au.id.micolous.metrodroid.transit.TransitRegion
 import au.id.micolous.metrodroid.transit.Trip
 import au.id.micolous.metrodroid.ui.ListItemInterface
 
@@ -51,9 +54,19 @@ class TroikaUltralightTransitData (private val mBlock: TroikaBlock): TransitData
         get() = mBlock.info
 
     companion object {
+        val CARD_INFO = CardInfo(
+                imageId = R.drawable.troika_card,
+                imageAlphaId = R.drawable.iso7810_id1_alpha,
+                name = R.string.card_name_troika,
+                locationId = R.string.location_moscow,
+                cardType = CardType.MifareUltralight,
+                resourceExtraNote = R.string.card_note_russia,
+                region = TransitRegion.RUSSIA,
+                preview = true)
+
         val FACTORY: UltralightCardTransitFactory = object : UltralightCardTransitFactory {
             override val allCards: List<CardInfo>
-                get() = emptyList()
+                get() = listOf(CARD_INFO)
 
             override fun check(card: UltralightCard): Boolean = TroikaBlock.check(card.getPage(4).data)
 

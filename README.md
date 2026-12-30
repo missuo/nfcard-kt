@@ -62,32 +62,24 @@ If you have a 🧪 card, please [open an issue](https://github.com/missuo/nfcard
 
 These cards are read with code from [Metrodroid](https://github.com/metrodroid/metrodroid). All of them are 🧪.
 
-What is read depends on the card: usually the balance, tickets and recent trips, with station names where Metrodroid has them. 🔑 marks MIFARE Classic cards that [need a key](#mifare-classic-keys). *Number only* means that everything else on the card is locked.
+What is read depends on the card: usually the balance, tickets and recent trips, with station names where Metrodroid has them. *Number only* means that everything else on the card is locked.
 
 | Country or region | Cards |
 |---|---|
-| Australia | Opal (Sydney), Manly Fast Ferry (Sydney) 🔑, Go card (Brisbane) 🔑, metroCARD (Adelaide, no balance), MyWay (Canberra) 🔑, SmartRider (Western Australia) 🔑, Myki (Victoria, *number only*) |
-| New Zealand | Snapper (Wellington), BUSIT (Waikato), SmartRide (Rotorua), GoCard (Otago) 🔑, Metrocard (Christchurch, before 2016) 🔑, AT HOP (Auckland, *number only*) |
-| United States | Clipper (San Francisco), ORCA (Seattle), Ventra single-ride tickets (Chicago), CharlieCard (Boston) 🔑, Go-To card (Minneapolis) 🔑, Metro Q (Houston) 🔑, Transit Access Pass (Los Angeles) 🔑, HOLO (Oʻahu, *number only*), Hop Fastpass (Portland, *number only*), SunRail SunCard (Orlando, *number only*) |
+| Australia | Opal (Sydney), metroCARD (Adelaide, no balance), Myki (Victoria, *number only*) |
+| New Zealand | Snapper (Wellington), BUSIT (Waikato), SmartRide (Rotorua), AT HOP (Auckland, *number only*) |
+| United States | Clipper (San Francisco), ORCA (Seattle), Ventra single-ride tickets (Chicago), HOLO (Oʻahu, *number only*), Hop Fastpass (Portland, *number only*), SunRail SunCard (Orlando, *number only*) |
 | Canada | Compass single-ride tickets (Vancouver), Opus (Québec), PRESTO (Ontario, *number only*) |
-| Brazil, Chile | Bilhete Único (São Paulo) 🔑, bip! (Santiago) 🔑 |
-| United Kingdom, Ireland | Oyster, first generation only (London) 🔑. Leap (Ireland) is recognised but not read, because its keys must be fetched from a server |
 | France | Navigo (Paris), Envibus (Sophia Antipolis), KorriGo (Brittany), OùRA (Grenoble), Pass Pass (Hauts-de-France), Pastel (Toulouse), TaM (Montpellier), TransGironde, Selecta vending machines |
-| Belgium, Netherlands | Mobib (Brussels), OV-chipkaart 🔑, OV-chipkaart single-use |
+| Belgium, Netherlands | Mobib (Brussels), OV-chipkaart single-use |
 | Germany, Switzerland | Intercard, MagnaCarta, TPF card (Fribourg, *number only*) |
-| Italy, Spain, Portugal | Venezia Unica (Venice), Carta Mobile (Pisa), RicaricaMi (Milan) 🔑, Bonobús (Cádiz) 🔑, Lisboa Viva (Lisbon) |
-| Denmark, Sweden | Rejsekort 🔑, SLaccess (Stockholm) 🔑, Västtrafikkortet (Gothenburg) 🔑 |
+| Italy, Portugal | Venezia Unica (Venice), Carta Mobile (Pisa), Lisboa Viva (Lisbon) |
 | Finland, Estonia | HSL (Helsinki), Tampere Travelcard, Waltti, Tartu Bus (*number only*) |
-| Poland, Ukraine | Warszawska Karta Miejska (Warsaw, *number only*) 🔑, Kyiv Metro (before 2016, trips only) 🔑, Kyiv digital (*number only*) |
-| Russia | Troika 🔑 and its paper tickets, Strelka (Moscow, *number only*) 🔑, Podorozhnik (Saint Petersburg) 🔑, Zolotaya Korona 🔑. Cards from Barnaul, Izhevsk, Kazan, Kirov, Krasnodar, Nizhny Novgorod, Omsk, Orenburg, Penza, Samara, Vladimir, Yaroslavl, Yekaterinburg and Yoshkar-Ola 🔑 |
-| Crimea | Trolleybus card 🔑, Parus school card 🔑 |
-| Georgia | Metromoney (Tbilisi) 🔑 |
+| Ukraine | Kyiv digital (*number only*) |
+| Russia | Troika paper tickets (Moscow) |
 | Türkiye, Israel | IstanbulKart (*number only*), Rav-Kav |
 | United Arab Emirates | Hafilat (Abu Dhabi, no balance), Nol (Dubai, *number only*) |
-| South Africa | Gautrain (Gauteng) 🔑 |
 | Indonesia | Kartu Multi Trip, newer FeliCa cards (Jakarta), Jelajah MRT card (Jakarta) |
-| Malaysia | Touch 'n Go 🔑, KomuterLink 🔑 |
-| Taiwan | EasyCard (悠遊卡) 🔑 |
 | Not transit | NDEF tags, Amiibo, Cifial hotel keys |
 
 ### Bank Cards
@@ -113,20 +105,10 @@ Passports that follow ICAO Doc 9303, unlocked with BAC or PACE. NFCard needs the
 | Extra details from the issuing country, emergency contact | DG13 and DG16, if present |
 | Signing certificate | EF.SOD |
 
-### MIFARE Classic Keys
-
-Cards marked 🔑 can be read only with their secret keys. NFCard does not include or find keys. If you have the keys of your card, import them under **About → MIFARE Classic Keys**:
-
-- Metrodroid JSON files, for one card or for all cards
-- Raw key files (`.farebotkeys`)
-- Text files with one key of 12 hexadecimal digits in each line, as in MIFARE Classic Tool
-
-The keys stay in the app's private storage. Your phone also needs an NFC chip that supports MIFARE Classic, which many phones lack.
-
 ### Limits
 
 - Cards that are fully locked, such as current Oyster cards, cannot be read by any app without the operator's keys.
-- Japanese station names come from a table that lacks some newer stations. Those are shown as the code stored on the card.
+- Japanese station names come from a built-in table. Unlisted stations are shown as the code stored on the card.
 - To read a card in a phone, open it in the wallet app first and hold the phones together for a few seconds.
 - The card's own balance is shown. It can differ from an account kept online.
 
@@ -155,7 +137,7 @@ I first discovered the original NFCard project about six or seven years ago when
 
 Years later, I noticed it had been removed from the Google Play Store. When I checked the GitHub repository, I found the codebase was over a decade old and had not been maintained for years. It was still targeting SDK 22 (Android 5.1), and many of its APIs had long been deprecated. Worse, Google Play Store now requires a minimum target SDK far above 22, making it impossible to publish the original app anymore.
 
-I decided to rewrite it from scratch in Kotlin with modern Android SDK and Jetpack Compose, so that this useful little tool can live on. It now also reads transit cards from more than 30 countries.
+I decided to rewrite it from scratch in Kotlin with modern Android SDK and Jetpack Compose, so that this useful little tool can live on. It now also reads transit cards from more than 20 countries.
 
 ## What's Changed from the Original
 

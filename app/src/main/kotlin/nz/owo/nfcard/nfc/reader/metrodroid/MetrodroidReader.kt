@@ -21,17 +21,19 @@ import au.id.micolous.metrodroid.card.felica.FelicaReader
 import au.id.micolous.metrodroid.card.iso7816.ISO7816Card
 import au.id.micolous.metrodroid.card.nfcv.NFCVCardReader
 import au.id.micolous.metrodroid.card.ultralight.UltralightCardReader
+import au.id.micolous.metrodroid.key.CardKeys
 import au.id.micolous.metrodroid.key.CardKeysRetriever
+import au.id.micolous.metrodroid.key.ClassicStaticKeys
 import au.id.micolous.metrodroid.multi.Localizer
 import au.id.micolous.metrodroid.time.TimestampFull
 import au.id.micolous.metrodroid.transit.CardInfo
+import au.id.micolous.metrodroid.util.ImmutableByteArray
 import au.id.micolous.metrodroid.util.toImmutable
 import nz.owo.nfcard.nfc.bean.Application
 import java.io.IOException
 
-/** Reads the cards that Metrodroid supports. [keys] are for MIFARE Classic and Plus. */
+/** Reads the cards that Metrodroid supports, using only built-in default keys for MIFARE Classic and Plus. */
 class MetrodroidReader(
-    private val keys: CardKeysRetriever,
     private val texts: TransitTexts,
     private val onProgress: (Float) -> Unit = {},
 ) {
@@ -94,7 +96,7 @@ class MetrodroidReader(
         val iso7816 = ISO7816Card.dumpTag(it, feedback)
         if (iso7816.applications.isEmpty() && !iso7816.isPartialRead && nfcA != null) {
             val atqa = nfcA.atqa.toImmutable().byteArrayToIntReversed()
-            ClassicReader.readPlusCard(keys, it, feedback, atqa, nfcA.sak)
+            ClassicReader.readPlusCard(DefaultKeysOnly, it, feedback, atqa, nfcA.sak)
                 ?.let { dump -> return card(tag, classic = dump) }
         }
         card(tag, iso7816 = iso7816)
@@ -102,7 +104,7 @@ class MetrodroidReader(
 
     private fun readClassic(tag: Tag, tech: MifareClassic): Card = tech.use {
         it.connect()
-        card(tag, classic = ClassicReader.readCard(keys, AndroidClassicTech(it, tag.id.toImmutable()), feedback))
+        card(tag, classic = ClassicReader.readCard(DefaultKeysOnly, AndroidClassicTech(it, tag.id.toImmutable()), feedback))
     }
 
     private fun card(
@@ -138,6 +140,12 @@ class MetrodroidReader(
         } else {
             null
         }
+    }
+
+    private object DefaultKeysOnly : CardKeysRetriever {
+        override fun forTagID(tagID: ImmutableByteArray): CardKeys? = null
+        override fun forClassicStatic(): ClassicStaticKeys? = null
+        override fun forID(id: Int): CardKeys? = null
     }
 
     private companion object {

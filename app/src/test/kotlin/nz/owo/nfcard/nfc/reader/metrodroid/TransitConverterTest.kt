@@ -6,7 +6,7 @@ import au.id.micolous.metrodroid.card.desfire.files.RawDesfireFile
 import au.id.micolous.metrodroid.multi.Localizer
 import au.id.micolous.metrodroid.serializers.JsonKotlinFormat
 import au.id.micolous.metrodroid.transit.CardInfoRegistry
-import au.id.micolous.metrodroid.transit.tfi_leap.LockedLeapTransitData
+import au.id.micolous.metrodroid.transit.unknown.UnauthorizedDesfireTransitData
 import au.id.micolous.metrodroid.util.ImmutableByteArray
 import nz.owo.nfcard.nfc.reader.transit.LogKind
 import nz.owo.nfcard.nfc.reader.transit.TransitCard
@@ -31,7 +31,6 @@ class TransitConverterTest {
         override val ticket = "Ticket"
         override val note = "Note"
         override val balance = "Balance"
-        override val lockedClassic = "Needs a key"
         override val locked = "Locked"
         override val transfer = "Transfer"
         override val rejected = "Rejected"
@@ -143,10 +142,10 @@ class TransitConverterTest {
 
     @Test
     fun lockedCards() {
-        val card = converter.convert(LockedLeapTransitData())
+        val card = converter.convert(UnauthorizedDesfireTransitData("Oyster"))
         assertEquals(listOf(Spec.Detail("Note", "Locked")), card.details)
         assertTrue(card.isPrivate)
-        assertEquals(listOf(Spec.Detail("Note", "Needs a key")), converter.lockedClassic().details)
+        assertEquals(listOf(Spec.Detail("Note", "Locked")), converter.lockedClassic().details)
     }
 
     @Test

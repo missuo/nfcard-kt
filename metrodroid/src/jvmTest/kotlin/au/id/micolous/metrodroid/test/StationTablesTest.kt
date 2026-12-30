@@ -10,7 +10,7 @@ import kotlin.test.assertNotNull
 class StationTablesTest {
     @Test
     fun everyTableIsListedAndReadable() {
-        val folder = File(ResourceAccessor::class.java.getResource("/mdst/ovc.mdst")!!.toURI()).parentFile
+        val folder = File(ResourceAccessor::class.java.getResource("/mdst/adelaide.mdst")!!.toURI()).parentFile
         val files = folder.list()!!.map { it.removeSuffix(".mdst") }.sorted()
         assertEquals(files, ResourceAccessor.stationTableReaderList().sorted())
         for (name in files) {

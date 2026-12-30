@@ -6,11 +6,10 @@ import java.io.InputStream
 /** Station databases, in the resources of this module. */
 object ResourceAccessor {
     private val STATION_TABLES = listOf(
-        "adelaide", "amiibo", "cadiz", "chc_metrocard", "clipper", "compass", "easycard", "ezlink", "gautrain",
-        "gironde", "hafilat", "kmt", "lax_tap", "lisboa_viva", "mobib", "navigo", "opus", "orca", "orca_brt",
-        "orca_streetcar", "oura", "ovc", "passpass", "podorozhnik", "ravkav", "ricaricami", "rkf", "seq_go",
-        "shenzhen", "smartrider", "suica_bus", "suica_rail", "tfi_leap", "tisseo", "touchngo", "troika",
-        "waltti_region", "yargor",
+        "adelaide", "amiibo", "clipper", "compass", "ezlink", "gironde", "hafilat", "kmt",
+        "lisboa_viva", "mobib", "navigo", "opus", "orca", "orca_brt", "orca_streetcar",
+        "oura", "passpass", "ravkav", "shenzhen", "suica_bus", "suica_rail", "tisseo",
+        "troika", "waltti_region",
     )
 
     /** The stream can be reset to its start. */

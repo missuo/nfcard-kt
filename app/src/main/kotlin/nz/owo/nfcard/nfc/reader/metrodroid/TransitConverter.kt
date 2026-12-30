@@ -14,7 +14,6 @@ import au.id.micolous.metrodroid.transit.TransitData
 import au.id.micolous.metrodroid.transit.Trip
 import au.id.micolous.metrodroid.transit.emv.EmvTransitData
 import au.id.micolous.metrodroid.transit.ndef.NdefData
-import au.id.micolous.metrodroid.transit.tfi_leap.LockedLeapTransitData
 import au.id.micolous.metrodroid.transit.unknown.BlankTransitData
 import au.id.micolous.metrodroid.transit.unknown.UnauthorizedTransitData
 import au.id.micolous.metrodroid.ui.HeaderListItem
@@ -34,9 +33,7 @@ interface TransitTexts {
     val ticket: String
     val note: String
     val balance: String
-    /** What to do about a MIFARE Classic card that needs a key. */
-    val lockedClassic: String
-    /** Why nothing can be read from other locked cards. */
+    /** Why nothing can be read from locked cards. */
     val locked: String
     val transfer: String
     val rejected: String
@@ -52,9 +49,7 @@ class TransitConverter(private val texts: TransitTexts) {
         val main = balances.firstOrNull()
         val currency = main?.balance?.let(::currencyOf)
         val trips = data.trips.orEmpty().sortedWith(Trip.Comparator())
-        // Leap needs keys from a server
-        val isLocked = data is UnauthorizedTransitData || data is LockedLeapTransitData
-        val isUnlockable = (data as? UnauthorizedTransitData)?.isUnlockable == true
+        val isLocked = data is UnauthorizedTransitData
 
         return TransitCard(
             app = title(data.cardName),
@@ -66,9 +61,7 @@ class TransitConverter(private val texts: TransitTexts) {
             validUntil = main?.validTo?.let(::date),
             logs = trips.map { log(it, currency) },
             details = buildList {
-                if (isLocked) {
-                    add(Spec.Detail(texts.note, if (isUnlockable) texts.lockedClassic else texts.locked))
-                }
+                if (isLocked) add(Spec.Detail(texts.note, texts.locked))
                 data.warning?.let { add(Spec.Detail(texts.note, it)) }
                 balances.drop(1).forEach {
                     val money = Spec.formatMoney(major(it.balance), currencyOf(it.balance))
@@ -89,7 +82,7 @@ class TransitConverter(private val texts: TransitTexts) {
         serial = "",
         balance = null,
         hasBalance = false,
-        details = listOf(Spec.Detail(texts.note, texts.lockedClassic)),
+        details = listOf(Spec.Detail(texts.note, texts.locked)),
         isPrivate = true,
     )
 
@@ -204,7 +197,7 @@ class TransitConverter(private val texts: TransitTexts) {
         private val NOT_TRIPS = setOf(Trip.Mode.TICKET_MACHINE, Trip.Mode.OTHER, Trip.Mode.BANNED)
         private val LINE_BREAKS = Regex("\\s*[\\r\\n]+\\s*")
 
-        /** "Oyster" to "Oyster (London, UK)", like the names of the other cards. */
+        /** "Opal" to "Opal (Sydney, Australia)", like the names of the other cards. */
         internal fun title(cardName: String): String {
             val place = find(cardName)?.locationId?.takeIf { it != R.string.location_worldwide }?.let { Localizer.localizeString(it) }
             return if (place == null || place in cardName) cardName else "$cardName ($place)"

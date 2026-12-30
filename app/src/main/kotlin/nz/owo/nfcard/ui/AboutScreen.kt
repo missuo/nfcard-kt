@@ -174,8 +174,6 @@ fun AboutScreen() {
             }
         }
 
-        CardKeysSection()
-
         // Privacy & local storage
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             GroupSectionLabel(stringResource(R.string.about_section_privacy))
@@ -269,19 +267,17 @@ fun AboutScreen() {
 /** The cards of each region, in the language of the app. */
 @Composable
 private fun supportedCards(): String {
-    val needsKey = stringResource(R.string.about_supported_needs_key)
     val configuration = LocalConfiguration.current
-    return remember(configuration, needsKey) {
+    return remember(configuration) {
         Localizer.loadDefaultLocale()
         CardInfoRegistry.allCardsByRegion.joinToString("\n\n") { (region, cards) ->
-            region.translatedName + "\n" + cards.distinctBy { it.name }
-                .joinToString(", ") { if (it.keysRequired) "${it.name} ($needsKey)" else it.name }
+            region.translatedName + "\n" + cards.distinctBy { it.name }.joinToString(", ") { it.name }
         }
     }
 }
 
 @Composable
-internal fun GroupSectionLabel(text: String) {
+private fun GroupSectionLabel(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.titleSmall,

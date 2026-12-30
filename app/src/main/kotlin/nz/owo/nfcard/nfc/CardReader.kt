@@ -3,7 +3,6 @@ package nz.owo.nfcard.nfc
 import android.nfc.Tag
 import android.nfc.tech.IsoDep
 import android.nfc.tech.NfcF
-import au.id.micolous.metrodroid.key.CardKeysRetriever
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import nz.owo.nfcard.NFCardApp
@@ -24,7 +23,6 @@ object CardReader {
 
     suspend fun readCard(
         tag: Tag,
-        keys: CardKeysRetriever,
         onProgress: (Float) -> Unit = {},
     ): Card = withContext(Dispatchers.IO) {
         val card = Card()
@@ -55,7 +53,7 @@ object CardReader {
         // Everything else, such as MIFARE cards and most cards outside of East Asia
         if (card.isUnknownCard) {
             try {
-                val found = MetrodroidReader(keys, AppTransitTexts, onProgress).read(tag)
+                val found = MetrodroidReader(AppTransitTexts, onProgress).read(tag)
                 if (found != null) {
                     card.addApplication(found)
                     card.removeProperty(Spec.PROP.EXCEPTION)
@@ -72,7 +70,6 @@ object CardReader {
         override val ticket get() = NFCardApp.getString(R.string.card_ticket)
         override val note get() = NFCardApp.getString(R.string.card_note)
         override val balance get() = Spec.PROP.BALANCE.toString().trim().trimEnd(':', '：')
-        override val lockedClassic get() = NFCardApp.getString(R.string.card_locked_classic)
         override val locked get() = NFCardApp.getString(R.string.card_locked)
         override val transfer get() = NFCardApp.getString(R.string.log_transfer)
         override val rejected get() = NFCardApp.getString(R.string.log_rejected)

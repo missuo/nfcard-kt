@@ -111,7 +111,6 @@
     <!-- Cards read by Metrodroid -->
     <string name="card_ticket">Ticket</string>
     <string name="card_note">Note</string>
-    <string name="card_locked_classic">This card needs a secret key to be read. If you have the key, import it under About.</string>
     <string name="card_locked">This card is locked with secret keys, so its balance and trips cannot be read.</string>
     <string name="log_transfer">Transfer</string>
     <string name="log_rejected">Rejected</string>
@@ -119,15 +118,6 @@
     <string name="log_company">Operator</string>
     <string name="log_vehicle">Vehicle</string>
     <string name="log_passengers">Passengers</string>
-    <string name="keys_section">MIFARE Classic Keys</string>
-    <string name="keys_title">Import key files</string>
-    <string name="keys_none">No keys imported. Only some cards need them.</string>
-    <string name="keys_count">%1$d key files. Only some cards need them.</string>
-    <string name="keys_imported">Imported %1$d files</string>
-    <string name="keys_failed">%1$d files have no keys that can be read</string>
-    <string name="keys_clear">Delete all keys</string>
-    <string name="keys_clear_confirm">Delete all imported keys?</string>
-    <string name="keys_help">Metrodroid JSON files, raw key files and text files with one key in each line. The keys stay on this phone.</string>
 
     <!-- Navigation -->
     <string name="nav_scan">Scan</string>
@@ -231,9 +221,8 @@
     <string name="about_supported_china_summary">Beijing, Shanghai, Shenzhen, Octopus, Lingnan Pass, T-Union &amp; more</string>
     <string name="about_supported_china_detail">Confirmed cards: Beijing Municipal Card, Shanghai Card, Shenzhen Tong (ISO 7816 &amp; FeliCa), Octopus Card (Hong Kong), Changan Tong, Wuhan City Smart Card, Lingnan Pass, T-Union (e-purse &amp; e-cash), and City Union interoperable cards.</string>
     <string name="about_supported_intl_title">International Transit (Experimental)</string>
-    <string name="about_supported_intl_summary">More than 100 cards in Japan, South Korea, Singapore, Europe, the Americas, Australia and more</string>
-    <string name="about_supported_intl_detail">Most are verified against test dumps and not yet tested with physical cards. Cards marked “needs key” are MIFARE Classic cards that can only be read with keys you import yourself.</string>
-    <string name="about_supported_needs_key">needs key</string>
+    <string name="about_supported_intl_summary">More than 60 cards in Japan, South Korea, Singapore, Europe, the Americas, Australia and more</string>
+    <string name="about_supported_intl_detail">Most are verified against test dumps and not yet tested with physical cards.</string>
     <string name="about_supported_bank_title">Bank Cards (QuickPass)</string>
     <string name="about_supported_bank_summary">China UnionPay Debit, Credit, and Quasi-credit offline e-cash</string>
     <string name="about_supported_passport_title">Electronic Passports (e-MRTD)</string>

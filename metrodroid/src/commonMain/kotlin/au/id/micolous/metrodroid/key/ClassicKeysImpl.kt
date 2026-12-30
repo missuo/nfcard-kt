@@ -102,8 +102,6 @@ abstract class ClassicKeysImpl : ClassicKeys {
          * If you are unable to identify a card by some data on it (such as a "magic string"), then
          * you should use [au.id.micolous.metrodroid.util.HashUtils.checkKeyHash], and include a hashed version of the key in
          * Metrodroid.
-         *
-         * See [au.id.micolous.metrodroid.transit.smartrider.SmartRiderTransitData.detectKeyType] for an example of how to do this.
          */
         private val WELL_KNOWN_KEYS = listOf(
                 wellKnown("ffffffffffff", "well-known-ff"),

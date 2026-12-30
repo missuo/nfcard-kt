@@ -127,20 +127,6 @@ gironde/license.txt
 ---------------------------------------------------------------------
 
 ========================================================================
-lax_tap/NOTICE
-========================================================================
-
-The LAX TAP stop database used in this software contains information derived from GTFS feeds by Los Angeles County transit operators, including:
-
-   - Los Angeles County Metropolitan Transportation Authority (Metro)
-
-You may obtain a copy of the raw data and its license at:
-
-   https://gitlab.com/LACMTA/gtfs_rail
-
-Stop mapping information is available in Metrodroid's source repository.
-
-========================================================================
 lisboa_viva/license-prefix.txt
 ========================================================================
 
@@ -258,40 +244,3 @@ along with Cardpeek.  If not, see <http://www.gnu.org/licenses/>.
 
 This file is based on c376n2.lua, which was authored and contributed to
 cardpeek by Anthony Berkow (C) 2013
-
-========================================================================
-seq_go/NOTICE
-========================================================================
-
-The SEQ Go Card stop database used in this software contains information derived from Translink's GTFS feed, made available under the Creative Commons Attribution 3.0 Australia license by the Queensland Department of Transport and Main Roads.
-
-You may obtain a copy of the raw data and its license at:
-
-   https://data.qld.gov.au/dataset/general-transit-feed-specification-gtfs-seq
-
-Stop mapping information is available in Metrodroid's source repository.
-
-========================================================================
-smartrider/NOTICE
-========================================================================
-
-The SmartRider stop database used in this software contains information derived from Transperth's GTFS feed, provided by the Public Transport Authority of Western Australia.
-
-You may obtain a copy of the raw GTFS data free of charge, and its full license at:
-
-   https://www.transperth.wa.gov.au/About/Spatial-Data-Access
-
-SmartRider stop mapping information is available in Metrodroid's source repository, and was contributed by jakcron.
-
-========================================================================
-tfi_leap/NOTICE
-========================================================================
-
-The Leap stop database used in this software contains information derived from Transport for Ireland GTFS feed, made available under the Creative Commons Attribution 4.0 International license by Transport for Ireland.
-
-You may obtain a copy of the raw data and its license at:
-
-   https://data.gov.ie/pages/opendatalicence
-   https://www.transportforireland.ie/transitData/PT_Data.html
-
-Stop mapping information is available in Metrodroid's source repository.

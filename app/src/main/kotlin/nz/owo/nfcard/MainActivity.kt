@@ -435,9 +435,8 @@ class MainActivity : ComponentActivity() {
 
         // Normal card reading
         isReading = true
-        val keys = (application as NFCardApp).cardKeys.retriever
         lifecycleScope.launch {
-            var result = CardReader.readCard(tag, keys) { cardProgress = it }
+            var result = CardReader.readCard(tag) { cardProgress = it }
             cardProgress = null
             // A phone may show a bank card first, although a transit card is also in its wallet
             val isBankCard = result.getApplications().any { it.hasProperty(Spec.PROP.PRIVATE) }
@@ -447,7 +446,7 @@ class MainActivity : ComponentActivity() {
                 if (!justSearched) {
                     try {
                         nfcManager.findFelica()?.let { found ->
-                            val felica = CardReader.readCard(found, keys)
+                            val felica = CardReader.readCard(found)
                             if (!felica.isUnknownCard || result.isUnknownCard) result = felica
                         }
                     } finally {
