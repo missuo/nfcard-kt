@@ -10,6 +10,7 @@ package nz.owo.nfcard.nfc.reader.transit
 import nz.owo.nfcard.spec.Spec
 import java.io.IOException
 import java.time.LocalDateTime
+import java.util.Locale
 
 /** Unencrypted reads from the FeliCa system that was polled last. */
 interface FelicaLink {
@@ -50,13 +51,28 @@ object JapanIC {
         Spec.APP.HAYAKAKEN to listOf(0x2448, 0x2488, 0x24C8),
     )
 
-    private const val CONSOLE_GATE = 0x16
+    private val GATE_CONSOLES = setOf(0x16, 0x17, 0x1A)
 
     private const val CONSOLE_BUS = 0x05
-    private const val PROCESS_CHARGE = 0x02
-    private const val PROCESS_SALE = 0x46
+    private const val PROCESS_EXIT_AUTO_CHARGE = 0x15
+    private const val PROCESS_REGISTER_DEPOSIT = 0x49
     private val PRODUCT_SALE_CONSOLES = setOf(0xC7, 0xC8, 0xCA)
-    private val TICKET_MACHINE_CONSOLES = setOf(0x03, 0x07, 0x08, 0x12, 0x13, 0x14, 0x15)
+    private val SINGLE_STATION_CONSOLES = setOf(
+        0x03, 0x07, 0x08, 0x09, 0x12, 0x13, 0x14, 0x15, 0x19, 0x1B, 0x1F, 0x21, 0x46, 0x48,
+    )
+    private val BUS_PROCESSES = setOf(0x0D, 0x0F, 0x1F, 0x23)
+    // Two-source verified 16-bit vehicle-terminal operator codes (bytes 6-7) that are not buses
+    private val TRAM_OPERATORS = setOf(
+        0x05D1, // Hiroden Streetcar (Hiroden Bus is 0x0F14)
+        0x05E1, // Okayama Electric Tramway (Okayama Bus is 0x0F0F)
+        0x0C85, // Tokyu Setagaya Line (Tokyu Bus is 0x0C4B)
+    )
+    private val FERRY_OPERATORS = setOf(
+        0x0FC8, // Miyajima Matsudai Kisen
+        0x0FC9, // Setonaikai Kisen
+        0x0FCB, // JR West Miyajima Ferry
+    )
+    private const val ROPEWAY_OPERATOR = 0x0FCA // Miyajima Ropeway
     private val TOPUP_PROCESSES = setOf(0x02, 0x07, 0x14, 0x15, 0x17, 0x1F, 0x48, 0x49)
     private val PURCHASE_PROCESSES = setOf(0x46, 0x4A, 0x4B)
 
@@ -108,7 +124,7 @@ object JapanIC {
 
         return logs.mapIndexed { i, log ->
             val record = records[i]
-            if (record.u8(0) != CONSOLE_GATE || log.time == null) return@mapIndexed log
+            if (record.u8(0) !in GATE_CONSOLES || log.time == null || log.hasTime) return@mapIndexed log
             val exit = log.change?.let { takeTime(false, record, 8, -it) }
             val entry = takeTime(true, record, 6, null)
             val (hour, minute) = exit ?: entry ?: return@mapIndexed log
@@ -121,39 +137,62 @@ object JapanIC {
     private fun parse(record: ByteArray, balanceBefore: Long?, stationName: (Int) -> String?): TransitLog {
         val console = record.u8(0)
         val process = record.u8(1) and 0x7F
-        val isProductSale = console in PRODUCT_SALE_CONSOLES || process == PROCESS_SALE
+        val isPosTransaction = console in PRODUCT_SALE_CONSOLES ||
+            process in PURCHASE_PROCESSES ||
+            process == PROCESS_REGISTER_DEPOSIT
+        val isBus = console == CONSOLE_BUS || process in BUS_PROCESSES
         val kind = when {
             process in TOPUP_PROCESSES -> LogKind.TOPUP
-            isProductSale || process in PURCHASE_PROCESSES -> LogKind.PURCHASE
+            isPosTransaction -> LogKind.PURCHASE
             else -> LogKind.TRIP
         }
 
         val date = record.uintBE(4, 2).toInt()
-        // Product sales store the time where trips store the entry station
-        val time = if (isProductSale) record.uintBE(6, 2).toInt() else 0
+        val year = 2000 + (date shr 9)
+        val month = (date shr 5) and 0x0F
+        val day = date and 0x1F
+        // Product sales and register deposits store the time where trips store the entry station
+        val saleTime = if (isPosTransaction) {
+            val rawTime = record.uintBE(6, 2).toInt()
+            dateTimeOrNull(year, month, day, rawTime shr 11, (rawTime shr 5) and 0x3F)
+        } else {
+            null
+        }
         val balance = record.uintLE(0x0A, 2)
         return TransitLog(
-            time = dateTimeOrNull(
-                2000 + (date shr 9), (date shr 5) and 0x0F, date and 0x1F, time shr 11, (time shr 5) and 0x3F,
-            ),
+            time = saleTime ?: dateTimeOrNull(year, month, day),
             kind = kind,
             change = balanceBefore?.let { balance - it },
             balanceAfter = balance,
             detail = when {
-                isProductSale -> ""
-                console == CONSOLE_BUS -> "BUS"
+                isPosTransaction -> ""
+                isBus -> vehicleDetail(record)
                 // Phones and some machines store other data here, so show a top-up station only if it is known
-                process == PROCESS_CHARGE -> stationName(record.stationCode(6, 6)).orEmpty()
+                process in TOPUP_PROCESSES -> when {
+                    record.uintBE(6, 2) != 0L -> stationName(record.stationCode(6, 6)).orEmpty()
+                    process == PROCESS_EXIT_AUTO_CHARGE && record.uintBE(8, 2) != 0L ->
+                        stationName(record.stationCode(8, 4)).orEmpty()
+                    else -> ""
+                }
                 else -> listOf(6 to 6, 8 to 4)
-                    .take(if (console in TICKET_MACHINE_CONSOLES) 1 else 2)
+                    .take(if (console in SINGLE_STATION_CONSOLES) 1 else 2)
                     .filter { (offset, _) -> record.uintBE(offset, 2) != 0L }
                     .map { (offset, shift) ->
-                        stationName(record.stationCode(offset, shift)) ?: record.hex(offset, 2)
+                        val code = record.stationCode(offset, shift)
+                        stationName(code) ?: "%06X".format(Locale.ROOT, code)
                     }
                     .joinToString(ROUTE_ARROW)
             },
-            hasTime = isProductSale,
+            hasTime = saleTime != null,
         )
+    }
+
+    /** Classifies vehicle-mounted terminal records (console 0x05) using the 16-bit operator code in bytes 6-7. */
+    private fun vehicleDetail(record: ByteArray): String = when (record.uintBE(6, 2).toInt()) {
+        in TRAM_OPERATORS -> "TRAM"
+        in FERRY_OPERATORS -> "FERRY"
+        ROPEWAY_OPERATOR -> "ROPEWAY"
+        else -> "BUS"
     }
 
     /** Joins the area, stored as two bits of the last byte, with the line and station codes. */
