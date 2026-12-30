@@ -15,6 +15,20 @@ NFCard reads transit cards, prepaid cards, bank cards and electronic passports w
 
 If you have a 🧪 card, please [open an issue](https://github.com/missuo/nfcard-kt/issues) and say whether it works.
 
+Cards that need keys from the operator or the user are not supported and not listed.
+
+### Card Types
+
+| Type | NFC technology | Used by |
+|---|---|---|
+| ISO 7816 | NFC-A or NFC-B (ISO 14443-4) | Most cards in China and South Korea, Calypso cards, bank cards, passports |
+| CEPAS | NFC-A or NFC-B (ISO 14443-4) | Singapore |
+| FeliCa | NFC-F | Japan, Octopus, older Shenzhen Tong, Jakarta |
+| MIFARE DESFire, MIFARE Plus | NFC-A (ISO 14443-4) | Many cards in Europe, North America, Australia and the Middle East |
+| MIFARE Classic | NFC-A | A few cards. Not every phone can read this type |
+| MIFARE Ultralight | NFC-A | Single-use tickets, Amiibo |
+| NFC-V | ISO 15693 | NDEF tags |
+
 ### Mainland China and Hong Kong
 
 | Card | Type | What is read | Status |
@@ -45,12 +59,12 @@ If you have a 🧪 card, please [open an issue](https://github.com/missuo/nfcard
 
 | Card | Type | What is read | Status |
 |---|---|---|---|
-| T-money | ISO 7816 | Balance, validity, records | ✅ |
-| Cashbee | ISO 7816 | Balance, validity, records | 🧪 |
-| MOIBA | ISO 7816 | Balance, validity, records | 🧪 |
-| EB Card | ISO 7816 | Balance, validity, records | 🧪 |
-| K-Cash | ISO 7816 | Balance, validity, records | 🧪 |
-| Hyundai Card (transit purse) | ISO 7816 | Balance, validity, records | 🧪 |
+| T-money | ISO 7816 (KS X 6924) | Balance, validity, records | ✅ |
+| Cashbee | ISO 7816 (KS X 6924) | Balance, validity, records | 🧪 |
+| MOIBA | ISO 7816 (KS X 6924) | Balance, validity, records | 🧪 |
+| EB Card | ISO 7816 (KS X 6924) | Balance, validity, records | 🧪 |
+| K-Cash | ISO 7816 (KS X 6924) | Balance, validity, records | 🧪 |
+| Hyundai Card (transit purse) | ISO 7816 (KS X 6924) | Balance, validity, records | 🧪 |
 
 ### Singapore
 
@@ -64,36 +78,82 @@ These cards are read with code from [Metrodroid](https://github.com/metrodroid/m
 
 What is read depends on the card: usually the balance, tickets and recent trips, with station names where Metrodroid has them. *Number only* means that everything else on the card is locked.
 
-| Country or region | Cards |
-|---|---|
-| Australia | Opal (Sydney), metroCARD (Adelaide, no balance), Myki (Victoria, *number only*) |
-| New Zealand | Snapper (Wellington), BUSIT (Waikato), SmartRide (Rotorua), AT HOP (Auckland, *number only*) |
-| United States | Clipper (San Francisco), ORCA (Seattle), Ventra single-ride tickets (Chicago), HOLO (Oʻahu, *number only*), Hop Fastpass (Portland, *number only*), SunRail SunCard (Orlando, *number only*) |
-| Canada | Compass single-ride tickets (Vancouver), Opus (Québec), PRESTO (Ontario, *number only*) |
-| France | Navigo (Paris), Envibus (Sophia Antipolis), KorriGo (Brittany), OùRA (Grenoble), Pass Pass (Hauts-de-France), Pastel (Toulouse), TaM (Montpellier), TransGironde, Selecta vending machines |
-| Belgium, Netherlands | Mobib (Brussels), OV-chipkaart single-use |
-| Germany, Switzerland | Intercard, MagnaCarta, TPF card (Fribourg, *number only*) |
-| Italy, Portugal | Venezia Unica (Venice), Carta Mobile (Pisa), Lisboa Viva (Lisbon) |
-| Finland, Estonia | HSL (Helsinki), Tampere Travelcard, Waltti, Tartu Bus (*number only*) |
-| Ukraine | Kyiv digital (*number only*) |
-| Russia | Troika paper tickets (Moscow) |
-| Türkiye, Israel | IstanbulKart (*number only*), Rav-Kav |
-| United Arab Emirates | Hafilat (Abu Dhabi, no balance), Nol (Dubai, *number only*) |
-| Indonesia | Kartu Multi Trip, newer FeliCa cards (Jakarta), Jelajah MRT card (Jakarta) |
-| Not transit | NDEF tags, Amiibo, Cifial hotel keys |
+| Country or region | Card | Type | Notes |
+|---|---|---|---|
+| Australia | Opal, Sydney | MIFARE DESFire | |
+| | metroCARD, Adelaide | MIFARE DESFire | No balance |
+| | Myki, Victoria | MIFARE DESFire | Number only |
+| New Zealand | Snapper, Wellington | ISO 7816 (KS X 6924) | |
+| | BUSIT, Waikato | MIFARE Classic | |
+| | SmartRide, Rotorua | MIFARE Classic | |
+| | AT HOP, Auckland | MIFARE DESFire | Number only |
+| United States | Clipper, San Francisco | MIFARE DESFire | |
+| | Clipper single-ride tickets | MIFARE Ultralight | |
+| | ORCA, Seattle | MIFARE DESFire | |
+| | Ventra single-ride tickets, Chicago | MIFARE Ultralight | |
+| | HOLO, Oʻahu | MIFARE DESFire | Number only |
+| | Hop Fastpass, Portland | MIFARE DESFire | Number only |
+| | SunRail SunCard, Orlando | MIFARE Classic | Number only |
+| Canada | Compass single-ride tickets, Vancouver | MIFARE Ultralight | |
+| | Opus, Québec | ISO 7816 (Calypso) | |
+| | PRESTO, Ontario | MIFARE DESFire | Number only |
+| France | Navigo, Paris | ISO 7816 (Calypso) | |
+| | Envibus, Sophia Antipolis | ISO 7816 (Calypso) | |
+| | KorriGo, Brittany | ISO 7816 (Calypso) | |
+| | OùRA, Grenoble | ISO 7816 (Calypso) | |
+| | Pass Pass, Hauts-de-France | ISO 7816 (Calypso) | |
+| | Pastel, Toulouse | ISO 7816 (Calypso) | |
+| | TaM, Montpellier | ISO 7816 (Calypso) | |
+| | TransGironde, Gironde | ISO 7816 (Calypso) | |
+| | Selecta vending machines | MIFARE Classic | |
+| Belgium | Mobib, Brussels | ISO 7816 (Calypso) | |
+| Netherlands | OV-chipkaart, single-use | MIFARE Ultralight | |
+| Germany, Switzerland | Intercard | MIFARE DESFire | |
+| | MagnaCarta | MIFARE DESFire | |
+| | TPF card, Fribourg | MIFARE DESFire | Number only |
+| Italy | Venezia Unica, Venice | ISO 7816 (Calypso) | |
+| | Venice single-use tickets | MIFARE Ultralight | |
+| | Carta Mobile, Pisa | ISO 7816 (Calypso) | |
+| | Pisa single-use tickets | MIFARE Ultralight | |
+| Portugal | Lisboa Viva, Lisbon | ISO 7816 (Calypso) | |
+| Finland | HSL, Helsinki | MIFARE DESFire | |
+| | HSL single-use tickets | MIFARE Ultralight | |
+| | Waltti | MIFARE DESFire | |
+| | Tampere Travelcard | MIFARE DESFire | |
+| | Tampere single-use tickets | MIFARE Ultralight | |
+| Norway | Ruter Travelcard, Oslo | MIFARE DESFire | Number and expiry date only |
+| | t:card, Trondheim | MIFARE DESFire | Number and expiry date only |
+| | Tromskortet, Troms | MIFARE DESFire | Number and expiry date only |
+| Sweden | Norrbotten Bus Pass | MIFARE DESFire | Number and expiry date only |
+| | LLT Bus Pass, Luleå | MIFARE DESFire | Number and expiry date only |
+| Estonia | Tartu Bus | MIFARE Classic | Number only |
+| Ukraine | Kyiv digital | MIFARE Plus | Number only |
+| Russia | Troika paper tickets, Moscow | MIFARE Ultralight | |
+| Türkiye | IstanbulKart, Istanbul | MIFARE DESFire | Number only |
+| Israel | Rav-Kav | ISO 7816 (Calypso) | |
+| United Arab Emirates | Hafilat, Abu Dhabi | MIFARE DESFire | No balance |
+| | Nol, Dubai | MIFARE DESFire | Number only |
+| Indonesia | Kartu Multi Trip, newer cards, Jakarta | FeliCa | |
+| | Jelajah MRT card, Jakarta | FeliCa | |
+| Singapore | MRT single-use tickets | MIFARE Ultralight | Number only |
+| Several countries | Other Nextfare cards | MIFARE DESFire | Number only |
+| | Other Nextfare tickets | MIFARE Ultralight | |
+| Not transit | NDEF tags | FeliCa, MIFARE Classic, Plus and Ultralight, NFC-V (ISO 15693) | Stored records |
+| | Amiibo | MIFARE Ultralight | Figure |
+| | Cifial hotel keys | MIFARE Classic | Room number, check-in and check-out |
 
 ### Bank Cards
 
 | Card | Type | What is read | Status |
 |---|---|---|---|
-| UnionPay QuickPass debit (银联闪付借记卡) | PBOC | E-cash balance and transactions | ✅ |
-| UnionPay QuickPass credit (银联闪付信用卡) | PBOC | E-cash balance and transactions | ✅ |
-| UnionPay QuickPass quasi-credit (银联闪付准贷记卡) | PBOC | E-cash balance and transactions | ✅ |
-| Other contactless cards, such as Visa and Mastercard | EMV | Last 4 digits, expiry date, stored transactions | 🧪 |
+| UnionPay QuickPass debit (银联闪付借记卡) | ISO 7816 (PBOC) | E-cash balance and transactions | ✅ |
+| UnionPay QuickPass credit (银联闪付信用卡) | ISO 7816 (PBOC) | E-cash balance and transactions | ✅ |
+| UnionPay QuickPass quasi-credit (银联闪付准贷记卡) | ISO 7816 (PBOC) | E-cash balance and transactions | ✅ |
+| Other contactless cards, such as Visa and Mastercard | ISO 7816 (EMV) | Last 4 digits, expiry date, stored transactions | 🧪 |
 
 ### Electronic Passports
 
-Passports that follow ICAO Doc 9303, unlocked with BAC or PACE. NFCard needs the passport number, date of birth and expiry date; type them in or scan them with the camera.
+**Type:** ISO 7816 (ICAO Doc 9303). Unlocked with BAC or PACE. NFCard needs the passport number, date of birth and expiry date; type them in or scan them with the camera.
 
 | Data | Source |
 |---|---|
@@ -109,7 +169,7 @@ Passports that follow ICAO Doc 9303, unlocked with BAC or PACE. NFCard needs the
 
 - Cards that are fully locked, such as current Oyster cards, cannot be read by any app without the operator's keys.
 - Japanese station names come from a built-in table. Unlisted stations are shown as the code stored on the card.
-- To read a card in a phone, open it in the wallet app first and hold the phones together for a few seconds.
+- To read a card in a phone, open it in the wallet app first and hold the phones together until the result appears. The vibration only means that a card was found.
 - The card's own balance is shown. It can differ from an account kept online.
 
 ## Features
@@ -128,7 +188,7 @@ Get the latest version from [Releases](https://github.com/missuo/nfcard-kt/relea
 - `-unsigned.apk` is smaller, but Android will not install it until you sign it with your own key:
 
 ```bash
-apksigner sign --ks your-key.jks NFCard-v1.2.2-unsigned.apk
+apksigner sign --ks your-key.jks NFCard-v1.2.3-unsigned.apk
 ```
 
 ## Motivation
