@@ -9,6 +9,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
+import java.io.IOException
 import java.time.LocalDate
 import java.time.LocalDateTime
 
@@ -32,6 +33,24 @@ class TransitReadersTest {
         JapanIC.read(
             FakeFelica(mapOf(0x008B to listOf(hexBytes(balance)), 0x090F to history.map(::hexBytes)) + extra),
         ) { stations[it]?.first }!!
+
+    @Test
+    fun keepsWhatWasReadBeforeTheCardWasTakenAway() {
+        val record = hexBytes("160100003A21010B0103E8030000" + "0100")
+        val link = object : FelicaLink {
+            override val idm = "0101010101010101"
+            override fun readBlock(service: Int, block: Int): ByteArray? = when {
+                service == 0x008B -> ByteArray(16).also { it[0x0B] = 0x64 }
+                service == 0x090F && block == 0 -> record
+                else -> throw IOException("Tag was lost")
+            }
+            override fun existingServices(services: List<Int>) = setOf(0x1808)
+        }
+        val card = JapanIC.read(link)!!
+        assertEquals(Spec.APP.SUICA, card.app)
+        assertEquals(100L, card.balance)
+        assertEquals(1, card.logs.size)
+    }
 
     @Test
     fun suica() {

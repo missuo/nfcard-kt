@@ -26,7 +26,13 @@ interface FelicaLink {
 }
 
 private fun FelicaLink.readBlocks(service: Int, count: Int): List<ByteArray> =
-    (0 until count).asSequence().map { readBlock(service, it) }.takeWhile { it != null }.filterNotNull().toList()
+    buildList {
+        try {
+            for (block in 0 until count) add(readBlock(service, block) ?: break)
+        } catch (_: IOException) {
+            // Taken away too early: show what was read
+        }
+    }
 
 /** Suica, PASMO, ICOCA and the other compatible cards (system 0x0003). */
 object JapanIC {
@@ -80,6 +86,8 @@ object JapanIC {
     @Throws(IOException::class)
     fun read(link: FelicaLink, stationName: (Int) -> String? = { null }): TransitCard? {
         val balance = link.readBlock(BALANCE, 0)?.uintLE(0x0B, 2) ?: return null
+        // Before the history, which takes longest
+        val issuer = findIssuer(link)
 
         // Unused slots have a zero date field but are not always blank
         val records = link.readBlocks(HISTORY, HISTORY_BLOCKS).filter { it.uintBE(4, 2) != 0L }
@@ -88,7 +96,7 @@ object JapanIC {
             parse(record, records.getOrNull(i + 1)?.uintLE(0x0A, 2), stationName)
         }
         val timed = addGateTimes(records, logs, link.readBlocks(GATE_LOG, GATE_LOG_BLOCKS))
-        return TransitCard(findIssuer(link), Spec.CUR.JPY, link.idm, balance, logs = timed)
+        return TransitCard(issuer, Spec.CUR.JPY, link.idm, balance, logs = timed)
     }
 
     private fun findIssuer(link: FelicaLink): Spec.APP {
