@@ -224,8 +224,8 @@
     <string name="about_supported_intl_title">International Transit (Experimental)</string>
     <string name="about_supported_intl_summary">More than 60 cards in Japan, South Korea, Singapore, Europe, the Americas, Australia and more</string>
     <string name="about_supported_intl_detail">Most are verified against test dumps and not yet tested with physical cards.</string>
-    <string name="about_supported_bank_title">Bank Cards (QuickPass)</string>
-    <string name="about_supported_bank_summary">China UnionPay Debit, Credit, and Quasi-credit offline e-cash</string>
+    <string name="about_supported_bank_title">Bank Cards</string>
+    <string name="about_supported_bank_summary">UnionPay QuickPass e-cash; last digits and expiry date of Visa and Mastercard</string>
     <string name="about_supported_passport_title">Electronic Passports (e-MRTD)</string>
     <string name="about_supported_passport_summary">BAC/PACE authentication, MRZ camera OCR, face photo, and offline weak-certificate check</string>
     <string name="about_section_privacy">Privacy &amp; Storage</string>

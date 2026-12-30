@@ -150,7 +150,9 @@ What is read depends on the card: usually the balance, tickets and recent trips,
 | UnionPay QuickPass debit (银联闪付借记卡) | ISO 7816 (PBOC) | E-cash balance and transactions | ✅ |
 | UnionPay QuickPass credit (银联闪付信用卡) | ISO 7816 (PBOC) | E-cash balance and transactions | ✅ |
 | UnionPay QuickPass quasi-credit (银联闪付准贷记卡) | ISO 7816 (PBOC) | E-cash balance and transactions | ✅ |
-| Other contactless cards, such as Visa and Mastercard | ISO 7816 (EMV) | Last 4 digits, expiry date, stored transactions | 🧪 |
+| Visa | ISO 7816 (EMV) | Last 4 digits, expiry date, transaction count, stored transactions if any | 🧪 |
+| Mastercard, Maestro | ISO 7816 (EMV) | Last 4 digits, expiry date, transaction count, stored transactions if any | 🧪 |
+| Other contactless cards | ISO 7816 (EMV) | Last 4 digits, expiry date, stored transactions | 🧪 |
 
 ### Electronic Passports
 
@@ -171,6 +173,7 @@ What is read depends on the card: usually the balance, tickets and recent trips,
 - Cards that are fully locked, such as current Oyster cards, cannot be read by any app without the operator's keys.
 - Japanese station names come from a built-in table. Unlisted stations are shown as the code stored on the card.
 - To read a card in a phone, open it in the wallet app first and hold the phones together until the result appears. The vibration only means that a card was found.
+- Visa and Mastercard cards do not store the account balance. In a phone, the digits are those of a virtual card number.
 - The card's own balance is shown. It can differ from an account kept online.
 
 ## Features

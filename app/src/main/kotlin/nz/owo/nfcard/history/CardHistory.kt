@@ -149,8 +149,9 @@ class CardHistoryManager(context: Context) {
     @Volatile
     private var migrated = false
 
-    fun save(card: Card) {
+    fun save(read: Card) {
         migrateLegacyIfNeeded()
+        val card = read.withoutPrivate()
         val apps = card.getApplications()
         if (apps.isEmpty()) return
 
@@ -159,7 +160,6 @@ class CardHistoryManager(context: Context) {
 
         // Skip bank cards from history for privacy
         if (id == Spec.APP.DEBIT || id == Spec.APP.CREDIT || id == Spec.APP.QCREDIT) return
-        if (app.hasProperty(Spec.PROP.PRIVATE)) return
 
         val cardType = id?.toString().orEmpty()
         val serial = app.getStringProperty(Spec.PROP.SERIAL)

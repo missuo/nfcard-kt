@@ -63,6 +63,8 @@ data class TransitCard(
     val hasBalance: Boolean = true,
     /** True to keep the card out of the history. */
     val isPrivate: Boolean = false,
+    /** How many transactions the card has counted. */
+    val count: Int? = null,
 ) {
     fun toApplication() = Application().apply {
         setProperty(Spec.PROP.ID, app)
@@ -71,6 +73,7 @@ data class TransitCard(
             setProperty(Spec.PROP.BALANCE, balance?.let { currency.toMajor(it).toFloat() } ?: Float.NaN)
         }
         if (details.isNotEmpty()) setProperty(Spec.PROP.DETAILS, details)
+        if (count != null) setProperty(Spec.PROP.COUNT, count)
         if (isPrivate) setProperty(Spec.PROP.PRIVATE, true)
         if (serial.isNotEmpty()) setProperty(Spec.PROP.SERIAL, serial)
         validity()?.let { setProperty(Spec.PROP.DATE, it) }

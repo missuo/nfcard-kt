@@ -202,8 +202,8 @@
     <string name="about_supported_intl_title">海外交通与储值卡（实验性）</string>
     <string name="about_supported_intl_summary">日本、韩国、新加坡、欧洲、美洲、澳大利亚等地的 60 多种卡</string>
     <string name="about_supported_intl_detail">大多数只用测试数据验证过，还没有用实体卡测试。</string>
-    <string name="about_supported_bank_title">银行卡（银联闪付）</string>
-    <string name="about_supported_bank_summary">中国银联借记卡、信用卡、准贷记卡脱机电子现金</string>
+    <string name="about_supported_bank_title">银行卡</string>
+    <string name="about_supported_bank_summary">银联闪付电子现金；Visa 和 Mastercard 的卡号末四位与有效期</string>
     <string name="about_supported_passport_title">电子护照（e-MRTD）</string>
     <string name="about_supported_passport_summary">支持 BAC / PACE 认证、相机扫描 MRZ、照片读取及离线弱证书检测</string>
     <string name="about_section_privacy">隐私与存储</string>

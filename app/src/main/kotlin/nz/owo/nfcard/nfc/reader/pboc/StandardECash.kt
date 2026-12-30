@@ -3,6 +3,7 @@ package nz.owo.nfcard.nfc.reader.pboc
 import nz.owo.nfcard.nfc.Util
 import nz.owo.nfcard.nfc.bean.Application
 import nz.owo.nfcard.nfc.bean.Card
+import nz.owo.nfcard.nfc.reader.transit.EmvReader
 import nz.owo.nfcard.nfc.tech.Iso7816
 import nz.owo.nfcard.spec.Spec
 import java.io.IOException
@@ -44,6 +45,11 @@ class StandardECash : StandardPboc() {
         val aids = getApplicationIds(tag)
 
         for (aid in aids) {
+            if (EmvReader.schemeOf(aid.getBytes()) != null) {
+                card.addApplication(EmvReader(tag::transceive).read(aid.getBytes())?.toApplication())
+                continue
+            }
+
             val rsp = tag.selectByName(*aid.getBytes())
             if (!rsp.isOkey()) continue
 

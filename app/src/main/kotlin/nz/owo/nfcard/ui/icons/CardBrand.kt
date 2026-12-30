@@ -34,6 +34,8 @@ enum class CardBrand(
     T_UNION("交通\n联合", Color(0xFF1B4F9C), "t-union", "交通联合", "交通聯合", logo = R.drawable.logo_tunion),
     CITY_UNION("城市\n一卡通", Color(0xFF00857C), "city union", "城市一卡通", logo = R.drawable.card_city_union),
     UNIONPAY("银联", Color(0xFF00447C), "quickpass", "闪付", "閃付", logo = R.drawable.logo_unionpay),
+    VISA("VISA", Color(0xFF1434CB), "visa", logo = R.drawable.logo_visa),
+    MASTERCARD("Master\ncard", Color(0xFF1C1C1C), "mastercard", logo = R.drawable.logo_mastercard),
 
     SUICA("Suica", Color(0xFF17A34A), "suica", logo = R.drawable.logo_suica),
     PASMO("PASMO", Color(0xFFE4007F), "pasmo", logo = R.drawable.logo_pasmo),

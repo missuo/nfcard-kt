@@ -28,6 +28,14 @@ class Card : Application() {
         }
     }
 
+    /** The card without what must stay out of the history, such as the bank card in a transit card. */
+    fun withoutPrivate(): Card {
+        val copy = Card()
+        getProperty(Spec.PROP.ID)?.let { copy.setProperty(Spec.PROP.ID, it) }
+        getApplications().filterNot { it.hasProperty(Spec.PROP.PRIVATE) }.forEach(copy::addApplication)
+        return copy
+    }
+
     fun toPlainText(): String = CardFormatter.formatCardInfo(this)
 
     companion object {

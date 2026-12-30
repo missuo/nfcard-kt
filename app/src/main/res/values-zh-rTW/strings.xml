@@ -202,8 +202,8 @@
     <string name="about_supported_intl_title">海外交通與儲值卡（實驗性）</string>
     <string name="about_supported_intl_summary">日本、韓國、新加坡、歐洲、美洲、澳洲等地的 60 多種卡片</string>
     <string name="about_supported_intl_detail">大多數只用測試資料驗證過，尚未以實體卡測試。</string>
-    <string name="about_supported_bank_title">銀行卡（銀聯閃付）</string>
-    <string name="about_supported_bank_summary">中國銀聯儲蓄卡、信用卡、准貸記卡離線電子現金</string>
+    <string name="about_supported_bank_title">銀行卡</string>
+    <string name="about_supported_bank_summary">銀聯閃付電子現金；Visa 和 Mastercard 的卡號末四碼與有效期</string>
     <string name="about_supported_passport_title">電子護照（e-MRTD）</string>
     <string name="about_supported_passport_summary">支援 BAC / PACE 認證、相機掃描 MRZ、照片讀取及離線弱憑證檢測</string>
     <string name="about_section_privacy">隱私與儲存</string>
