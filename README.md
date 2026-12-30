@@ -34,7 +34,7 @@ Cards that need secret keys are not supported. They are [listed separately](#car
 | Card | Type | What is read | Status |
 |---|---|---|---|
 | Octopus (八达通), Hong Kong | FeliCa | Balance | ✅ |
-| Macau Pass (澳门通) | ISO 7816 | Balance, validity, transactions | 🧪 |
+| Macau Pass (澳门通) | ISO 7816 | Balance, validity, transactions | ✅ |
 | Shenzhen Tong (深圳通) | ISO 7816 | Balance, validity, transactions | ✅ |
 | Shenzhen Tong (深圳通), older version | FeliCa | Balance | ✅ |
 | Shanghai Card (上海公交卡) | ISO 7816 | Balance, validity, transactions | ✅ |
@@ -150,8 +150,9 @@ What is read depends on the card: usually the balance, tickets and recent trips,
 | UnionPay QuickPass debit (银联闪付借记卡) | ISO 7816 (PBOC) | E-cash balance and transactions | ✅ |
 | UnionPay QuickPass credit (银联闪付信用卡) | ISO 7816 (PBOC) | E-cash balance and transactions | ✅ |
 | UnionPay QuickPass quasi-credit (银联闪付准贷记卡) | ISO 7816 (PBOC) | E-cash balance and transactions | ✅ |
-| Visa | ISO 7816 (EMV) | Last 4 digits, expiry date, transaction count, stored transactions if any | 🧪 |
-| Mastercard, Maestro | ISO 7816 (EMV) | Last 4 digits, expiry date, transaction count, stored transactions if any | 🧪 |
+| Visa | ISO 7816 (EMV) | Last 4 digits, expiry date, transaction count, stored transactions if any | ✅ |
+| Mastercard | ISO 7816 (EMV) | Last 4 digits, expiry date, transaction count, stored transactions if any | ✅ |
+| Maestro | ISO 7816 (EMV) | Last 4 digits, expiry date, transaction count, stored transactions if any | 🧪 |
 | Other contactless cards | ISO 7816 (EMV) | Last 4 digits, expiry date, stored transactions | 🧪 |
 
 ### Electronic Passports
