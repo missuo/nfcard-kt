@@ -150,7 +150,7 @@ object PassportReader {
 
                 // Resolve dates
                 val dateOfBirth = resolveDateOfBirth(dg11File, mrzInfo.dateOfBirth ?: "")
-                val dateOfExpiry = formatDate(mrzInfo.dateOfExpiry ?: "", isBirthDate = false)
+                val dateOfExpiry = MrzDates.withDashes(MrzDates.expiry(mrzInfo.dateOfExpiry ?: ""))
 
                 PassportData(
                     documentType = mrzInfo.documentCode?.trim() ?: "",
@@ -288,7 +288,7 @@ object PassportReader {
 
     /**
      * Resolve date of birth using DG11 (authoritative YYYYMMDD) if available,
-     * otherwise fall back to DG1 MRZ (YYMMDD) with sliding window heuristic.
+     * otherwise fall back to DG1 MRZ (YYMMDD) with the century worked out by [MrzDates].
      */
     private fun resolveDateOfBirth(dg11File: DG11File?, mrzDob: String): String {
         // DG11: full date of birth in YYYYMMDD format - authoritative source
@@ -303,32 +303,8 @@ object PassportReader {
             }
         }
 
-        // Fallback: DG1 MRZ with sliding window
-        Log.d(TAG, "DG11 not available, falling back to MRZ sliding window")
-        return formatDate(mrzDob, isBirthDate = true)
-    }
-
-    /**
-     * Convert YYMMDD to YYYY-MM-DD using sliding window.
-     * Birth dates: 20YY must not be in the future.
-     * Expiry dates: 20YY must be within 20 years of now.
-     */
-    private fun formatDate(yymmdd: String, isBirthDate: Boolean): String {
-        if (yymmdd.length != 6) return yymmdd
-        val yyStr = yymmdd.substring(0, 2)
-        val yy = yyStr.toIntOrNull() ?: return yymmdd
-        val mm = yymmdd.substring(2, 4)
-        val dd = yymmdd.substring(4, 6)
-        val currentYear = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR)
-        val currentYY = currentYear % 100
-        val prefix = if (isBirthDate) {
-            // Birth date must be in the past: if 20YY > current year, it's 19YY
-            if (yy <= currentYY) "20" else "19"
-        } else {
-            // Expiry date: 20YY unless absurdly far in the future (>20 years)
-            if (2000 + yy <= currentYear + 20) "20" else "19"
-        }
-        return "$prefix$yyStr-$mm-$dd"
+        Log.d(TAG, "DG11 not available, falling back to the MRZ")
+        return MrzDates.withDashes(MrzDates.birth(mrzDob))
     }
 
     // Format YYYYMMDD to YYYY-MM-DD

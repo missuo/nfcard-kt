@@ -103,6 +103,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import nz.owo.nfcard.R
+import nz.owo.nfcard.passport.MrzDates
 import nz.owo.nfcard.passport.CertificateCheck
 import nz.owo.nfcard.passport.CertificateIssue
 import nz.owo.nfcard.passport.MrzAnalyzer
@@ -250,8 +251,8 @@ private fun PassportInputForm(onStartScan: (String, String, String) -> Unit) {
                 MrzCameraPreview(
                     onMrzDetected = { mrz ->
                         docNumber = mrz.documentNumber
-                        birthDate = yymmddToYyyymmdd(mrz.dateOfBirth)
-                        expiryDate = yymmddToYyyymmdd(mrz.dateOfExpiry)
+                        birthDate = MrzDates.birth(mrz.dateOfBirth)
+                        expiryDate = MrzDates.expiry(mrz.dateOfExpiry)
                         showCamera = false
                     },
                     modifier = Modifier
@@ -1159,15 +1160,6 @@ private fun PassportError(
             }
         }
     }
-}
-
-// YYMMDD -> YYYYMMDD (for MRZ OCR auto-fill, always treat as recent dates)
-private fun yymmddToYyyymmdd(yymmdd: String): String {
-    if (yymmdd.length != 6) return yymmdd
-    val yy = yymmdd.substring(0, 2).toIntOrNull() ?: return yymmdd
-    val currentYY = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR) % 100
-    val prefix = if (yy <= currentYY) "20" else "19"
-    return "$prefix$yymmdd"
 }
 
 // YYYYMMDD -> YYMMDD
